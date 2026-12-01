@@ -1,0 +1,9 @@
+[
+ {"source":"/vertri","destination":"/cases/vertri/","permanent":true},
+ {"source":"/evo-ihrsa-2022","destination":"/cases/evo/","permanent":true},
+ {"source":"/novaface","destination":"/cases/ailton/","permanent":true},
+ {"source":"/ceac","destination":"/cases/ceac/","permanent":true},
+ {"source":"/netinhocruz","destination":"/cases/codimuc/","permanent":true},
+ {"source":"/t4vao","destination":"/cases/","permanent":true},
+ {"source":"/mkt","destination":"/diagnostico-gratuito/","permanent":false}
+]

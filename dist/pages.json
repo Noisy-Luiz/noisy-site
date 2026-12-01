@@ -1,0 +1,238 @@
+[
+ {
+  "url": "/",
+  "name": "Home"
+ },
+ {
+  "url": "/cases/",
+  "name": "Cases"
+ },
+ {
+  "url": "/metodo/",
+  "name": "Metodo"
+ },
+ {
+  "url": "/sobre/",
+  "name": "Sobre"
+ },
+ {
+  "url": "/fundador/",
+  "name": "Fundador"
+ },
+ {
+  "url": "/diagnostico/",
+  "name": "Diagnostico"
+ },
+ {
+  "url": "/diagnostico-gratuito/",
+  "name": "Campanha"
+ },
+ {
+  "url": "/politica-de-privacidade/",
+  "name": "Legal"
+ },
+ {
+  "url": "/newsletter/",
+  "name": "Legal"
+ },
+ {
+  "url": "/servicos/",
+  "name": "Servicos"
+ },
+ {
+  "url": "/servicos/identidade-visual/",
+  "name": "Servicos"
+ },
+ {
+  "url": "/servicos/criacao-de-logo/",
+  "name": "Servicos"
+ },
+ {
+  "url": "/servicos/rebranding/",
+  "name": "Servicos"
+ },
+ {
+  "url": "/segmentos/",
+  "name": "Segmentos"
+ },
+ {
+  "url": "/segmentos/artistas/",
+  "name": "Segmentos"
+ },
+ {
+  "url": "/segmentos/consultorias/",
+  "name": "Segmentos"
+ },
+ {
+  "url": "/segmentos/logistica/",
+  "name": "Segmentos"
+ },
+ {
+  "url": "/segmentos/academias/",
+  "name": "Segmentos"
+ },
+ {
+  "url": "/segmentos/tecnologia/",
+  "name": "Segmentos"
+ },
+ {
+  "url": "/cases/ambgeo/",
+  "name": "Case"
+ },
+ {
+  "url": "/cases/aerocaso/",
+  "name": "CaseAerocaso"
+ },
+ {
+  "url": "/cases/ailton/",
+  "name": "CaseAilton"
+ },
+ {
+  "url": "/cases/allge/",
+  "name": "CaseAllge"
+ },
+ {
+  "url": "/cases/big-lou/",
+  "name": "CaseBiglou"
+ },
+ {
+  "url": "/cases/bjazz/",
+  "name": "CaseBjazz"
+ },
+ {
+  "url": "/cases/capital-relacional/",
+  "name": "CaseCapital"
+ },
+ {
+  "url": "/cases/ceac/",
+  "name": "CaseCeac"
+ },
+ {
+  "url": "/cases/codimuc/",
+  "name": "CaseCodimuc"
+ },
+ {
+  "url": "/cases/coyote/",
+  "name": "CaseCoyote"
+ },
+ {
+  "url": "/cases/instituto-de-drenagem/",
+  "name": "CaseDrenagem"
+ },
+ {
+  "url": "/cases/eros/",
+  "name": "CaseEros"
+ },
+ {
+  "url": "/cases/evo/",
+  "name": "CaseEvo"
+ },
+ {
+  "url": "/cases/evo-fitness-brasil/",
+  "name": "CaseEvoFBE"
+ },
+ {
+  "url": "/cases/joao-cruz/",
+  "name": "CaseJoao"
+ },
+ {
+  "url": "/cases/lunes/",
+  "name": "CaseLunes"
+ },
+ {
+  "url": "/cases/matsuyama/",
+  "name": "CaseMatsuyama"
+ },
+ {
+  "url": "/cases/michel-santos/",
+  "name": "CaseMichel"
+ },
+ {
+  "url": "/cases/ponte/",
+  "name": "CasePonte"
+ },
+ {
+  "url": "/cases/power-start/",
+  "name": "CasePowerStart"
+ },
+ {
+  "url": "/cases/vertri/",
+  "name": "CaseVertri"
+ },
+ {
+  "url": "/blog/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/quanto-custa-identidade-visual/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/logo-identidade-visual-branding/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/branding-logistica-ceac/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/rebranding-sinais/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/contratar-estudio/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/manual-de-marca/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/naming/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/identidade-ep-album/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/capital-fachada/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/ambgeo-forma/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/metodo-reverb/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/evo-feira/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/ia-ou-designer/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/b2b-branding/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/rebrandings-famosos/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/marcas-iguais/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/branding-igrejas/",
+  "name": "Blog"
+ },
+ {
+  "url": "/blog/marca-pessoal-empresa/",
+  "name": "Blog"
+ }
+]
