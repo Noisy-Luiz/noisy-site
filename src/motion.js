@@ -76,35 +76,31 @@ export function startMotion() {
     els.forEach((el) => { el.classList.add('rv'); if (el.querySelector(':scope > img, :scope > a > img') && el.tagName !== 'ARTICLE') el.classList.add('rv-img'); io.observe(el); });
   }
 
-  // 4. livro 3D de outros trabalhos
+  // 4. outros trabalhos: páginas presas no centro, girando como uma porta giratória
   const ow = document.querySelector('.ow');
   if (ow && !reduce) {
-    const book = ow.querySelector('.book');
+    const spin = ow.querySelector('.spin');
     const wl = ow.querySelector('.ow-w.l'), wr = ow.querySelector('.ow-w.r');
-    const pages = [...ow.querySelectorAll('.pg')];
-    let mx = 0, my = 0, tx = 0, ty = 0;
-    ow.addEventListener('mousemove', (e) => { const r = ow.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5; });
-    ow.addEventListener('mouseleave', () => { mx = 0; my = 0; });
-    const tick = () => {
+    let target = 135, cur = 135, hover = false, last = performance.now(), mx = 0, tx = 0;
+    ow.addEventListener('mouseenter', () => { hover = true; });
+    ow.addEventListener('mouseleave', () => { hover = false; mx = 0; });
+    ow.addEventListener('mousemove', (e) => { const r = ow.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; });
+    setInterval(() => { if (!hover && !document.hidden) target -= 45; }, 2600);
+    const tick = (now) => {
+      const dt = Math.min(64, now - last); last = now;
       const r = ow.getBoundingClientRect();
       const p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
-      const open = smooth(0.12, 0.48, p);
-      const spread = 1 - smooth(0.1, 0.5, p);
-      tx += (mx - tx) * 0.08; ty += (my - ty) * 0.08;
-      book.style.transform = `rotateX(${6 - ty * 10}deg) rotateY(${tx * 16}deg) translateY(${(1 - open) * 80}px)`;
-      pages.forEach((pg) => {
-        const i = +getComputedStyle(pg).getPropertyValue('--i') || 0;
-        const fan = i * 11 + 4;
-        const a = fan * open + 88 * (1 - open);
-        if (!pg.matches(':hover')) pg.style.transform = pg.classList.contains('l') ? `rotateY(${a}deg) translateZ(${i * 2}px)` : `rotateY(${-a}deg) translateZ(${i * 2}px)`;
-        else pg.style.transform = '';
-      });
-      const off = spread * innerWidth * 0.35;
+      tx += (mx - tx) * 0.06;
+      cur += (target - cur) * (1 - Math.pow(0.0025, dt / 1000));
+      const scrollTurn = (p - 0.5) * 90;
+      spin.style.transform = `rotateX(${10 - tx * 4}deg) rotateY(${cur + scrollTurn + tx * 40}deg)`;
+      const spread = 1 - smooth(0.12, 0.5, p);
+      const off = spread * innerWidth * 0.3;
       if (wl) wl.style.transform = `translate3d(${-off}px,-50%,0)`;
       if (wr) wr.style.transform = `translate3d(${off}px,-50%,0)`;
       requestAnimationFrame(tick);
     };
-    tick();
+    requestAnimationFrame(tick);
   }
 
   // 5. topo fixo na home: a lista de cases sobe por cima da primeira dobra

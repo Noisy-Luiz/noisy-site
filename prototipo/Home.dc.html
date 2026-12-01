@@ -68,20 +68,20 @@ a:hover img[src*="_blob/"],img[src*="_blob/"]:hover{filter:none}
 /* outros trabalhos: livro 3D */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ow{position:relative;background:#5DB46B;color:#111111;padding:96px 0 72px;overflow:hidden}
-.ow-stage{position:relative;height:clamp(440px,46cqw,660px);display:flex;align-items:center;justify-content:center;perspective:2000px}
+.ow-stage{position:relative;height:clamp(440px,46cqw,660px);display:flex;align-items:center;justify-content:center;perspective:3000px}
 .ow-w{position:absolute;top:50%;font-family:'Inter Tight',system-ui,sans-serif;font-weight:500;font-size:clamp(48px,7.5cqw,120px);line-height:1;letter-spacing:-0.02em;transform:translateY(-50%);white-space:nowrap;pointer-events:none;z-index:2}
 .ow-w.l{left:24px}.ow-w.r{right:24px}
-.book{position:relative;width:clamp(150px,19cqw,280px);aspect-ratio:4/5;transform-style:preserve-3d;transform:rotateX(6deg)}
-.pg{--a:calc(var(--i) * 11deg + 4deg);position:absolute;top:0;width:100%;height:100%;border-radius:3px;overflow:visible;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.pg img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px;box-shadow:0 18px 40px rgba(17,17,17,.28);backface-visibility:hidden}
-.pg.l{right:50%;transform-origin:100% 50%;transform:rotateY(var(--a)) translateZ(calc(var(--i) * 2px))}
-.pg.r{left:50%;transform-origin:0% 50%;transform:rotateY(calc(var(--a) * -1)) translateZ(calc(var(--i) * 2px))}
-.pg .cap{position:absolute;left:0;bottom:-28px;font-size:12px;font-weight:500;letter-spacing:.04em;color:#111111;opacity:0;transition:opacity .3s;white-space:nowrap}
+.book{position:relative;width:clamp(260px,36cqw,560px);height:clamp(380px,44cqw,640px);transform-style:preserve-3d}
+.spin{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(var(--r,135deg))}
+.pg{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform-origin:0% 50%;transform:translateY(-50%) rotateY(var(--a));display:block}
+.pg.w1{width:clamp(120px,15cqw,230px);aspect-ratio:300/480}
+.pg.w2{width:clamp(130px,16cqw,250px);aspect-ratio:341/514}
+.pg.w3{width:clamp(150px,19cqw,300px);aspect-ratio:452/441}
+.pg img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px}
+.pg .cap{position:absolute;left:0;bottom:-24px;font-size:12px;font-weight:500;letter-spacing:.04em;color:#111111;opacity:0;transition:opacity .3s;white-space:nowrap}
 .pg:hover .cap,.pg:focus-visible .cap{opacity:1}
-.pg.l:hover{transform:rotateY(calc(var(--a) - 8deg)) translateZ(60px)}
-.pg.r:hover{transform:rotateY(calc(var(--a) * -1 + 8deg)) translateZ(60px)}
 .ow-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:56px}
-@container (max-width: 760px){.ow-w{font-size:40px;top:auto;bottom:-8px;transform:none}.ow-stage{height:420px}.book{width:150px}}
+@container (max-width: 760px){.ow-w{font-size:40px;top:auto;bottom:-8px;transform:none}.ow-stage{height:440px}.book{width:220px;height:340px}.pg.w1{width:110px}.pg.w2{width:120px}.pg.w3{width:140px}}
 /* leitura v1: texto corrido em sans, etiquetas em mono */
 p:not([style*="letter-spacing"]):not(.lbl),li:not([style*="letter-spacing"]),[style*="line-height: 1.5"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3),[style*="line-height: 1.6"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3){font-family:'Inter Tight',system-ui,sans-serif;font-weight:400}
 p:not([style*="letter-spacing"])[style*="font-size: 13px"],p:not([style*="letter-spacing"])[style*="font-size: 14px"],span[style*="font-size: 14px; line-height"],span[style*="font-size: 15px; line-height"],p:not([style*="letter-spacing"])[style*="font-size: 15px"]{font-size:17px !important;line-height:1.55 !important}
@@ -166,16 +166,16 @@ p:not([style*="letter-spacing"])[style*="font-size: 13px"],p:not([style*="letter
 <div class="ow-stage">
 <span class="ow-w l" aria-hidden="true">Outros</span>
 <div class="book">
-<a class="pg l" style="--i: 0" href="CaseBiglou.dc.html"><img src="/_blob/ec9655ae2381277703d06c7c6fa1d76f" alt="Cartaz do show ao vivo Big Lou"><span class="cap">BIG LOU</span></a>
-<a class="pg l" style="--i: 1" href="CaseMatsuyama.dc.html"><img src="/_blob/e98be2bd61bdd4aadd377396e6ef75e5" alt="Músico com violão no alto do prédio contra uma lua enorme"><span class="cap">MATSUYAMA</span></a>
-<a class="pg l" style="--i: 2" href="CaseCodimuc.dc.html"><img src="/_blob/0a691962139786573ebd5be8de767d1c" alt="Violão sobre a porta em degradê entre COD e MUC"><span class="cap">CODIMUC</span></a>
-<a class="pg l" style="--i: 3" href="CaseAilton.dc.html"><img src="/_blob/454864ba2f7ee4fa4dc32f1933e7a6c7" alt="Capa do EP de Ailton Nova Face num caixote de discos de vinil"><span class="cap">AILTON NOVA FACE</span></a>
-<a class="pg l" style="--i: 4" href="CaseEvo.dc.html"><img src="/_blob/d39aa253acb2e8886ba0e0dd76a81c2c" alt="Peça do KV IHRSA 2022: atleta subindo na corda com a linha de DNA"><span class="cap">EVO · IHRSA</span></a>
-<a class="pg r" style="--i: 4" href="CaseCapital.dc.html"><img src="/_blob/cdfa4053cd338dcd99b4b9a516349c30" alt="Copo de café com a capitular M e o círculo azul da Capital Relacional"><span class="cap">CAPITAL RELACIONAL</span></a>
-<a class="pg r" style="--i: 3" href="CaseMichel.dc.html"><img src="/_blob/1c4c2a48273bdc336ee7257f282f4363" alt="A camisa vermelha do single Play na Santidade"><span class="cap">MICHEL SANTOS</span></a>
-<a class="pg r" style="--i: 2" href="CaseLunes.dc.html"><img src="/_blob/f4fbf6b95f7a8eefc1afff7940ee73b5" alt="NFT Cosmic Beginner da coleção Lunes"><span class="cap">LUNES</span></a>
-<a class="pg r" style="--i: 1" href="CaseBjazz.dc.html"><img src="/_blob/b556667543ad758386382fbc07f9386c" alt="Logo B Jazz sobre foto de músico em duotone roxo"><span class="cap">B JAZZ</span></a>
-<a class="pg r" style="--i: 0" href="CaseEros.dc.html"><img src="/_blob/6527e25c3826b2a1ebf7e86897aaf715" alt="Motorista no carro com o logo Eros Aromatizantes"><span class="cap">EROS</span></a>
+<div class="spin">
+<a class="pg w1" style="--a: 0deg" href="CaseEvo.dc.html"><img src="/_blob/d39aa253acb2e8886ba0e0dd76a81c2c" alt="Peça do KV IHRSA 2022: atleta subindo na corda com a linha de DNA"><span class="cap">EVO · IHRSA</span></a>
+<a class="pg w2" style="--a: 45deg" href="CaseCapital.dc.html"><img src="/_blob/cdfa4053cd338dcd99b4b9a516349c30" alt="Copo de café com a capitular M e o círculo azul da Capital Relacional"><span class="cap">CAPITAL RELACIONAL</span></a>
+<a class="pg w3" style="--a: 90deg" href="CaseAilton.dc.html"><img src="/_blob/454864ba2f7ee4fa4dc32f1933e7a6c7" alt="Capa do EP de Ailton Nova Face num caixote de discos de vinil"><span class="cap">AILTON NOVA FACE</span></a>
+<a class="pg w2" style="--a: 135deg" href="CaseBjazz.dc.html"><img src="/_blob/b556667543ad758386382fbc07f9386c" alt="Logo B Jazz sobre foto de músico em duotone roxo"><span class="cap">B JAZZ</span></a>
+<a class="pg w1" style="--a: 180deg" href="CaseBiglou.dc.html"><img src="/_blob/ec9655ae2381277703d06c7c6fa1d76f" alt="Cartaz do show ao vivo Big Lou"><span class="cap">BIG LOU</span></a>
+<a class="pg w3" style="--a: 225deg" href="CaseEros.dc.html"><img src="/_blob/6527e25c3826b2a1ebf7e86897aaf715" alt="Motorista no carro com o logo Eros Aromatizantes"><span class="cap">EROS</span></a>
+<a class="pg w2" style="--a: 270deg" href="CaseMatsuyama.dc.html"><img src="/_blob/e98be2bd61bdd4aadd377396e6ef75e5" alt="Músico com violão no alto do prédio contra uma lua enorme"><span class="cap">MATSUYAMA</span></a>
+<a class="pg w1" style="--a: 315deg" href="CaseCodimuc.dc.html"><img src="/_blob/0a691962139786573ebd5be8de767d1c" alt="Violão sobre a porta em degradê entre COD e MUC"><span class="cap">CODIMUC</span></a>
+</div>
 </div>
 <span class="ow-w r" aria-hidden="true">trabalhos</span>
 </div>
