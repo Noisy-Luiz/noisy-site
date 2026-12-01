@@ -76,24 +76,27 @@ export function startMotion() {
     els.forEach((el) => { el.classList.add('rv'); if (el.querySelector(':scope > img, :scope > a > img') && el.tagName !== 'ARTICLE') el.classList.add('rv-img'); io.observe(el); });
   }
 
-  // 4. outros trabalhos: páginas presas no centro, girando como uma porta giratória
+  // 4. outros trabalhos: páginas presas no centro; gira com a rolagem e arrastando
   const ow = document.querySelector('.ow');
   if (ow && !reduce) {
+    const stage = ow.querySelector('.ow-stage');
     const spin = ow.querySelector('.spin');
     const wl = ow.querySelector('.ow-w.l'), wr = ow.querySelector('.ow-w.r');
-    let target = 135, cur = 135, hover = false, last = performance.now(), mx = 0, tx = 0;
-    ow.addEventListener('mouseenter', () => { hover = true; });
-    ow.addEventListener('mouseleave', () => { hover = false; mx = 0; });
-    ow.addEventListener('mousemove', (e) => { const r = ow.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; });
+    let drag = 0, vel = 0, cur = 0, down = false, lastX = 0, moved = 0, last = performance.now();
+    stage.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; down = true; moved = 0; lastX = e.clientX; vel = 0; stage.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing'; });
+    stage.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); drag += dx * 0.35; vel = dx * 0.35; });
+    const up = () => { down = false; stage.style.cursor = ''; };
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    // depois de arrastar, o clique não abre o case
+    stage.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
     const tick = (now) => {
       const dt = Math.min(64, now - last); last = now;
+      if (!down && Math.abs(vel) > 0.01) { drag += vel; vel *= Math.pow(0.9, dt / 16); }
       const r = ow.getBoundingClientRect();
       const p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
-      tx += (mx - tx) * 0.06;
-      if (!hover) target -= dt * 0.012; // giro contínuo, devagar
-      cur += (target - cur) * (1 - Math.pow(0.02, dt / 1000));
-      const scrollTurn = (p - 0.5) * 270; // a rolagem gira o conjunto
-      spin.style.transform = `rotateX(${10 - tx * 4}deg) rotateY(${cur + scrollTurn + tx * 40}deg)`;
+      const target = 135 + (p - 0.5) * 300 + drag;
+      cur += (target - cur) * (1 - Math.pow(0.004, dt / 1000));
+      spin.style.transform = `rotateX(10deg) rotateY(${cur}deg)`;
       const spread = 1 - smooth(0.12, 0.5, p);
       const off = spread * innerWidth * 0.3;
       if (wl) wl.style.transform = `translate3d(${-off}px,-50%,0)`;
