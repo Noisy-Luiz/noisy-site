@@ -120,9 +120,4 @@ export function startMotion() {
     [data-dc="Home"] main{position:relative;z-index:1;background-color:#111111;background-image:radial-gradient(#34332F 1px,transparent 1px);background-size:16px 16px;box-shadow:0 -24px 60px rgba(0,0,0,.45)}`);
   }
 
-  // 6. símbolo 3D no topo da home
-  const hero = home && home.querySelector('[data-dc="Main"] > div:first-child');
-  if (hero && !reduce && innerWidth > 760) {
-    import('./symbol3d.js').then((m) => m.mountSymbol(hero)).catch(() => {});
-  }
 }
