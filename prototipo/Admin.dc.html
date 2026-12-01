@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Noisy — painel administrativo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+:focus-visible{outline:2px solid #ECEAE5;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+a{color:#ECEAE5;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+h1,h2,h3,p{margin:0}
+
+/* tokens: fundo #111111 · superfície #1A1918 · superfície 2 #222120 · linha #2E2D2B · texto #ECEAE5 · secundário #A29E96 · acento #F5492B */
+.app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
+
+/* menu lateral */
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px;padding:24px 16px;border-right:1px solid #2E2D2B;background:#111111;overflow-y:auto}
+.brand{display:flex;flex-direction:column;gap:4px;padding:0 8px}
+.brand b{font-weight:600;font-size:22px;letter-spacing:-.02em}
+.group{display:flex;flex-direction:column;gap:2px}
+.group-t{padding:0 12px 8px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:#A29E96}
+.nav{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#ECEAE5;text-align:left;cursor:pointer;transition:background .15s}
+.nav:hover{background:#1A1918}
+.nav[aria-current="page"]{background:#ECEAE5;color:#111111}
+.nav svg{flex:none}
+.nav .cnt{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#F5492B;color:#000000;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.nav .lock{margin-left:auto;color:#A29E96}
+.nav[aria-current="page"] .lock{color:#5C5A55}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:16px 8px 0;border-top:1px solid #2E2D2B}
+
+/* área principal */
+.main{min-width:0;padding:32px 40px 80px}
+.inner{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid #2E2D2B}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:#A29E96}
+.h1{font-weight:600;font-size:32px;line-height:1.15;letter-spacing:-.02em}
+.sub{font-size:14px;color:#A29E96}
+.section{display:flex;flex-direction:column;gap:16px}
+.section-h{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.h2{font-weight:600;font-size:18px;letter-spacing:-.01em}
+
+/* superfícies */
+.card{border:1px solid #2E2D2B;border-radius:12px;background:#1A1918;padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kpi{border:1px solid #2E2D2B;border-radius:12px;background:#1A1918;padding:20px 24px;display:flex;flex-direction:column;gap:8px}
+.kpi .v{font-weight:600;font-size:36px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:14px;color:#A29E96}
+.kpi .d{font-size:13px}
+.split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cad .card{padding:14px;gap:6px}
+.flow6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid #3A3936;border-radius:999px;background:transparent;color:#ECEAE5;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:#222120;border-color:#5C5A55}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:#ECEAE5;border-color:#ECEAE5;color:#111111}
+.btn-p:hover{background:#FFFFFF;border-color:#FFFFFF}
+.btn-g{border-color:transparent;padding:0 12px}
+.btn-g:hover{background:#222120;border-color:transparent}
+.btn-sm{min-height:36px;padding:0 14px;font-size:13px}
+.seg{display:inline-flex;gap:4px;padding:4px;border:1px solid #2E2D2B;border-radius:999px;background:#1A1918;flex-wrap:wrap}
+.seg button{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#A29E96;font-size:13px;font-weight:500;cursor:pointer}
+.seg button:hover{color:#ECEAE5}
+.seg button[aria-pressed="true"]{background:#ECEAE5;color:#111111}
+
+/* rótulos */
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+
+/* tabelas */
+.tbl-wrap{overflow-x:auto;margin:0 -24px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{padding:0 24px 12px;color:#A29E96;font-weight:500;font-size:13px;text-align:left;white-space:nowrap;border-bottom:1px solid #2E2D2B}
+.tbl td{padding:16px 24px;border-bottom:1px solid #2E2D2B;vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#201F1E}
+.n{text-align:right !important;font-variant-numeric:tabular-nums}
+.muted{color:#A29E96}
+
+/* quadros (kanban) */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(272px,1fr);gap:16px;overflow-x:auto;padding-bottom:12px;align-items:start}
+.lane{display:flex;flex-direction:column;gap:12px;padding:12px;border-radius:12px;background:#161514;border:1px solid #2E2D2B;min-height:160px}
+.lane-h{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 8px;font-size:13px;font-weight:600}
+.lane-h span:last-child{min-width:24px;height:24px;padding:0 8px;border-radius:999px;background:#2E2D2B;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.item{display:flex;flex-direction:column;gap:10px;width:100%;padding:16px;border:1px solid #2E2D2B;border-radius:10px;background:#1F1E1D;color:#ECEAE5;text-align:left;cursor:pointer;transition:border-color .15s,transform .15s}
+.item:hover{border-color:#5C5A55;transform:translateY(-1px)}
+.item-t{font-size:15px;font-weight:600;line-height:1.35}
+.item-m{font-size:13px;color:#A29E96}
+.item-f{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.empty{padding:24px 12px;border:1px dashed #2E2D2B;border-radius:10px;font-size:13px;color:#A29E96;text-align:center}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#ECEAE5;color:#111111;font-size:11px;font-weight:600;flex:none}
+
+/* barras */
+.bar{height:10px;border-radius:999px;background:#2E2D2B;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:#ECEAE5}
+.chart{display:flex;align-items:flex-end;gap:12px;height:200px;padding-top:24px;background-image:linear-gradient(#2E2D2B 1px,transparent 1px);background-size:100% 25%}
+
+/* formulário */
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:13px;font-weight:500}
+.in{min-height:44px;padding:0 14px;border:1px solid #3A3936;border-radius:8px;background:#111111;color:#ECEAE5}
+.in:focus{border-color:#ECEAE5;outline:none}
+.form-a{grid-column:1/-1;display:flex;justify-content:flex-end;gap:12px}
+
+/* busca */
+.search{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid #2E2D2B;border-radius:10px;background:#1A1918}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:#ECEAE5;outline:none}
+.search:focus-within{border-color:#ECEAE5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* gaveta e aviso */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);border:0;z-index:19;cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#1A1918;border-left:1px solid #2E2D2B;padding:32px;display:flex;flex-direction:column;gap:24px;overflow-y:auto;z-index:20;box-shadow:-24px 0 48px rgba(0,0,0,.45)}
+.dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px 16px;margin:0;font-size:14px}
+.dl dt{color:#A29E96}.dl dd{margin:0}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:10px 10px 10px 20px;border-radius:999px;background:#ECEAE5;color:#111111;font-size:14px;font-weight:500;z-index:30;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;border:1px solid #2E2D2B;border-radius:12px;background:#161514}
+
+@container (max-width:1180px){.cad{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.half{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:repeat(2,minmax(0,1fr))}.flow6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;flex-direction:row;align-items:center;gap:8px;padding:12px;border-right:0;border-bottom:1px solid #2E2D2B;overflow-x:auto}.brand,.group-t,.side-foot,.side .search{display:none}.group{flex-direction:row}.nav{white-space:nowrap;width:auto}.main{padding:24px 16px 64px}.grid3,.kpis,.form{grid-template-columns:minmax(0,1fr)}.flow6{grid-template-columns:repeat(2,minmax(0,1fr))}.h1{font-size:26px}}
+</style>
+</helmet>
+<div style="container-type: inline-size; width: 100%; min-height: 100vh; background: #111111; color: #ECEAE5; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 14px; line-height: 1.5">
+<div class="app">
+
+<nav class="side" aria-label="Menu do painel">
+<div class="brand"><b>Noisy®</b><span class="eyebrow">PAINEL</span></div>
+<label class="search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#A29E96" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr">Buscar no painel</span><input type="search" placeholder="Buscar"></label>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div class="group">
+<span class="group-t">{{g.title}}</span>
+<sc-for list="{{g.items}}" as="n" hint-placeholder-count="3">
+<button type="button" class="nav" onClick="{{n.go}}" aria-current="{{n.current}}">
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>
+<span>{{n.label}}</span>
+<sc-if value="{{n.hasCount}}" hint-placeholder-val="{{false}}"><span class="cnt" aria-label="{{n.count}} pendentes">{{n.count}}</span></sc-if>
+<sc-if value="{{n.locked}}" hint-placeholder-val="{{false}}"><svg class="lock" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-label="Restrito"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-for>
+<div class="side-foot">
+<label for="role" style="font-size: 13px; font-weight: 500">Ver o painel como</label>
+<select id="role" class="in" onChange="{{pickRole}}" value="{{role}}">
+<option value="fundador">Luiz · Fundador</option>
+<option value="comercial">Comercial</option>
+<option value="criacao">Criação</option>
+</select>
+<span class="muted" style="font-size: 12px">Simula o que cada perfil enxerga.</span>
+</div>
+</nav>
+
+<main class="main">
+<div class="inner">
+
+<header class="top">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="eyebrow">{{crumb}} · DADOS DE EXEMPLO</span>
+<h1 class="h1">{{title}}</h1>
+<p class="sub">{{subtitle}}</p>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<sc-if value="{{aiAvail}}" hint-placeholder-val="{{true}}"><button type="button" class="btn" onClick="{{openAi}}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>Relatório da IA</button></sc-if>
+<sc-if value="{{primary.show}}" hint-placeholder-val="{{true}}">
+<button type="button" class="btn btn-p" onClick="{{primary.go}}" aria-expanded="{{primary.open}}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{primary.label}}</button>
+</sc-if>
+</div>
+</header>
+
+<!-- SEM ACESSO -->
+<sc-if value="{{locked}}" hint-placeholder-val="{{false}}">
+<div class="card" style="align-items: flex-start; padding: 48px">
+<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#A29E96" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+<h2 class="h2">Você não tem acesso a este módulo</h2>
+<p class="muted" style="max-width: 480px">{{title}} é restrito ao seu perfil. Se precisar, peça ao fundador para liberar em Equipe e permissões.</p>
+<button type="button" class="btn" onClick="{{goHome}}">Voltar para a visão geral</button>
+</div>
+</sc-if>
+
+<!-- VISÃO GERAL -->
+<sc-if value="{{v.home}}" hint-placeholder-val="{{true}}">
+<div class="kpis">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div class="kpi"><span class="l">{{k.label}}</span><span class="v">{{k.value}}</span><span class="d" style="color: {{k.trendColor}}">{{k.trend}}</span></div>
+</sc-for>
+</div>
+<div class="split">
+<section class="card" aria-labelledby="h-funil">
+<div class="section-h"><h2 id="h-funil" class="h2">Funil do mês</h2><button type="button" class="btn btn-g btn-sm" onClick="{{goCrm}}">Abrir CRM →</button></div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{funnel}}" as="f" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 180px minmax(0,1fr) 48px; gap: 16px; align-items: center"><span>{{f.label}}</span><div class="bar"><i style="width: {{f.pct}}; background: {{f.color}}"></i></div><span class="n" style="font-weight: 600">{{f.n}}</span></div>
+</sc-for>
+</div>
+</section>
+<section class="card" aria-labelledby="h-hoje">
+<h2 id="h-hoje" class="h2">Precisa de você hoje</h2>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{today}}" as="t" hint-placeholder-count="4">
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #2E2D2B"><span class="dot" style="margin-top: 7px; background: {{t.bg}}"></span><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">{{t.text}}</span><span class="muted" style="font-size: 13px">{{t.kind}}</span></div></div>
+</sc-for>
+</div>
+</section>
+</div>
+<section class="card" aria-labelledby="h-proj">
+<div class="section-h"><h2 id="h-proj" class="h2">Projetos em andamento</h2><button type="button" class="btn btn-g btn-sm" onClick="{{goProj}}">Ver todos →</button></div>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Projeto</th><th scope="col">Etapa</th><th scope="col" style="width: 22%">Progresso</th><th scope="col">Responsável</th><th scope="col" class="n">Entrega</th></tr></thead>
+<tbody>
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="4">
+<tr><td style="font-weight: 500">{{p.client}}</td><td>{{p.stage}}</td><td><div class="bar"><i style="width: {{p.pct}}"></i></div></td><td>{{p.owner}}</td><td class="n">{{p.due}}</td></tr>
+</sc-for>
+</tbody></table></div>
+</section>
+</sc-if>
+
+<!-- CRM -->
+<sc-if value="{{v.crm}}" hint-placeholder-val="{{false}}">
+<div class="kpis">
+<sc-for list="{{crmKpis}}" as="k" hint-placeholder-count="4">
+<div class="kpi"><span class="l">{{k.label}}</span><span class="v">{{k.value}}</span></div>
+</sc-for>
+</div>
+<sc-if value="{{leadForm}}" hint-placeholder-val="{{false}}">
+<section class="card" aria-labelledby="h-nl">
+<h2 id="h-nl" class="h2">Novo lead</h2>
+<div class="form">
+<div class="field"><label for="l1">Empresa</label><input id="l1" class="in" placeholder="Nome da empresa"></div>
+<div class="field"><label for="l2">Contato</label><input id="l2" class="in" placeholder="Nome e WhatsApp"></div>
+<div class="field"><label for="l3">Origem</label><select id="l3" class="in"><option>Meta Ads</option><option>Google</option><option>Indicação</option><option>Instagram</option><option>Site</option></select></div>
+<div class="field"><label for="l4">Segmento</label><select id="l4" class="in"><option>Igrejas</option><option>Artistas</option><option>Consultorias</option><option>Logística</option><option>Academias</option><option>Tecnologia</option></select></div>
+<div class="form-a"><button type="button" class="btn" onClick="{{toggleLeadForm}}">Cancelar</button><button type="button" class="btn btn-p" onClick="{{saveLead}}">Salvar lead</button></div>
+</div>
+</section>
+</sc-if>
+<section class="section" aria-labelledby="h-pipe">
+<div class="section-h">
+<h2 id="h-pipe" class="h2">Pipeline</h2>
+<div class="seg" role="group" aria-label="Filtrar por origem">
+<sc-for list="{{srcFilters}}" as="s" hint-placeholder-count="6"><button type="button" onClick="{{s.pick}}" aria-pressed="{{s.on}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+<div class="board">
+<sc-for list="{{crmCols}}" as="c" hint-placeholder-count="5">
+<div class="lane">
+<div class="lane-h"><span>{{c.label}}</span><span>{{c.count}}</span></div>
+<sc-if value="{{c.empty}}" hint-placeholder-val="{{false}}"><div class="empty">Nenhum lead nesta etapa</div></sc-if>
+<sc-for list="{{c.cards}}" as="d" hint-placeholder-count="2">
+<button type="button" class="item" onClick="{{d.open}}">
+<span class="item-t">{{d.name}}</span>
+<span class="item-m">{{d.seg}} · {{d.svc}}</span>
+<span class="item-f"><span class="pill" style="background: {{d.srcBg}}; color: {{d.srcFg}}">{{d.src}}</span><span class="item-m">{{d.age}}</span></span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+<section class="card" aria-labelledby="h-orig">
+<div class="section-h"><h2 id="h-orig" class="h2">De onde vêm os leads</h2><span class="muted">Últimos 90 dias</span></div>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Origem</th><th scope="col" class="n">Leads</th><th scope="col" class="n">Diagnósticos</th><th scope="col" class="n">Propostas</th><th scope="col" class="n">Fechados</th><th scope="col" class="n">Conversão</th></tr></thead>
+<tbody><sc-for list="{{origins}}" as="o" hint-placeholder-count="5"><tr><td style="font-weight: 500">{{o.src}}</td><td class="n">{{o.leads}}</td><td class="n">{{o.diag}}</td><td class="n">{{o.prop}}</td><td class="n">{{o.won}}</td><td class="n" style="font-weight: 600">{{o.conv}}</td></tr></sc-for></tbody>
+</table></div>
+</section>
+</sc-if>
+
+<!-- PROJETOS E DEMANDAS -->
+<sc-if value="{{v.proj}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{taskForm}}" hint-placeholder-val="{{false}}">
+<section class="card" aria-labelledby="h-nd">
+<h2 id="h-nd" class="h2">Nova demanda</h2>
+<div class="form">
+<div class="field" style="grid-column: span 2"><label for="t1">O que precisa ser feito</label><input id="t1" class="in" placeholder="Ex.: ajustar paleta do manual"></div>
+<div class="field"><label for="t2">Projeto</label><select id="t2" class="in"><sc-for list="{{projects}}" as="p" hint-placeholder-count="4"><option>{{p.client}}</option></sc-for></select></div>
+<div class="field"><label for="t3">Responsável</label><select id="t3" class="in"><sc-for list="{{team}}" as="m" hint-placeholder-count="4"><option>{{m.name}}</option></sc-for></select></div>
+<div class="field"><label for="t4">Prazo</label><input id="t4" class="in" type="date"></div>
+<div class="field"><label for="t5">Prioridade</label><select id="t5" class="in"><option>Média</option><option>Alta</option><option>Baixa</option></select></div>
+<div class="field" style="grid-column: span 2"><label for="t6">Quem acompanha</label><input id="t6" class="in" placeholder="Adicionar pessoas"></div>
+<div class="form-a"><button type="button" class="btn" onClick="{{toggleTaskForm}}">Cancelar</button><button type="button" class="btn btn-p" onClick="{{saveTask}}">Criar demanda</button></div>
+</div>
+</section>
+</sc-if>
+<div class="seg" role="group" aria-label="Visualização" style="align-self: flex-start">
+<sc-for list="{{projViews}}" as="s" hint-placeholder-count="2"><button type="button" onClick="{{s.pick}}" aria-pressed="{{s.on}}">{{s.label}}</button></sc-for>
+</div>
+<sc-if value="{{projList}}" hint-placeholder-val="{{true}}">
+<div class="grid3">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="4">
+<article class="card">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div style="display: flex; flex-direction: column; gap: 4px"><h3 style="font-weight: 600; font-size: 18px">{{p.client}}</h3><span class="muted">{{p.svc}} · entrega {{p.due}}</span></div><span class="pill" style="background: {{p.stBg}}; color: {{p.stFg}}">{{p.status}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span>{{p.stage}}</span><span class="muted">{{p.stepTxt}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 4px" role="img" aria-label="Etapa {{p.stepTxt}} do Método Reverb">
+<sc-for list="{{p.steps}}" as="s" hint-placeholder-count="7"><span style="height: 6px; border-radius: 3px; background: {{s.color}}"></span></sc-for>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid #2E2D2B">
+<span class="muted" style="font-size: 13px">{{p.owner}} · {{p.open}} demandas</span>
+<span style="display: flex; gap: 4px"><a class="btn btn-g btn-sm" href="Projeto.dc.html">Cliente ↗</a><a class="btn btn-g btn-sm" href="{{p.caseHref}}">Case ↗</a></span>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{projBoard}}" hint-placeholder-val="{{false}}">
+<div class="board">
+<sc-for list="{{taskCols}}" as="c" hint-placeholder-count="5">
+<div class="lane">
+<div class="lane-h"><span>{{c.label}}</span><span>{{c.count}}</span></div>
+<sc-if value="{{c.empty}}" hint-placeholder-val="{{false}}"><div class="empty">Nada por aqui</div></sc-if>
+<sc-for list="{{c.cards}}" as="d" hint-placeholder-count="2">
+<div class="item" style="cursor: default">
+<span class="item-t">{{d.title}}</span>
+<span class="item-m">{{d.project}}</span>
+<span class="item-f"><span class="pill" style="background: {{d.pBg}}; color: {{d.pFg}}">{{d.prio}}</span><span style="display: flex; gap: 8px; align-items: center"><span class="item-m">{{d.due}}</span><span class="avatar" title="{{d.ownerName}}">{{d.ini}}</span></span></span>
+<sc-if value="{{d.hasWatch}}" hint-placeholder-val="{{false}}"><span class="item-m">Acompanhando: {{d.watch}}</span></sc-if>
+<sc-if value="{{d.canMove}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-sm" onClick="{{d.next}}" style="align-self: stretch">Mover para {{d.nextLabelLc}} →</button></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+
+<!-- APROVAÇÕES -->
+<sc-if value="{{v.apr}}" hint-placeholder-val="{{false}}">
+<section class="section" aria-label="Itens para aprovar">
+<sc-for list="{{approvals}}" as="a" hint-placeholder-count="5">
+<article class="card" style="flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 20px 24px">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 260px; flex: 1">
+<span style="display: flex; gap: 8px; align-items: center"><span class="pill" style="background: #2E2D2B; color: #ECEAE5">{{a.kind}}</span><span class="muted" style="font-size: 13px">{{a.by}} · há {{a.since}}</span></span>
+<h3 style="font-weight: 600; font-size: 16px">{{a.what}}</h3>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<a class="btn btn-g btn-sm" href="{{a.href}}">Abrir ↗</a>
+<sc-if value="{{a.pending}}" hint-placeholder-val="{{true}}"><span style="display: flex; gap: 8px"><button type="button" class="btn btn-sm" onClick="{{a.no}}">Pedir ajuste</button><button type="button" class="btn btn-p btn-sm" onClick="{{a.ok}}">Aprovar</button></span></sc-if>
+<sc-if value="{{a.done}}" hint-placeholder-val="{{false}}"><span style="display: flex; gap: 8px; align-items: center"><span class="pill" style="background: {{a.dBg}}; color: {{a.dFg}}">{{a.result}}</span><button type="button" class="btn btn-g btn-sm" onClick="{{a.undo}}">Desfazer</button></span></sc-if>
+</div>
+</article>
+</sc-for>
+</section>
+</sc-if>
+
+<!-- PROSPECÇÃO -->
+<sc-if value="{{v.pro}}" hint-placeholder-val="{{false}}">
+<div class="banner">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">Plataforma de envio ainda não conectada</span><span class="muted" style="font-size: 13px">Os números abaixo são de exemplo. Quando a plataforma de e-mail estiver ligada, a lista, os envios e as respostas aparecem aqui sozinhos.</span></div>
+<a class="btn btn-sm" href="https://claude.ai/artifact/AUGLUvtMxnF7jcZRLqWq7r" target="_blank" rel="noopener">Ver o plano da cadência ↗</a>
+</div>
+<sc-if value="{{proImport}}" hint-placeholder-val="{{false}}">
+<section class="card" aria-labelledby="h-imp">
+<h2 id="h-imp" class="h2">Importar empresas</h2>
+<p class="muted">Cole as linhas da planilha ou envie um arquivo CSV com estas colunas: empresa, site, decisor, cargo, e-mail, cidade e sinais vistos.</p>
+<div class="form">
+<div class="field" style="grid-column: 1 / -1"><label for="pi1">Linhas da planilha</label><textarea id="pi1" class="in" rows="4" placeholder="Transportadora A; transportadoraa.com.br; Nome; Sócio; nome@transportadoraa.com.br; Campinas, SP; abriu filial em Curitiba"></textarea></div>
+<div class="field"><label for="pi2">Segmento</label><select id="pi2" class="in"><option>Logística</option></select></div>
+<div class="field"><label for="pi3">Cadência</label><select id="pi3" class="in"><option>Logística · 15 dias</option></select></div>
+<div class="form-a"><button type="button" class="btn" onClick="{{toggleProImport}}">Cancelar</button><button type="button" class="btn btn-p" onClick="{{saveProImport}}">Validar e-mails e importar</button></div>
+</div>
+</section>
+</sc-if>
+<div class="kpis">
+<sc-for list="{{proKpis}}" as="k" hint-placeholder-count="4">
+<div class="kpi"><span class="l">{{k.label}}</span><span class="v">{{k.value}}</span><span class="d muted">{{k.sub}}</span></div>
+</sc-for>
+</div>
+<section class="card" aria-labelledby="h-cad">
+<div class="section-h"><h2 id="h-cad" class="h2">Cadência · Logística · 15 dias</h2><span class="muted">WhatsApp só depois que a pessoa responder</span></div>
+<div class="cad">
+<sc-for list="{{cadSteps}}" as="c" hint-placeholder-count="7">
+<div class="card"><span class="eyebrow">{{c.day}}</span><span class="pill" style="align-self: flex-start; background: {{c.bg}}; color: {{c.fg}}">{{c.ch}}</span><span style="font-weight: 600; font-size: 14px">{{c.t}}</span><span class="muted" style="font-size: 12px">{{c.how}}</span></div>
+</sc-for>
+</div>
+</section>
+<div class="split">
+<section class="card" aria-labelledby="h-plist">
+<div class="section-h"><h2 id="h-plist" class="h2">Empresas na cadência</h2>
+<div class="seg" role="group" aria-label="Filtrar por situação"><sc-for list="{{proFilters}}" as="f" hint-placeholder-count="4"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div></div>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Empresa</th><th scope="col">Sinal</th><th scope="col">Passo</th><th scope="col">Situação</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
+<tbody><sc-for list="{{proRows}}" as="r" hint-placeholder-count="6"><tr>
+<td><span style="display: flex; flex-direction: column"><span style="font-weight: 500">{{r.name}}</span><span class="muted" style="font-size: 12px">{{r.who}} · {{r.city}}</span></span></td>
+<td class="muted" style="font-size: 13px">{{r.sig}}</td>
+<td><span style="display: flex; flex-direction: column"><span>{{r.step}}</span><span class="muted" style="font-size: 12px">{{r.next}}</span></span></td>
+<td><span class="pill" style="background: {{r.bg}}; color: {{r.fg}}">{{r.status}}</span></td>
+<td class="n"><sc-if value="{{r.hasAct}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-sm" onClick="{{r.act}}">{{r.actLabel}}</button></sc-if></td>
+</tr></sc-for></tbody>
+</table></div>
+<sc-if value="{{proEmpty}}" hint-placeholder-val="{{false}}"><div class="empty">Nenhuma empresa nesta situação</div></sc-if>
+</section>
+<section class="card" aria-labelledby="h-today">
+<div class="section-h"><h2 id="h-today" class="h2">Toques manuais de hoje</h2><span class="muted">{{todayLeft}}</span></div>
+<sc-for list="{{todayTasks}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #2E2D2B">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">{{t.what}}</span><span class="muted" style="font-size: 12px">{{t.co}}</span></span>
+<sc-if value="{{t.pending}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-sm" onClick="{{t.done}}">Feito</button></sc-if>
+<sc-if value="{{t.isDone}}" hint-placeholder-val="{{false}}"><span class="pill" style="background: #222120; color: #A29E96; border: 1px solid #2E2D2B">Feito</span></sc-if>
+</div>
+</sc-for>
+<p class="muted" style="font-size: 13px">Quem responde sai da sequência automática e vai para o CRM como novo lead.</p>
+</section>
+</div>
+</sc-if>
+
+<!-- MARKETING -->
+<sc-if value="{{v.mkt}}" hint-placeholder-val="{{false}}">
+<div class="banner">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">Contas ainda não conectadas</span><span class="muted" style="font-size: 13px">Os números abaixo são de exemplo. Conecte para ver os dados reais.</span></div>
+<span style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{conns}}" as="c" hint-placeholder-count="4"><button type="button" class="btn btn-sm" onClick="{{c.go}}"><span class="dot" style="background: {{c.dot}}"></span>{{c.name}}</button></sc-for></span>
+</div>
+<div class="kpis">
+<sc-for list="{{mktKpis}}" as="k" hint-placeholder-count="4">
+<div class="kpi"><span class="l">{{k.label}}</span><span class="v">{{k.value}}</span><span class="d muted">{{k.sub}}</span></div>
+</sc-for>
+</div>
+<div class="half">
+<section class="card" aria-labelledby="h-meta">
+<h2 id="h-meta" class="h2">Meta Ads</h2>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Campanha</th><th scope="col" class="n">Investido</th><th scope="col" class="n">Leads</th><th scope="col" class="n">Custo/lead</th></tr></thead>
+<tbody><sc-for list="{{meta}}" as="m" hint-placeholder-count="3"><tr><td style="font-weight: 500">{{m.name}}</td><td class="n">{{m.spend}}</td><td class="n">{{m.leads}}</td><td class="n">{{m.cpl}}</td></tr></sc-for></tbody>
+</table></div>
+</section>
+<section class="card" aria-labelledby="h-gads">
+<h2 id="h-gads" class="h2">Google Ads</h2>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Campanha</th><th scope="col" class="n">Cliques</th><th scope="col" class="n">Conversões</th><th scope="col" class="n">Custo/conv.</th></tr></thead>
+<tbody><sc-for list="{{gads}}" as="m" hint-placeholder-count="3"><tr><td style="font-weight: 500">{{m.name}}</td><td class="n">{{m.clicks}}</td><td class="n">{{m.conv}}</td><td class="n">{{m.cpa}}</td></tr></sc-for></tbody>
+</table></div>
+</section>
+</div>
+<div class="half">
+<section class="card" aria-labelledby="h-sc">
+<div class="section-h"><h2 id="h-sc" class="h2">O que buscam no Google</h2><span class="muted">Search Console</span></div>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Busca</th><th scope="col" class="n">Cliques</th><th scope="col" class="n">Posição</th></tr></thead>
+<tbody><sc-for list="{{queries}}" as="q" hint-placeholder-count="5"><tr><td>{{q.q}}</td><td class="n">{{q.clicks}}</td><td class="n">{{q.pos}}</td></tr></sc-for></tbody>
+</table></div>
+</section>
+<section class="card" aria-labelledby="h-vis">
+<div class="section-h"><h2 id="h-vis" class="h2">Visitas no site</h2><span class="muted">Por semana · Analytics</span></div>
+<div class="chart" role="img" aria-label="Visitas por semana nas últimas 8 semanas, de 412 a 862">
+<sc-for list="{{weeks}}" as="w" hint-placeholder-count="8">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; height: 100%"><span class="n muted" style="font-size: 12px">{{w.v}}</span><div style="width: 72%; height: {{w.h}}; border-radius: 6px 6px 0 0; background: {{w.color}}"></div><span class="muted" style="font-size: 12px">{{w.label}}</span></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid #2E2D2B">
+<sc-for list="{{channels}}" as="c" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 140px minmax(0,1fr) 48px; gap: 16px; align-items: center"><span>{{c.name}}</span><div class="bar"><i style="width: {{c.pct}}"></i></div><span class="n">{{c.pct}}</span></div>
+</sc-for>
+</div>
+</section>
+</div>
+</sc-if>
+
+<!-- FINANCEIRO -->
+<sc-if value="{{v.fin}}" hint-placeholder-val="{{false}}">
+<div class="kpis">
+<sc-for list="{{finKpis}}" as="k" hint-placeholder-count="4">
+<div class="kpi"><span class="l">{{k.label}}</span><span class="v">{{k.value}}</span><span class="d muted">{{k.sub}}</span></div>
+</sc-for>
+</div>
+<div class="split">
+<section class="card" aria-labelledby="h-fx">
+<div class="section-h"><h2 id="h-fx" class="h2">Entradas e saídas</h2><span style="display: flex; gap: 16px; font-size: 13px"><span style="display: flex; gap: 6px; align-items: center"><span class="dot" style="background: #ECEAE5"></span>Entradas</span><span style="display: flex; gap: 6px; align-items: center"><span class="dot" style="background: #F5492B"></span>Saídas</span></span></div>
+<div class="chart" role="img" aria-label="Entradas e saídas por mês, de junho a novembro">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="6">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; height: 100%"><div style="display: flex; gap: 6px; align-items: flex-end; height: 100%; justify-content: center"><div style="width: 32%; height: {{m.in}}; border-radius: 6px 6px 0 0; background: #ECEAE5"></div><div style="width: 32%; height: {{m.out}}; border-radius: 6px 6px 0 0; background: #F5492B"></div></div><span class="muted" style="font-size: 12px; text-align: center">{{m.label}}</span></div>
+</sc-for>
+</div>
+</section>
+<section class="card" aria-labelledby="h-ar">
+<h2 id="h-ar" class="h2">A receber</h2>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{receivables}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #2E2D2B"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">{{r.client}}</span><span class="muted" style="font-size: 13px">{{r.what}} · {{r.value}}</span></div><span class="pill" style="background: {{r.bg}}; color: {{r.fg}}">{{r.due}}</span></div>
+</sc-for>
+</div>
+</section>
+</div>
+<section class="card" aria-labelledby="h-ct">
+<h2 id="h-ct" class="h2">Contratos</h2>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Cliente</th><th scope="col">Serviço</th><th scope="col" class="n">Valor</th><th scope="col" class="n">Pago</th><th scope="col">Status</th></tr></thead>
+<tbody><sc-for list="{{contracts}}" as="c" hint-placeholder-count="4"><tr><td style="font-weight: 500">{{c.client}}</td><td>{{c.svc}}</td><td class="n">{{c.value}}</td><td class="n">{{c.paid}}</td><td>{{c.status}}</td></tr></sc-for></tbody>
+</table></div>
+</section>
+</sc-if>
+
+<!-- AGENTES DE IA -->
+<sc-if value="{{v.ai}}" hint-placeholder-val="{{false}}">
+<div class="banner">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">Próxima fase do projeto</span><span class="muted" style="font-size: 13px">O site e o CRM já guardam o que os agentes vão precisar: origem do lead (UTM), etapa do funil, segmento, consentimento para e-mail e histórico.</span></div>
+<span class="pill" style="background: #2E2D2B; color: #ECEAE5">Planejado</span>
+</div>
+<section class="section" aria-labelledby="h-flow">
+<h2 id="h-flow" class="h2">Como eles trabalham juntos</h2>
+<div class="flow6">
+<sc-for list="{{flow}}" as="f" hint-placeholder-count="6">
+<div class="card" style="padding: 16px; gap: 6px"><span class="eyebrow">{{f.n}}</span><span style="font-weight: 600">{{f.t}}</span><span class="muted" style="font-size: 13px">{{f.d}}</span></div>
+</sc-for>
+</div>
+</section>
+<div class="grid3">
+<sc-for list="{{agents}}" as="a" hint-placeholder-count="5">
+<article class="card">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><h3 style="font-weight: 600; font-size: 18px">{{a.name}}</h3><span class="pill" style="background: #2E2D2B; color: #ECEAE5">Planejado</span></div>
+<p class="muted">{{a.what}}</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{a.tasks}}" as="t" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start"><span class="dot" style="margin-top: 8px; background: #ECEAE5"></span><span>{{t.t}}</span></div></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid #2E2D2B">
+<span class="muted" style="font-size: 13px">Conecta com</span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{a.conns}}" as="c" hint-placeholder-count="3"><span class="pill" style="background: #222120; color: #ECEAE5; border: 1px solid #2E2D2B">{{c.t}}</span></sc-for></span>
+</div>
+<span class="muted" style="font-size: 13px">Aprovação humana: {{a.human}}</span>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- EQUIPE E PERMISSÕES -->
+<sc-if value="{{v.team}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{invite}}" hint-placeholder-val="{{false}}">
+<section class="card" aria-labelledby="h-inv">
+<h2 id="h-inv" class="h2">Convidar pessoa</h2>
+<div class="form">
+<div class="field" style="grid-column: span 2"><label for="i1">E-mail</label><input id="i1" class="in" type="email" placeholder="nome@noisystudio.com.br"></div>
+<div class="field" style="grid-column: span 2"><label for="i2">Perfil</label><select id="i2" class="in"><option>Comercial</option><option>Criação</option><option>Gestão de projetos</option><option>Convidado (só leitura)</option></select></div>
+<div class="form-a"><button type="button" class="btn" onClick="{{toggleInvite}}">Cancelar</button><button type="button" class="btn btn-p" onClick="{{sendInvite}}">Enviar convite</button></div>
+</div>
+</section>
+</sc-if>
+<div class="half">
+<section class="card" aria-labelledby="h-pp">
+<h2 id="h-pp" class="h2">Pessoas com acesso</h2>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #2E2D2B"><span class="avatar" aria-hidden="true">{{m.ini}}</span><div style="display: flex; flex-direction: column; flex: 1"><span style="font-weight: 500">{{m.name}}</span><span class="muted" style="font-size: 13px">Último acesso: {{m.last}}</span></div><span class="pill" style="background: #2E2D2B; color: #ECEAE5">{{m.role}}</span></div>
+</sc-for>
+</div>
+</section>
+<section class="card" aria-labelledby="h-perm">
+<h2 id="h-perm" class="h2">O que cada perfil pode fazer</h2>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Módulo</th><th scope="col">Fundador</th><th scope="col">Comercial</th><th scope="col">Criação</th></tr></thead>
+<tbody><sc-for list="{{matrix}}" as="r" hint-placeholder-count="7"><tr><td style="font-weight: 500">{{r.mod}}</td><td>{{r.f}}</td><td>{{r.c}}</td><td>{{r.d}}</td></tr></sc-for></tbody>
+</table></div>
+<p class="muted" style="font-size: 13px">Edita: cria e altera. Vê: só leitura. —: sem acesso. O financeiro é exclusivo do fundador.</p>
+</section>
+</div>
+</sc-if>
+
+</div>
+</main>
+</div>
+
+<sc-if value="{{lead.show}}" hint-placeholder-val="{{false}}">
+<button type="button" class="scrim" aria-label="Fechar detalhes do lead" onClick="{{closeLead}}"></button>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="ld-t">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="pill" style="align-self: flex-start; background: #2E2D2B; color: #ECEAE5">{{lead.stage}}</span><h2 id="ld-t" style="font-weight: 600; font-size: 26px; line-height: 1.15">{{lead.name}}</h2></div>
+<button type="button" class="btn btn-g" onClick="{{closeLead}}" aria-label="Fechar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<sc-if value="{{lead.canAdvance}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-p" onClick="{{lead.advance}}">Mover para {{lead.nextLabelLc}} →</button></sc-if>
+<dl class="dl">
+<dt>Origem</dt><dd>{{lead.src}}</dd>
+<dt>Segmento</dt><dd>{{lead.seg}}</dd>
+<dt>Interesse</dt><dd>{{lead.svc}}</dd>
+<dt>Responsável</dt><dd>{{lead.owner}}</dd>
+<dt>Entrou</dt><dd>{{lead.age}}</dd>
+</dl>
+<div class="field" style="padding-top: 24px; border-top: 1px solid #2E2D2B">
+<label for="ld-n">Anotação</label>
+<textarea id="ld-n" rows="4" class="in" style="padding: 12px 14px; resize: vertical" placeholder="Ex.: pediu proposta até sexta"></textarea>
+<button type="button" class="btn btn-sm" style="align-self: flex-start" onClick="{{lead.note}}">Salvar anotação</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 1px solid #2E2D2B">
+<h3 style="font-weight: 600; font-size: 15px">Histórico</h3>
+<sc-for list="{{lead.history}}" as="h" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 72px minmax(0,1fr); gap: 12px"><span class="muted">{{h.when}}</span><span>{{h.what}}</span></div></sc-for>
+</div>
+<div style="margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid #2E2D2B">
+<a class="btn btn-sm" href="Diagnostico.dc.html">Agendar diagnóstico</a>
+<button type="button" class="btn btn-g btn-sm" onClick="{{lead.lose}}">Marcar como perdido</button>
+</div>
+</aside>
+</sc-if>
+
+<sc-if value="{{ai.show}}" hint-placeholder-val="{{false}}">
+<button type="button" class="scrim" aria-label="Fechar relatório" onClick="{{closeAi}}"></button>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="ai-t" style="width: min(520px, 100%)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="eyebrow">RELATÓRIO DA IA · {{ai.when}}</span><h2 id="ai-t" style="font-weight: 600; font-size: 24px; line-height: 1.2">{{ai.title}}</h2></div>
+<button type="button" class="btn btn-g" onClick="{{closeAi}}" aria-label="Fechar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<p style="font-size: 16px; line-height: 1.6">{{ai.summary}}</p>
+<section style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 1px solid #2E2D2B" aria-labelledby="ai-a">
+<h3 id="ai-a" style="font-weight: 600; font-size: 15px">O que merece atenção</h3>
+<sc-for list="{{ai.alerts}}" as="x" hint-placeholder-count="3"><div style="display: flex; gap: 12px; align-items: flex-start"><span class="dot" style="margin-top: 8px; background: #F5492B"></span><span>{{x.t}}</span></div></sc-for>
+</section>
+<section style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 1px solid #2E2D2B" aria-labelledby="ai-r">
+<h3 id="ai-r" style="font-weight: 600; font-size: 15px">O que fazer agora</h3>
+<sc-for list="{{ai.actions}}" as="x" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; align-items: start"><span class="avatar" style="width: 24px; height: 24px; background: #2E2D2B; color: #ECEAE5">{{x.n}}</span><span>{{x.t}}</span></div></sc-for>
+</section>
+<div class="field" style="padding-top: 24px; border-top: 1px solid #2E2D2B">
+<label for="ai-q">Pergunte à IA sobre {{ai.area}}</label>
+<div style="display: flex; gap: 8px"><input id="ai-q" class="in" style="flex: 1; min-width: 0" placeholder="{{ai.hint}}"><button type="button" class="btn btn-p" onClick="{{ai.ask}}">Perguntar</button></div>
+</div>
+<div style="margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid #2E2D2B">
+<button type="button" class="btn btn-sm" onClick="{{ai.regen}}">Gerar de novo</button>
+<button type="button" class="btn btn-g btn-sm" onClick="{{ai.send}}">Enviar por e-mail toda segunda</button>
+</div>
+<p class="muted" style="font-size: 12px">Texto de exemplo. Na versão final, a IA lê os dados reais deste módulo e escreve o relatório.</p>
+</aside>
+</sc-if>
+
+<sc-if value="{{toast.show}}" hint-placeholder-val="{{false}}">
+<div class="toast" role="status"><span>{{toast.text}}</span><button type="button" class="btn btn-sm" style="border-color: #111111; color: #111111" onClick="{{toast.close}}">OK</button></div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var mod = st.mod || 'home';
+    var role = st.role || 'fundador';
+    var src = st.src || 'TODAS';
+    var pv = st.pv || 'list';
+    var set = function (o) { return function () { self.setState(o); }; };
+    var toastMsg = function (t, extra) { return function () { self.setState(Object.assign({ toast: t }, extra || {})); }; };
+    var moves = st.moves || {};
+    var tmoves = st.tmoves || {};
+
+    var mods = [
+      { id: 'home', label: 'Visão geral', crumb: 'PAINEL', title: 'Visão geral', sub: 'O resumo do mês e o que precisa de você hoje.', g: 0, icon: 'M3 12l9-8 9 8M5 10v10h14V10' },
+      { id: 'crm', label: 'CRM e leads', crumb: 'COMERCIAL', title: 'CRM e leads', sub: 'Cada lead, de onde veio e em que etapa está.', g: 1, icon: 'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8' },
+      { id: 'pro', label: 'Prospecção', crumb: 'COMERCIAL', title: 'Prospecção', sub: 'Empresas que a Noisy procura ativamente, com a cadência de e-mail e os toques manuais.', g: 1, icon: 'M22 2L11 13M22 2l-7 20-4-9-9-4z' },
+      { id: 'mkt', label: 'Marketing', crumb: 'COMERCIAL', title: 'Marketing', sub: 'Meta Ads, Google Ads, buscas e visitas no site.', g: 1, icon: 'M3 3v18h18M7 15l4-4 3 3 6-6' },
+      { id: 'proj', label: 'Projetos e demandas', crumb: 'OPERAÇÃO', title: 'Projetos e demandas', sub: 'Projetos no Método Reverb e o quadro de tarefas da equipe.', g: 2, icon: 'M3 5h18v14H3zM9 5v14M15 5v14' },
+      { id: 'apr', label: 'Aprovações', crumb: 'OPERAÇÃO', title: 'Aprovações', sub: 'O que está esperando a sua decisão.', g: 2, icon: 'M20 6L9 17l-5-5' },
+      { id: 'ai', label: 'Agentes de IA', crumb: 'AUTOMAÇÃO', title: 'Agentes de IA', sub: 'Tráfego, SDR, qualificação, agendamento e e-mail, trabalhando no mesmo funil.', g: 4, icon: 'M9 3h6M12 3v3M5 9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM9 13h.01M15 13h.01M2 12v3M22 12v3' },
+      { id: 'fin', label: 'Financeiro', crumb: 'GESTÃO', title: 'Financeiro', sub: 'Entradas, saídas, contas a receber e contratos.', g: 3, icon: 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' },
+      { id: 'team', label: 'Equipe e permissões', crumb: 'GESTÃO', title: 'Equipe e permissões', sub: 'Quem tem acesso e o que cada perfil pode fazer.', g: 3, icon: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z' }
+    ];
+    var access = {
+      fundador: { home: 'EDITA', crm: 'EDITA', pro: 'EDITA', proj: 'EDITA', apr: 'EDITA', mkt: 'EDITA', ai: 'EDITA', fin: 'EDITA', team: 'EDITA' },
+      comercial: { home: 'VÊ', crm: 'EDITA', pro: 'EDITA', proj: 'VÊ', apr: '—', mkt: 'VÊ', ai: 'VÊ', fin: '—', team: '—' },
+      criacao: { home: 'VÊ', crm: '—', pro: '—', proj: 'EDITA', apr: 'VÊ', mkt: '—', ai: '—', fin: '—', team: '—' }
+    };
+    var roleNames = { fundador: 'LUIZ · FUNDADOR', comercial: 'PERFIL COMERCIAL', criacao: 'PERFIL CRIAÇÃO' };
+    var can = function (m) { return access[role][m] !== '—'; };
+    var cur = mods.filter(function (m) { return m.id === mod; })[0];
+    var locked = !can(mod);
+
+    var on = 'background: #ECEAE5; color: #111111; border-color: #ECEAE5';
+    var navs = mods.map(function (m) {
+      var ok = can(m.id);
+      return { id: m.id, g: m.g, icon: m.icon, label: m.label, go: set({ mod: m.id }), current: m.id === mod ? 'page' : 'false', locked: !ok, hasCount: false, count: '' };
+    });
+
+    var srcNames2 = { 'META ADS': 'Meta Ads', 'GOOGLE': 'Google', 'INDICAÇÃO': 'Indicação', 'INSTAGRAM': 'Instagram', 'SITE': 'Site' };
+    var srcColor = { 'META ADS': ['#3B4CC0', '#FFFFFF'], 'GOOGLE': ['#ECEAE5', '#111111'], 'INDICAÇÃO': ['#F5492B', '#000000'], 'INSTAGRAM': ['#34332F', '#ECEAE5'], 'SITE': ['#5C5A55', '#FFFFFF'] };
+    var leads = [
+      { name: 'Clínica Sorriso Pleno', seg: 'Saúde', svc: 'Branding', src: 'META ADS', owner: 'Comercial', age: 'hoje', st: 0 },
+      { name: 'Transportes Horizonte', seg: 'Logística', svc: 'Rebranding', src: 'GOOGLE', owner: 'Comercial', age: '1 dia', st: 0 },
+      { name: 'Igreja Vida Nova', seg: 'Igrejas', svc: 'Identidade visual', src: 'INDICAÇÃO', owner: 'Luiz', age: '2 dias', st: 1 },
+      { name: 'Studio Pulse', seg: 'Academias', svc: 'Branding', src: 'INSTAGRAM', owner: 'Comercial', age: '3 dias', st: 1 },
+      { name: 'Mentora Ana R.', seg: 'Consultorias', svc: 'Criação de logo', src: 'SITE', owner: 'Luiz', age: '4 dias', st: 2 },
+      { name: 'Banda Maré Alta', seg: 'Artistas', svc: 'Identidade de EP', src: 'META ADS', owner: 'Comercial', age: '5 dias', st: 3 },
+      { name: 'TechNorte', seg: 'Tecnologia', svc: 'Branding', src: 'GOOGLE', owner: 'Luiz', age: '1 sem.', st: 3 },
+      { name: 'Café Raiz', seg: 'Varejo', svc: 'Rebranding', src: 'INDICAÇÃO', owner: 'Luiz', age: '1 sem.', st: 4 },
+      { name: 'Grupo Sólido', seg: 'Consultorias', svc: 'Branding', src: 'GOOGLE', owner: 'Luiz', age: '2 sem.', st: 5 },
+      { name: 'Academia Força', seg: 'Academias', svc: 'Criação de logo', src: 'META ADS', owner: 'Comercial', age: '2 sem.', st: 6 }
+    ];
+    var crmStages = ['Novo lead', 'Diagnóstico agendado', 'Diagnóstico feito', 'Proposta enviada', 'Negociação', 'Fechado', 'Perdido'];
+    leads.forEach(function (l, i) { l.id = 'l' + i; if (moves[l.id] !== undefined) l.st = moves[l.id]; });
+    var vis = leads.filter(function (l) { return src === 'TODAS' || l.src === src; });
+    var crmCols = crmStages.map(function (s, i) {
+      var cards = vis.filter(function (l) { return l.st === i; }).map(function (l) {
+        var c = srcColor[l.src]; return { name: l.name, seg: l.seg, svc: l.svc, src: srcNames2[l.src], owner: l.owner, age: l.age, srcBg: c[0], srcFg: c[1], open: set({ lead: l.id }) };
+      });
+      return { label: s, count: String(cards.length), cards: cards, empty: cards.length === 0 };
+    });
+    var srcNames = { 'TODAS': 'Todas', 'META ADS': 'Meta Ads', 'GOOGLE': 'Google', 'INDICAÇÃO': 'Indicação', 'INSTAGRAM': 'Instagram', 'SITE': 'Site' };
+    var srcFilters = ['TODAS', 'META ADS', 'GOOGLE', 'INDICAÇÃO', 'INSTAGRAM', 'SITE'].map(function (s) {
+      return { label: srcNames[s], on: s === src, pick: set({ src: s }) };
+    });
+
+    var reverb = ['Diagnóstico', 'Imersão', 'Estratégia', 'Criação', 'Apresentação', 'Ajustes', 'Entrega'];
+    var mkProj = function (client, svc, stageIdx, owner, due, status, caseHref, open) {
+      var st2 = { 'No prazo': ['#2E2D2B', '#ECEAE5'], 'Atenção': ['#F5492B', '#000000'], 'Aguardando cliente': ['#ECEAE5', '#111111'] }[status];
+      return { client: client, svc: svc, stage: reverb[stageIdx], pct: Math.round((stageIdx + 1) / 7 * 100) + '%', stepTxt: (stageIdx + 1) + ' de 7', owner: owner, due: due, status: status, stBg: st2[0], stFg: st2[1], caseHref: caseHref, open: String(open),
+        steps: reverb.map(function (n, i) { return { name: n, color: i < stageIdx ? '#ECEAE5' : (i === stageIdx ? '#F5492B' : '#34332F') }; }) };
+    };
+    var projects = [
+      mkProj('Projeto A · Saúde', 'Branding', 3, 'Luiz', '12 dez.', 'No prazo', 'Cases.dc.html', 4),
+      mkProj('Projeto B · Igreja', 'Identidade visual', 4, 'Luiz', '05 dez.', 'Aguardando cliente', 'Cases.dc.html', 2),
+      mkProj('Projeto C · Logística', 'Rebranding', 1, 'Criação', '20 jan.', 'No prazo', 'Cases.dc.html', 3),
+      mkProj('Projeto D · Academia', 'Criação de logo', 5, 'Criação', '28 nov.', 'Atenção', 'Cases.dc.html', 1)
+    ];
+
+    var team = [
+      { name: 'Luiz Feitosa', ini: 'LF', role: 'Fundador', last: 'agora' },
+      { name: '[Pessoa 2]', ini: 'P2', role: 'Comercial', last: 'ontem' },
+      { name: '[Pessoa 3]', ini: 'P3', role: 'Criação', last: 'hoje' },
+      { name: '[Convidado]', ini: 'CV', role: 'Só leitura', last: 'há 3 dias' }
+    ];
+    var prio = { 'Alta': ['#F5492B', '#000000'], 'Média': ['#ECEAE5', '#111111'], 'Baixa': ['#2E2D2B', '#ECEAE5'] };
+    var tasks = [
+      { title: 'Moodboard e direção visual', project: 'Projeto A · Saúde', prio: 'Alta', due: '22 nov.', owner: 'Luiz', ini: 'LF', col: 1, watch: 'Comercial' },
+      { title: 'Ajustar paleta do manual', project: 'Projeto D · Academia', prio: 'Alta', due: '21 nov.', owner: 'Criação', ini: 'CR', col: 2, watch: '' },
+      { title: 'Imersão: roteiro de entrevista', project: 'Projeto C · Logística', prio: 'Média', due: '25 nov.', owner: 'Criação', ini: 'CR', col: 0, watch: 'Luiz' },
+      { title: 'Apresentação da identidade', project: 'Projeto B · Igreja', prio: 'Média', due: '24 nov.', owner: 'Luiz', ini: 'LF', col: 3, watch: '' },
+      { title: 'Mockups de fachada e frota', project: 'Projeto C · Logística', prio: 'Baixa', due: '10 dez.', owner: 'Criação', ini: 'CR', col: 0, watch: '' },
+      { title: 'Exportar arquivos finais', project: 'Projeto D · Academia', prio: 'Média', due: '27 nov.', owner: 'Criação', ini: 'CR', col: 1, watch: '' },
+      { title: 'Publicar case no site', project: 'Projeto D · Academia', prio: 'Baixa', due: '02 dez.', owner: 'Luiz', ini: 'LF', col: 4, watch: 'Comercial' }
+    ];
+    tasks.forEach(function (t, i) { t.id = 't' + i; if (tmoves[t.id] !== undefined) t.col = tmoves[t.id]; });
+    var tcols = ['A fazer', 'Em andamento', 'Em revisão', 'Aguardando cliente', 'Concluído'];
+    var taskCols = tcols.map(function (s, i) {
+      var cards = tasks.filter(function (t) { return t.col === i; }).map(function (t) {
+        var p = prio[t.prio]; return { title: t.title, project: t.project, prio: t.prio, pBg: p[0], pFg: p[1], due: t.due, ini: t.ini, ownerName: t.owner, watch: t.watch, hasWatch: !!t.watch,
+          canMove: t.col < tcols.length - 1, nextLabelLc: tcols[Math.min(t.col + 1, tcols.length - 1)].toLowerCase(),
+          next: function () { var n = Object.assign({}, tmoves); n[t.id] = t.col + 1; self.setState({ tmoves: n, toast: 'Demanda movida para ' + tcols[t.col + 1].toLowerCase() }); } };
+      });
+      return { label: s, count: String(cards.length), cards: cards, empty: cards.length === 0 };
+    });
+    var projViews = [{ id: 'list', label: 'Projetos' }, { id: 'board', label: 'Quadro de demandas' }].map(function (v) {
+      return { label: v.label, on: v.id === pv, pick: set({ pv: v.id }) };
+    });
+
+    var aprState = st.apr || {};
+    var aprBase = [
+      { id: 'a1', what: 'Case Projeto D · Academia para o portfólio', kind: 'Case', by: 'Criação', since: '2 dias', href: 'Cases.dc.html' },
+      { id: 'a2', what: 'Manual da marca v2 · Projeto B · Igreja', kind: 'Entrega', by: 'Luiz', since: '1 dia', href: 'Projeto.dc.html' },
+      { id: 'a3', what: 'Post do blog: branding para logística', kind: 'Blog', by: 'Comercial', since: 'poucas horas', href: 'Blog.dc.html' },
+      { id: 'a4', what: 'Proposta Grupo Sólido', kind: 'Proposta', by: 'Comercial', since: 'poucas horas', href: 'Projeto.dc.html' },
+      { id: 'a5', what: 'Campanha Meta · Diagnóstico gratuito', kind: 'Anúncio', by: 'Comercial', since: '3 dias', href: 'Campanha.dc.html' }
+    ];
+    var decide = function (id, r) { return function () { var n = Object.assign({}, aprState); n[id] = r; self.setState({ apr: n, toast: r === 'ok' ? 'Aprovado. A equipe foi avisada.' : r ? 'Ajuste pedido. A equipe foi avisada.' : 'Decisão desfeita.' }); }; };
+    var approvals = aprBase.map(function (a) {
+      var r = aprState[a.id];
+      return Object.assign({}, a, { pending: !r, done: !!r, result: r === 'ok' ? 'Aprovado' : 'Ajuste pedido', dBg: r === 'ok' ? '#ECEAE5' : '#F5492B', dFg: '#111111', ok: decide(a.id, 'ok'), no: decide(a.id, 'no'), undo: decide(a.id, null) });
+    });
+    var pendingCount = approvals.filter(function (a) { return a.pending; }).length;
+    navs.forEach(function (n) { if (n.id === 'apr' && !n.locked && pendingCount) { n.hasCount = true; n.count = String(pendingCount); } });
+    var groups = ['', 'COMERCIAL', 'OPERAÇÃO', 'GESTÃO', 'AUTOMAÇÃO'].map(function (t, gi) { return { title: t, items: navs.filter(function (n) { return n.g === gi; }) }; });
+    var prim = { pro: ['Importar empresas', 'proImport'], crm: ['Novo lead', 'leadForm'], proj: ['Nova demanda', 'taskForm'], team: ['Convidar pessoa', 'invite'], home: ['Novo lead', 'home'] }[mod];
+    var primary = { show: !!prim && !locked && (mod !== 'home' || can('crm')), label: prim ? prim[0] : '', open: prim ? !!st[prim[1]] : false,
+      go: function () { if (!prim) return; if (prim[1] === 'home') { self.setState({ mod: 'crm', leadForm: true }); return; } var o = {}; o[prim[1]] = !st[prim[1]]; self.setState(o); } };
+
+    var pst = st.pst || {};
+    var ptd = st.ptd || {};
+    var pf = st.pf || 'TODAS';
+    var proBase = [
+      { id: 'p1', name: 'Transportadora A', who: 'Sócio', city: 'Campinas, SP', sig: 'Abriu filial em Curitiba', step: 'E-mail 2 · case CEAC', next: 'Próximo: Instagram, dia 6', status: 'cad' },
+      { id: 'p2', name: 'Armazém B', who: 'Diretor', city: 'Joinville, SC', sig: 'Galpão novo', step: 'LinkedIn · convite', next: 'Próximo: e-mail 2, dia 4', status: 'cad' },
+      { id: 'p3', name: 'Operador 3PL C', who: 'CEO', city: 'Goiânia, GO', sig: 'Logo diferente no caminhão e no site', step: 'E-mail 3 · preço', next: 'Próximo: e-mail 4, dia 15', status: 'cad' },
+      { id: 'p4', name: 'Transportadora D', who: 'Sócio', city: 'Curitiba, PR', sig: 'Renovou a frota', step: 'Respondeu ao e-mail 2', next: 'Interessado no diagnóstico', status: 'resp' },
+      { id: 'p5', name: 'Distribuidora E', who: 'Gerente comercial', city: 'Belo Horizonte, MG', sig: 'Vaga comercial aberta', step: 'Instagram · direct', next: 'Próximo: e-mail 3, dia 8', status: 'cad' },
+      { id: 'p6', name: 'Transportadora F', who: 'Sócio', city: 'Ribeirão Preto, SP', sig: 'Site sem versão de celular', step: 'Pediu para sair', next: 'Na lista de bloqueio', status: 'out' }
+    ];
+    var pstMeta = { cad: ['Em cadência', '#2E2D2B', '#ECEAE5'], resp: ['Respondeu', '#F5492B', '#000000'], pause: ['Pausada', '#ECEAE5', '#111111'], crm: ['No CRM', '#ECEAE5', '#111111'], out: ['Saiu da lista', '#222120', '#A29E96'] };
+    proBase.forEach(function (r) { if (pst[r.id]) r.status = pst[r.id]; });
+    var setP = function (id, v, msg) { return function () { var n = Object.assign({}, pst); n[id] = v; self.setState({ pst: n, toast: msg }); }; };
+    var pfMap = { 'TODAS': null, 'CAD': ['cad'], 'RESP': ['resp', 'crm'], 'PAUSA': ['pause', 'out'] };
+    var proRows = proBase.filter(function (r) { return !pfMap[pf] || pfMap[pf].indexOf(r.status) > -1; }).map(function (r) {
+      var m = pstMeta[r.status];
+      var act = r.status === 'cad' ? ['Pausar', setP(r.id, 'pause', r.name + ': cadência pausada')] : r.status === 'pause' ? ['Retomar', setP(r.id, 'cad', r.name + ': cadência retomada')] : r.status === 'resp' ? ['Passar para o CRM', setP(r.id, 'crm', r.name + ' entrou no CRM como novo lead')] : null;
+      return Object.assign({}, r, { status: m[0], bg: m[1], fg: m[2], hasAct: !!act, actLabel: act ? act[0] : '', act: act ? act[1] : null });
+    });
+    var proFilters = [['TODAS', 'Todas'], ['CAD', 'Em cadência'], ['RESP', 'Responderam'], ['PAUSA', 'Paradas']].map(function (f) { return { label: f[1], on: pf === f[0], pick: set({ pf: f[0] }) }; });
+    var todayBase = [
+      { id: 'd1', what: 'Convite no LinkedIn com nota', co: 'Armazém B · Diretor' },
+      { id: 'd2', what: 'Direct no Instagram', co: 'Distribuidora E · Gerente comercial' },
+      { id: 'd3', what: 'Seguir e reagir a um post', co: 'Transportadora A · Instagram' }
+    ];
+    var todayTasks = todayBase.map(function (t) { var d = !!ptd[t.id]; return { what: t.what, co: t.co, pending: !d, isDone: d, done: function () { var n = Object.assign({}, ptd); n[t.id] = true; self.setState({ ptd: n, toast: 'Toque registrado no histórico da empresa' }); } }; });
+    var todayLeft = todayTasks.filter(function (t) { return t.pending; }).length;
+    var chC = { 'E-mail': ['#ECEAE5', '#111111'], 'LinkedIn': ['#3B4CC0', '#FFFFFF'], 'Instagram': ['#34332F', '#ECEAE5'] };
+    var cadSteps = [['DIA 1', 'E-mail', 'Primeiro contato', 'Automático'], ['DIA 2', 'LinkedIn', 'Convite com nota', 'Manual'], ['DIA 3', 'Instagram', 'Seguir e reagir', 'Manual'], ['DIA 4', 'E-mail', 'Case CEAC', 'Automático, no mesmo fio'], ['DIA 6', 'Instagram', 'Direct', 'Manual'], ['DIA 8', 'E-mail', 'Preço e artigo', 'Automático'], ['DIA 15', 'E-mail', 'Encerramento', 'Automático']].map(function (c) { var k = chC[c[1]]; return { day: c[0], ch: c[1], t: c[2], how: c[3], bg: k[0], fg: k[1] }; });
+
+    var hw = [38, 46, 41, 55, 62, 58, 71, 80];
+    var hv = [412, 498, 446, 590, 668, 624, 765, 862];
+    var AI = {
+      home: { title: 'Resumo do mês', area: 'o painel', hint: 'Ex.: onde estou perdendo mais leads?',
+        summary: 'O mês está melhor que o anterior em volume: 38 leads, 12% a mais. O gargalo é o primeiro passo: só 55% dos leads chegam a agendar o diagnóstico. Dos 4 projetos ativos, 1 pede atenção.',
+        alerts: ['17 leads ainda não agendaram diagnóstico, 9 deles há mais de 3 dias.', 'Projeto D está com a entrega perto do prazo e uma parcela atrasada.', 'Há aprovações paradas esperando a sua decisão.'],
+        actions: ['Mandar uma mensagem de retomada para os leads sem diagnóstico agendado.', 'Revisar o Projeto D com a Criação hoje.', 'Abrir Aprovações e decidir os itens mais antigos.'] },
+      crm: { title: 'Leitura do CRM', area: 'os leads', hint: 'Ex.: qual origem traz clientes melhores?',
+        summary: 'Meta Ads traz mais leads (52), mas Google converte quase o dobro (9,7% contra 5,8%). Indicação é a melhor origem: 33% viram cliente.',
+        alerts: ['Leads de Meta Ads param mais na etapa de diagnóstico agendado.', 'Duas propostas estão sem resposta há mais de 5 dias.', 'Instagram gera leads, mas poucos chegam à proposta.'],
+        actions: ['Testar no Meta um anúncio que leve direto ao formulário de diagnóstico.', 'Fazer follow-up das propostas paradas.', 'Criar um pedido de indicação para clientes que já fecharam.'] },
+      pro: { title: 'Leitura da prospecção', area: 'a prospecção', hint: 'Ex.: qual e-mail está funcionando melhor?',
+        summary: 'Dados de exemplo. Das 20 empresas desta semana, 3 responderam e 1 marcou diagnóstico. O e-mail 2, com o case da CEAC, é o que mais gera resposta.',
+        alerts: ['Uma empresa respondeu e ainda não foi passada para o CRM.', 'Uma pessoa pediu para sair: ela já está na lista de bloqueio.', 'Há toques manuais de hoje ainda não feitos.'],
+        actions: ['Passar a resposta para o CRM e oferecer horários do diagnóstico.', 'Fazer os toques de LinkedIn e Instagram de hoje.', 'Importar as próximas 20 empresas com os sinais preenchidos.'] },
+      mkt: { title: 'Leitura de marketing', area: 'marketing', hint: 'Ex.: que conteúdo devo escrever agora?',
+        summary: 'As visitas cresceram nas últimas 8 semanas, de 412 para 862. A busca com mais potencial é "quanto custa identidade visual": muitas impressões, mas posição média 8,4.',
+        alerts: ['"Quanto custa identidade visual" aparece muito, mas ainda fora do top 5.', 'O remarketing do site gera poucos leads para o que custa.', 'Contas da Meta e do Google ainda não estão conectadas.'],
+        actions: ['Promover o artigo de preço nas redes e no Google Ads.', 'Pausar ou refazer a campanha de remarketing.', 'Conectar as contas para a IA ler os números reais.'] },
+      proj: { title: 'Leitura dos projetos', area: 'os projetos', hint: 'Ex.: quem está sobrecarregado?',
+        summary: 'Dois projetos estão no prazo, um aguarda o cliente e um pede atenção. A Criação concentra a maior parte das demandas abertas.',
+        alerts: ['Projeto D: ajustar a paleta do manual vence amanhã.', 'Projeto B está há dias aguardando aprovação do cliente.', 'Criação tem 4 demandas abertas ao mesmo tempo.'],
+        actions: ['Priorizar a paleta do Projeto D hoje.', 'Mandar um lembrete ao cliente do Projeto B.', 'Redistribuir uma demanda da Criação.'] },
+      apr: { title: 'Leitura das aprovações', area: 'as aprovações', hint: 'Ex.: o que é mais urgente?',
+        summary: 'Há itens esperando a sua decisão. O mais antigo é a campanha do diagnóstico gratuito, parada há 3 dias.',
+        alerts: ['A campanha da Meta só vai ao ar depois da sua aprovação.', 'O case do Projeto D está pronto para o portfólio.'],
+        actions: ['Aprovar ou ajustar a campanha primeiro.', 'Depois revisar o case e o manual do Projeto B.'] },
+      fin: { title: 'Leitura do financeiro', area: 'o financeiro', hint: 'Ex.: como fica o caixa no próximo mês?',
+        summary: 'As entradas superaram as saídas nos últimos 6 meses, com novembro como o melhor mês. Uma parcela está atrasada.',
+        alerts: ['Parcela 3 do Projeto D está atrasada.', 'Os gastos com mídia subiram em outubro.'],
+        actions: ['Cobrar a parcela do Projeto D.', 'Comparar o custo de mídia com os leads que ela trouxe.'] },
+      ai: { title: 'Plano dos agentes', area: 'os agentes', hint: 'Ex.: qual agente ativar primeiro?',
+        summary: 'Os cinco agentes ainda estão planejados. O caminho mais seguro é começar pelo SDR e pela qualificação, que já usam os dados do CRM, e ligar o gestor de tráfego depois de conectar Meta e Google.',
+        alerts: ['Meta, Google, WhatsApp e agenda ainda não estão conectados.', 'Os disparos de e-mail dependem do consentimento registrado no formulário.'],
+        actions: ['Definir o roteiro de qualificação (perguntas e critérios de lead bom).', 'Conectar WhatsApp e agenda.', 'Ativar o SDR em modo de rascunho, com aprovação humana.'] },
+      team: { title: 'Leitura de acessos', area: 'a equipe', hint: 'Ex.: quem tem acesso ao quê?',
+        summary: 'Quatro pessoas têm acesso ao painel. O financeiro está restrito ao fundador.',
+        alerts: ['O convidado não acessa há 3 dias.'],
+        actions: ['Revisar se o convidado ainda precisa de acesso.'] }
+    };
+    var a0 = AI[mod];
+    var aiVals = { show: !!st.ai && !locked, title: a0.title, area: a0.area, hint: a0.hint, summary: a0.summary, when: 'HOJE, 8:00',
+      alerts: a0.alerts.map(function (t) { return { t: t }; }), actions: a0.actions.map(function (t, i) { return { n: String(i + 1), t: t }; }),
+      ask: toastMsg('A IA vai responder aqui na versão final'), regen: toastMsg('Relatório atualizado'), send: toastMsg('Relatório semanal agendado para segunda, 8h') };
+    var curLead = leads.filter(function (l) { return l.id === st.lead; })[0];
+    var leadVals = { show: false };
+    if (curLead) {
+      var ns = Math.min(curLead.st + 1, 5);
+      leadVals = { show: !st.ai, name: curLead.name, stage: crmStages[curLead.st], src: srcNames2[curLead.src], seg: curLead.seg, svc: curLead.svc, owner: curLead.owner, age: curLead.age,
+        canAdvance: curLead.st < 5, nextLabelLc: crmStages[ns].toLowerCase(),
+        advance: function () { var n = Object.assign({}, moves); n[curLead.id] = ns; self.setState({ moves: n, toast: curLead.name + ' foi para ' + crmStages[ns].toLowerCase() }); },
+        lose: function () { var n = Object.assign({}, moves); n[curLead.id] = 6; self.setState({ moves: n, lead: null, toast: curLead.name + ' marcado como perdido' }); },
+        note: toastMsg('Anotação salva'),
+        history: [{ when: curLead.age, what: 'Entrou por ' + srcNames2[curLead.src] }, { when: '—', what: 'Responsável: ' + curLead.owner }, { when: '—', what: 'Etapa atual: ' + crmStages[curLead.st].toLowerCase() }] };
+    }
+    return {
+      flow: [
+        { n: '01', t: 'Tráfego', d: 'Anúncios trazem a visita' },
+        { n: '02', t: 'Lead entra', d: 'Formulário ou WhatsApp' },
+        { n: '03', t: 'SDR', d: 'Responde em minutos' },
+        { n: '04', t: 'Qualificação', d: 'Pontua e filtra' },
+        { n: '05', t: 'Agendamento', d: 'Marca o diagnóstico' },
+        { n: '06', t: 'E-mail', d: 'Nutre e lembra' }
+      ],
+      agents: [
+        { name: 'Gestor de tráfego', what: 'Acompanha as campanhas da Meta e do Google e sugere ajustes de verba e criativo.', human: 'mudanças de verba e anúncios novos', tasks: [{ t: 'Lê custo por lead e conversão por campanha' }, { t: 'Sugere pausar, escalar ou testar' }, { t: 'Relatório semanal no painel' }], conns: [{ t: 'Meta Ads' }, { t: 'Google Ads' }, { t: 'CRM' }] },
+        { name: 'SDR', what: 'Responde todo lead novo em minutos, no WhatsApp ou por e-mail, e puxa a conversa.', human: 'primeiras mensagens até o tom ser aprovado', tasks: [{ t: 'Primeiro contato com o lead' }, { t: 'Tira dúvidas sobre serviços e cases' }, { t: 'Leva para o diagnóstico' }], conns: [{ t: 'WhatsApp' }, { t: 'E-mail' }, { t: 'CRM' }] },
+        { name: 'Qualificação', what: 'Faz as perguntas certas e dá uma nota para cada lead, para o comercial focar nos melhores.', human: 'critérios de pontuação', tasks: [{ t: 'Segmento, porte e momento da empresa' }, { t: 'Nota de 0 a 100 no card do lead' }, { t: 'Move a etapa no CRM' }], conns: [{ t: 'CRM' }, { t: 'Formulário' }] },
+        { name: 'Agendamento', what: 'Encontra um horário livre e marca o diagnóstico sem troca de mensagens.', human: 'regras de agenda', tasks: [{ t: 'Oferece horários disponíveis' }, { t: 'Envia convite com link do Meet' }, { t: 'Lembra 1 dia e 1 hora antes' }], conns: [{ t: 'Google Agenda' }, { t: 'WhatsApp' }, { t: 'CRM' }] },
+        { name: 'Disparos de e-mail', what: 'Envia a newsletter e sequências por etapa do funil, só para quem aceitou receber.', human: 'cada campanha antes do envio', tasks: [{ t: 'Sequência para lead sem resposta' }, { t: 'Newsletter do Luiz' }, { t: 'Pós-projeto: pedido de depoimento' }], conns: [{ t: 'E-mail' }, { t: 'CRM' }, { t: 'Blog' }] }
+      ],
+      groups: groups, primary: primary, aiAvail: !locked, openAi: set({ ai: true, lead: null }), closeAi: set({ ai: false }), ai: aiVals, subtitle: cur.sub, goHome: set({ mod: 'home' }), role: role, roleName: roleNames[role],
+      pickRole: function (e) { self.setState({ role: e.target.value }); },
+      crumb: cur.crumb, title: cur.title, locked: locked,
+      v: { ai: mod === 'ai' && !locked, home: mod === 'home' && !locked, crm: mod === 'crm' && !locked, pro: mod === 'pro' && !locked, proj: mod === 'proj' && !locked, apr: mod === 'apr' && !locked, mkt: mod === 'mkt' && !locked, fin: mod === 'fin' && !locked, team: mod === 'team' && !locked },
+      goCrm: set({ mod: 'crm' }), goProj: set({ mod: 'proj' }),
+
+      kpis: (role === 'fundador' ? [
+        { label: 'Leads no mês', value: '38', trend: '+12% vs. mês anterior', trendColor: '#ECEAE5' },
+        { label: 'Diagnósticos feitos', value: '14', trend: '37% dos leads', trendColor: '#A29E96' },
+        { label: 'Projetos ativos', value: '4', trend: '1 precisa de atenção', trendColor: '#F5492B' },
+        { label: 'Receita do mês', value: 'R$ [VALOR]', trend: 'só o fundador vê', trendColor: '#A29E96' }
+      ] : [
+        { label: 'Leads no mês', value: '38', trend: '+12% vs. mês anterior', trendColor: '#ECEAE5' },
+        { label: 'Diagnósticos feitos', value: '14', trend: '37% dos leads', trendColor: '#A29E96' },
+        { label: 'Projetos ativos', value: '4', trend: '1 precisa de atenção', trendColor: '#F5492B' },
+        { label: 'Aprovações pendentes', value: String(pendingCount), trend: 'aguardando o fundador', trendColor: '#A29E96' }
+      ]),
+      funnel: [
+        { label: 'Novos leads', n: '38', pct: '100%', color: '#ECEAE5' },
+        { label: 'Diagnóstico agendado', n: '21', pct: '55%', color: '#ECEAE5' },
+        { label: 'Diagnóstico feito', n: '14', pct: '37%', color: '#ECEAE5' },
+        { label: 'Proposta enviada', n: '9', pct: '24%', color: '#ECEAE5' },
+        { label: 'Negociação', n: '5', pct: '13%', color: '#ECEAE5' },
+        { label: 'Fechado', n: '3', pct: '8%', color: '#F5492B' }
+      ],
+      today: [
+        { kind: 'Aprovação', text: String(pendingCount) + ' itens esperando sua decisão', bg: '#F5492B', fg: '#000000' },
+        { kind: 'Lead novo', text: 'Transportes Horizonte pediu diagnóstico pelo Google', bg: '#ECEAE5', fg: '#111111' },
+        { kind: 'Prazo', text: 'Ajustar paleta do manual (Projeto D) vence amanhã', bg: '#A29E96', fg: '#ECEAE5' },
+        { kind: 'Cliente', text: 'Projeto B aguarda aprovação da apresentação', bg: '#A29E96', fg: '#ECEAE5' }
+      ],
+      projects: projects,
+
+      crmKpis: [
+        { label: 'Leads em aberto', value: '29' }, { label: 'Taxa de diagnóstico', value: '37%' },
+        { label: 'Propostas no mês', value: '9' }, { label: 'Taxa de fechamento', value: '33%' }
+      ],
+      srcFilters: srcFilters, crmCols: crmCols,
+      leadForm: !!st.leadForm, toggleLeadForm: function () { self.setState({ leadForm: !st.leadForm }); },
+      origins: [
+        { src: 'Meta Ads', leads: '52', diag: '17', prop: '9', won: '3', conv: '5,8%' },
+        { src: 'Google', leads: '31', diag: '14', prop: '8', won: '3', conv: '9,7%' },
+        { src: 'Indicação', leads: '12', diag: '10', prop: '7', won: '4', conv: '33%' },
+        { src: 'Instagram', leads: '18', diag: '5', prop: '2', won: '1', conv: '5,6%' },
+        { src: 'Site (orgânico)', leads: '9', diag: '4', prop: '2', won: '1', conv: '11%' }
+      ],
+
+      projViews: projViews, projList: pv === 'list', projBoard: pv === 'board', taskCols: taskCols, team: team,
+      proImport: !!st.proImport, toggleProImport: function () { self.setState({ proImport: !st.proImport }); },
+      saveProImport: toastMsg('Lista recebida. Os e-mails serão validados antes de entrar na cadência.', { proImport: false }),
+      proKpis: [
+        { label: 'Empresas na lista', value: '100', sub: 'logística · exemplo' },
+        { label: 'Em cadência agora', value: '20', sub: 'semana 1 de 5' },
+        { label: 'Responderam', value: '3', sub: '15% das contatadas' },
+        { label: 'Diagnósticos marcados', value: '1', sub: 'meta da rodada: [definir]' }
+      ],
+      cadSteps: cadSteps, proRows: proRows, proEmpty: proRows.length === 0, proFilters: proFilters, todayTasks: todayTasks, todayLeft: todayLeft ? todayLeft + ' de 3 pendentes' : 'Tudo feito por hoje',
+      taskForm: !!st.taskForm, toggleTaskForm: function () { self.setState({ taskForm: !st.taskForm }); },
+
+      approvals: approvals,
+
+      conns: [
+        { name: 'Conectar Meta Ads', dot: '#A29E96', go: toastMsg('Conexão com a Meta entra na fase de desenvolvimento') },
+        { name: 'Conectar Google Ads', dot: '#A29E96', go: toastMsg('Conexão com o Google entra na fase de desenvolvimento') },
+        { name: 'Search Console', dot: '#A29E96', go: toastMsg('Conexão com o Search Console entra na fase de desenvolvimento') },
+        { name: 'Analytics', dot: '#A29E96', go: toastMsg('Conexão com o Analytics entra na fase de desenvolvimento') }
+      ],
+      mktKpis: [
+        { label: 'Investido no mês', value: 'R$ [X]', sub: 'Meta + Google' },
+        { label: 'Custo por lead', value: 'R$ [X]', sub: 'média das campanhas' },
+        { label: 'Visitas no site', value: '2.140', sub: 'últimos 30 dias' },
+        { label: 'Cliques no Google', value: '486', sub: 'busca orgânica, 30 dias' }
+      ],
+      meta: [
+        { name: 'Diagnóstico gratuito', spend: 'R$ [X]', leads: '24', cpl: 'R$ [X]' },
+        { name: 'Cases · carrossel', spend: 'R$ [X]', leads: '11', cpl: 'R$ [X]' },
+        { name: 'Remarketing site', spend: 'R$ [X]', leads: '3', cpl: 'R$ [X]' }
+      ],
+      gads: [
+        { name: 'Branding para empresas', clicks: '312', conv: '9', cpa: 'R$ [X]' },
+        { name: 'Identidade visual', clicks: '198', conv: '5', cpa: 'R$ [X]' },
+        { name: 'Rebranding', clicks: '74', conv: '2', cpa: 'R$ [X]' }
+      ],
+      queries: [
+        { q: 'estúdio de branding', clicks: '112', impr: '3.480', pos: '6,2' },
+        { q: 'quanto custa identidade visual', clicks: '87', impr: '5.910', pos: '8,4' },
+        { q: 'identidade visual para igreja', clicks: '64', impr: '1.220', pos: '4,1' },
+        { q: 'logo identidade visual branding diferença', clicks: '41', impr: '2.050', pos: '9,8' },
+        { q: 'branding para logística', clicks: '19', impr: '640', pos: '7,3' }
+      ],
+      weeks: hw.map(function (h, i) { return { label: 'S' + (i + 1), h: h + '%', v: hv[i].toLocaleString('pt-BR'), color: i === hw.length - 1 ? '#F5492B' : '#ECEAE5' }; }),
+      lead: leadVals, closeLead: set({ lead: null }),
+      toast: { show: !!st.toast, text: st.toast || '', close: set({ toast: null }) },
+      saveLead: toastMsg('Lead salvo em Novo lead', { leadForm: false }),
+      saveTask: toastMsg('Demanda criada e responsável avisado', { taskForm: false }),
+      sendInvite: toastMsg('Convite enviado por e-mail', { invite: false }),
+      channels: [{ name: 'Google orgânico', pct: '38%' }, { name: 'Meta Ads', pct: '27%' }, { name: 'Direto', pct: '19%' }, { name: 'Instagram', pct: '16%' }],
+
+      finKpis: [
+        { label: 'Receita no mês', value: 'R$ [X]', sub: 'contratos assinados' },
+        { label: 'A receber', value: 'R$ [X]', sub: 'próximos 30 dias' },
+        { label: 'Despesas no mês', value: 'R$ [X]', sub: 'fixas + mídia' },
+        { label: 'Margem', value: '[X]%', sub: 'receita − despesas' }
+      ],
+      months: [{ label: 'Jun', in: '55%', out: '40%' }, { label: 'Jul', in: '62%', out: '42%' }, { label: 'Ago', in: '48%', out: '45%' }, { label: 'Set', in: '70%', out: '44%' }, { label: 'Out', in: '76%', out: '50%' }, { label: 'Nov', in: '82%', out: '47%' }],
+      receivables: [
+        { client: 'Projeto A · Saúde', value: 'R$ [X]', what: 'Parcela 2 de 3', due: 'Vence 25/11', bg: '#ECEAE5', fg: '#111111' },
+        { client: 'Projeto B · Igreja', value: 'R$ [X]', what: 'Entrega final', due: 'Vence 05/12', bg: '#34332F', fg: '#ECEAE5' },
+        { client: 'Projeto D · Academia', value: 'R$ [X]', what: 'Parcela 3 de 3', due: 'Atrasada', bg: '#F5492B', fg: '#000000' }
+      ],
+      contracts: [
+        { client: 'Projeto A · Saúde', svc: 'Branding', value: 'R$ [X]', paid: '1 de 3', parts: '3x', status: 'Ativo' },
+        { client: 'Projeto B · Igreja', svc: 'Identidade visual', value: 'R$ [X]', paid: '1 de 2', parts: '2x', status: 'Ativo' },
+        { client: 'Projeto C · Logística', svc: 'Rebranding', value: 'R$ [X]', paid: '1 de 4', parts: '4x', status: 'Ativo' },
+        { client: 'Projeto D · Academia', svc: 'Criação de logo', value: 'R$ [X]', paid: '2 de 3', parts: '3x', status: 'Em atraso' }
+      ],
+
+      invite: !!st.invite, toggleInvite: function () { self.setState({ invite: !st.invite }); },
+      matrix: mods.map(function (m) { var t = function (v) { return v === 'EDITA' ? 'Edita' : v === 'VÊ' ? 'Vê' : '—'; }; return { mod: m.title, f: t(access.fundador[m.id]), c: t(access.comercial[m.id]), d: t(access.criacao[m.id]) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Noisy — páginas de serviço</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* acessibilidade: foco visível e movimento reduzido */
+:focus-visible{outline:2px solid #ECEAE5;outline-offset:3px;box-shadow:0 0 0 5px #111111}
+a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+body{margin:0}
+a{color:#ECEAE5;text-decoration:none}
+a:hover{color:#F5492B}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+.row3{display:grid;grid-template-columns:minmax(0,0.5fr) minmax(0,1fr) minmax(0,1.6fr);gap:24px}
+.ph{position:relative;background-color:#1C1B1A;background-image:radial-gradient(#3A3936 1px,transparent 1px);background-size:12px 12px;border:1px solid #ECEAE5;border-radius:8px;overflow:hidden}
+.btn-dark:hover{background:#E82600 !important;color:#000000 !important}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+@container (max-width:1000px){.g3,.split{grid-template-columns:minmax(0,1fr);gap:16px}}
+@container (max-width:640px){.row3{grid-template-columns:minmax(0,1fr);gap:4px}.wrap{padding:0 16px}.big{font-size:40px !important}}
+
+/* filtro único das imagens de case: harmoniza cores; no hover mostra a cor original */
+img[src*="_blob/"]{filter:saturate(.92) contrast(1.04) brightness(.99) sepia(.03);transition:filter .5s ease}
+a:hover img[src*="_blob/"],img[src*="_blob/"]:hover{filter:none}
+
+/* leitura v1: texto corrido em sans, etiquetas em mono */
+p:not([style*="letter-spacing"]):not(.lbl),li:not([style*="letter-spacing"]),[style*="line-height: 1.5"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3),[style*="line-height: 1.6"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3){font-family:'Inter Tight',system-ui,sans-serif;font-weight:400}
+p:not([style*="letter-spacing"])[style*="font-size: 13px"],p:not([style*="letter-spacing"])[style*="font-size: 14px"],span[style*="font-size: 14px; line-height"],span[style*="font-size: 15px; line-height"],p:not([style*="letter-spacing"])[style*="font-size: 15px"]{font-size:17px !important;line-height:1.55 !important}
+[style*="font-size: 10.5px"],[style*="font-size: 11px"]{font-size:12px !important}
+</style>
+</helmet>
+<div style="container-type: inline-size; width: 100%; min-height: 100vh; background-color: #111111; background-image: radial-gradient(#34332F 1px, transparent 1px); background-size: 16px 16px; color: #ECEAE5; font-family: 'IBM Plex Mono', ui-monospace, monospace">
+
+<div style="position: sticky; top: 0; z-index: 5; border-bottom: 1px solid #ECEAE5; background: rgba(17,17,17,0.94)">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap">
+<span style="font-size: 11px; letter-spacing: 0.04em; color: #A29E96">[PÁGINAS DE SERVIÇO] VER:</span>
+<div role="group" aria-label="Serviço" style="display: flex; gap: 4px; padding: 4px; border: 1px solid #ECEAE5; border-radius: 999px; flex-wrap: wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.active}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="background: #ECEAE5; color: #111111">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; padding-bottom: 12px; font-size: 11px; line-height: 1.5; letter-spacing: 0.02em">
+<p style="margin: 0; color: #34332F">[COMO APARECE NO GOOGLE] noisystudio.com.br{{s.url}}</p>
+<p style="margin: 0; font-size: 14px; color: #111111">{{s.seoTitle}}</p>
+<p style="margin: 0; color: #34332F">{{s.seoDesc}}</p>
+</div>
+</div>
+
+<header style="border-bottom: 1px solid #ECEAE5">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap">
+<a href="Home.dc.html" style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.03em">Noisy®</a>
+<nav aria-label="Principal" style="display: flex; gap: 32px; font-size: 12px; letter-spacing: 0.04em; flex-wrap: wrap"><a href="Cases.dc.html">[CASES]</a><a href="Servicos.dc.html" aria-current="page">SERVIÇOS</a><a href="Metodo.dc.html">MÉTODO</a><a href="Sobre.dc.html">SOBRE</a><a href="Blog.dc.html">BLOG</a></nav>
+</div>
+</header>
+
+<main>
+
+<section style="padding: 40px 0 56px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em"><a href="Servicos.dc.html">SERVIÇOS</a> / {{s.crumb}}</p>
+<h1 class="big" style="margin: 0; max-width: 20ch; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 72px; line-height: 0.95; letter-spacing: -0.025em">{{s.h1}}</h1>
+<div class="split" style="padding-top: 16px; border-top: 1px solid #ECEAE5">
+<p style="margin: 0; font-size: 12px; line-height: 1.6; letter-spacing: 0.04em">[MÉTODO REVERB]<br>[ATENDIMENTO EM TODO O BRASIL]<br>[MANUAL DA MARCA INCLUSO]</p>
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 720px">
+<p style="margin: 0; font-size: 16px; line-height: 1.6">{{s.intro}}</p>
+<a class="btn-dark" href="Diagnostico.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #ECEAE5; color: #111111; font-size: 13px; font-weight: 500; letter-spacing: 0.04em"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #E82600; color: #000000"></span>FAZER DIAGNÓSTICO DE MARCA ↗</a>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="s1" style="border-top: 1px solid #ECEAE5; padding: 48px 0">
+<div class="wrap split">
+<h2 id="s1" style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em">[01] {{s.whatTitle}}</h2>
+<p style="margin: 0; max-width: 720px; font-size: 15px; line-height: 1.65">{{s.what}}</p>
+</div>
+</section>
+
+<section aria-labelledby="s2" style="border-top: 1px solid #ECEAE5; padding: 48px 0">
+<div class="wrap split">
+<h2 id="s2" style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em">[02] O QUE ESTÁ INCLUSO</h2>
+<ul style="margin: 0; padding: 0; list-style: none; max-width: 720px">
+<sc-for list="{{s.includes}}" as="it" hint-placeholder-count="6">
+<li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #ECEAE5; font-size: 15px; line-height: 1.45"><span aria-hidden="true" style="color: #F5492B">●</span><span>{{it}}</span></li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="s3" style="border-top: 1px solid #ECEAE5; padding: 48px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<h2 id="s3" style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em">[03] PARA QUEM É</h2>
+<div class="g3">
+<sc-for list="{{s.forWho}}" as="w" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border: 1px solid #ECEAE5; border-radius: 8px; background: #1C1B1A">
+<p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em">{{w.t}}</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #A29E96">{{w.d}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="s4" style="border-top: 1px solid #ECEAE5; padding: 48px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="s4" style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em">[04] COMO FUNCIONA · MÉTODO REVERB</h2>
+<sc-for list="{{s.steps}}" as="st" hint-placeholder-count="4">
+<div class="row3" style="padding: 16px 0; border-bottom: 1px solid #ECEAE5; font-size: 15px; line-height: 1.45"><span style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.03em">{{st.n}}</span><span>{{st.t}}</span><span style="color: #A29E96">{{st.d}}</span></div>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="s5" style="border-top: 1px solid #ECEAE5; padding: 48px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; gap: 24px; font-size: 13px; letter-spacing: 0.04em"><h2 id="s5" style="margin: 0; font-size: 13px; font-weight: 500">[05] CASES DE {{s.crumb}}</h2><a href="Cases.dc.html" style="font-weight: 500">[VER TODOS] ↗</a></div>
+<div class="g3">
+<sc-for list="{{s.cases}}" as="c" hint-placeholder-count="3">
+<a href="{{c.href}}" style="display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{c.img}}" hint-placeholder-val="{{false}}">
+<div style="aspect-ratio: 1 / 1; border: 1px solid #ECEAE5; border-radius: 8px; overflow: hidden; background: #122B40"><img src="{{c.img}}" alt="{{c.alt}}" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%"></div>
+</sc-if>
+<sc-if value="{{c.noImg}}" hint-placeholder-val="{{true}}">
+<div class="ph" style="aspect-ratio: 1 / 1"><p style="position: absolute; left: 12px; bottom: 10px; margin: 0; font-size: 11px; color: #A29E96">[1:1 · 2000 × 2000]</p></div>
+</sc-if>
+<span style="font-size: 12px; font-weight: 500; letter-spacing: 0.04em">{{c.name}}</span>
+<span style="font-size: 13px; line-height: 1.5">{{c.line}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="s6" style="border-top: 1px solid #ECEAE5; padding: 48px 0">
+<div class="wrap split">
+<h2 id="s6" style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em">[06] PERGUNTAS FREQUENTES</h2>
+<div style="max-width: 760px">
+<sc-for list="{{s.faqs}}" as="f" hint-placeholder-count="5">
+<details style="border-bottom: 1px solid #ECEAE5">
+<summary style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em"><span>{{f.q}}</span><span class="plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400">+</span></summary>
+<p style="margin: 0 0 18px; font-size: 14px; line-height: 1.65; color: #C8C5BE">{{f.a}}</p>
+</details>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="s7" style="border-top: 1px solid #ECEAE5; padding: 72px 0 96px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<h2 id="s7" class="big" style="margin: 0; max-width: 1100px; font-weight: 500; font-size: 30px; line-height: 1.25; text-transform: uppercase">{{s.cta}}</h2>
+<a class="btn-dark" href="Diagnostico.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #ECEAE5; color: #111111; font-size: 13px; font-weight: 500; letter-spacing: 0.04em"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #E82600; color: #000000"></span>FAZER DIAGNÓSTICO DE MARCA ↗</a>
+<p style="margin: 16px 0 0; max-width: 760px; font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: #A29E96">{{s.fine}}</p>
+</div>
+</section>
+
+</main>
+
+<dc-import name="Rodape" hint-size="100%,760px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var cur = st.cur || 'branding';
+    var AMB = { name: 'AMBGEO', line: 'Guiando alunos de geotecnologia com uma marca que vem dos mapas.', img: '/_blob/518ee7fbcd9482be1294c6a82b346013', noImg: false, alt: 'Símbolo da AmbGEO em placa redonda', href: 'Case.dc.html' };
+    var VER = { name: 'VERTRI', line: 'Criando a identidade visual de uma consultoria que leva empresas ao próximo nível.', img: '/_blob/7581ee30b1796c32db1c1f39ab3b29ad', noImg: false, alt: 'Símbolo da Vertri: degraus azuis sobre fundo azul-marinho', href: 'CaseVertri.dc.html' };
+    var CEAC = { name: 'CEAC LOGÍSTICA', line: 'Redesenhando uma marca de logística a partir de um símbolo cristão.', img: '/_blob/363348c10d023ef0a03b148db7b6bfdc', noImg: false, alt: 'Logo da CEAC Logística sobre fundo azul-marinho', href: 'CaseCeac.dc.html' };
+    var NOVA = { name: 'AILTON NOVA FACE', line: 'Dando identidade ao EP que celebra 40 anos de missão.', img: '/_blob/a5c23ba0b8c006ebc8d814f69847e77a', noImg: false, alt: 'Toca-discos ilustrado da capa do EP 40 anos de missão', href: 'CaseAilton.dc.html' };
+    var JOAO = { name: 'JOÃO CRUZ', line: 'Uma marca de advocacia fora do padrão do mercado: o símbolo que vira o T de justiça.', img: '/_blob/4accc73fd368066594e31446e6d4257f', noImg: false, alt: 'Símbolo João Cruz em branco sobre preto', href: 'CaseJoao.dc.html' };
+    var STEPS = [
+      { n: '1/4', t: 'Imersão', d: 'Entendemos o seu negócio, o seu público e as particularidades do seu mercado.' },
+      { n: '2/4', t: 'Estratégia', d: 'Estudamos concorrentes, tendências e oportunidades, definimos o caminho da marca e aprovamos o moodboard com você.' },
+      { n: '3/4', t: 'Verbal e visual', d: 'Definimos tom de voz e mensagens; depois criamos logo, cores, tipografia e elementos gráficos.' },
+      { n: '4/4', t: 'Implementação', d: 'Você aprova num link e recebe o manual da marca com todos os arquivos.' }
+    ];
+    var FAQ_CUSTO = { q: 'Quanto custa?', a: 'Depende do tamanho da empresa e do que o projeto precisa incluir. Depois do diagnóstico de marca, a Noisy envia uma proposta com escopo, prazo e investimento, sem compromisso.' };
+    var FAQ_DIAG = { q: 'Como funciona o diagnóstico de marca?', a: 'É gratuito e leva 30 minutos. Você preenche o formulário, o time da Noisy chama no WhatsApp para entender o momento da sua empresa e, se fizer sentido, marca uma conversa online para olhar a sua marca com você.' };
+    var FAQ_PRAZO = { q: 'Quanto tempo leva?', a: 'Em média, cerca de 8 semanas, do primeiro encontro à entrega do manual. O prazo exato entra na proposta, porque muda com o tamanho do projeto.' };
+    var FAQ_LONGE = { q: 'Vocês atendem fora de São Paulo?', a: 'Sim. A Noisy atende empresas de todo o Brasil de forma remota: as reuniões são online e a aprovação acontece por um link.' };
+    var S = {
+      branding: {
+        label: 'BRANDING', crumb: 'BRANDING', url: '/branding',
+        seoTitle: 'Branding para Empresas | Noisy Design Studio',
+        seoDesc: 'Branding estratégico para empresas de todo o Brasil: posicionamento, tom de voz e identidade visual com o Método Reverb. Faça o diagnóstico de marca.',
+        h1: 'Branding para empresas que querem ser escolhidas, e não comparadas.',
+        intro: 'Branding é decidir o que a sua marca representa e fazer o mercado perceber isso em cada contato: no tom de voz, no logo, nas cores e na experiência. Na Noisy, o projeto começa pela estratégia e termina num manual que a sua equipe consegue usar no dia a dia.',
+        whatTitle: 'O QUE É BRANDING',
+        what: 'Branding é a gestão da percepção de uma marca. A identidade visual cuida de como a marca aparece; o branding define antes o que ela é, o que faz e como fala. Uma marca bem construída para de competir só por preço, porque o cliente entende o que a torna diferente e passa a lembrar dela.',
+        includes: ['Reuniões de imersão no seu negócio', 'Investigação de mercado e de concorrentes', 'Posicionamento e big idea', 'Arquétipo e tom de voz', 'Identidade visual completa: logo, cores, tipografia e grafismos', 'Manual da marca num link, com aprovação e arquivos para baixar'],
+        forWho: [
+          { t: 'Empresas que cresceram e a marca ficou para trás', d: 'O negócio mudou de patamar, mas a imagem ainda parece a do começo.' },
+          { t: 'Quem vai lançar algo novo', d: 'Uma escola, um produto ou uma nova frente que precisa nascer com posicionamento claro.' },
+          { t: 'Marcas que só competem por preço', d: 'Quando o cliente não vê diferença, ele escolhe o mais barato. Branding muda essa conversa.' }
+        ],
+        steps: STEPS, cases: [AMB, VER, CEAC],
+        faqs: [
+          { q: 'Qual a diferença entre branding e identidade visual?', a: 'A identidade visual é a parte que se vê: logo, cores, tipografia e aplicações. O branding inclui a identidade visual e vem antes dela, definindo posicionamento, mensagem e tom de voz. Sem essa base, o visual fica bonito, mas não diz nada.' },
+          FAQ_CUSTO, FAQ_PRAZO, FAQ_DIAG, FAQ_LONGE,
+          { q: 'O que eu recebo no final?', a: 'Um manual da marca num link, com a parte verbal e a visual, e os arquivos do logo em SVG, PNG e PDF. O mesmo link serve para a sua equipe consultar sempre que precisar.' }
+        ],
+        cta: 'Se a sua empresa já cresceu e a marca ainda não conta isso, o primeiro passo é o diagnóstico.',
+        fine: 'A Noisy Design Studio faz branding para empresas, consultorias, escolas, igrejas, artistas, academias e marcas de logística, com atendimento remoto em todo o Brasil. Cada projeto de branding inclui posicionamento, identidade verbal, identidade visual e manual da marca.'
+      },
+      identidade: {
+        label: 'IDENTIDADE VISUAL', crumb: 'IDENTIDADE VISUAL', url: '/identidade-visual',
+        seoTitle: 'Identidade Visual para Empresas | Noisy Design Studio',
+        seoDesc: 'Criação de identidade visual completa: logo, cores, tipografia, aplicações e manual da marca. Atendimento em todo o Brasil.',
+        h1: 'Identidade visual para empresas: a mesma marca em todo lugar.',
+        intro: 'Identidade visual é o conjunto de elementos que faz a sua marca ser reconhecida antes mesmo de alguém ler o nome: logo, cores, tipografia, grafismos e as regras para aplicar tudo isso. Feita com método, ela funciona igual no Instagram, na fachada e na proposta comercial.',
+        whatTitle: 'O QUE É IDENTIDADE VISUAL',
+        what: 'É o sistema visual da marca. O logo é só uma parte dele: junto vêm a paleta de cores, as fontes, os elementos gráficos e um manual que diz como usar cada um. Com esse sistema, qualquer pessoa da equipe consegue criar uma peça que parece da mesma empresa.',
+        includes: ['Logo principal e variações (horizontal, símbolo, negativa)', 'Paleta de cores com HEX, RGB, CMYK e Pantone', 'Tipografia da marca', 'Grafismos e padrões', 'Aplicações: papelaria, redes sociais, uniforme e materiais da empresa', 'Manual da marca com área de segurança e usos incorretos'],
+        forWho: [
+          { t: 'Empresas que estão abrindo', d: 'Começar com uma identidade profissional evita refazer tudo daqui a um ano.' },
+          { t: 'Marcas sem padrão', d: 'Cada post, cartão e apresentação sai de um jeito, e o cliente não reconhece a empresa.' },
+          { t: 'Equipes que vivem refazendo peças', d: 'Com o manual, o time sabe exatamente quais cores, fontes e formatos usar.' }
+        ],
+        steps: STEPS, cases: [AMB, VER, NOVA],
+        faqs: [
+          { q: 'Logo e identidade visual são a mesma coisa?', a: 'Não. O logo é o símbolo ou o nome desenhado. A identidade visual é o sistema completo: logo, cores, tipografia, grafismos e as regras de uso. É ela que mantém a marca coerente em todos os lugares.' },
+          FAQ_CUSTO, FAQ_PRAZO, FAQ_DIAG,
+          { q: 'Quais arquivos eu recebo?', a: 'O logo e as variações em SVG, PNG e PDF para impressão, os códigos de cor, as fontes indicadas e o manual da marca num link e em PDF.' },
+          { q: 'Consigo usar a identidade no Canva e nas redes sociais?', a: 'Sim. As cores vão em códigos que funcionam em qualquer ferramenta, e os arquivos do logo servem tanto para o digital quanto para a gráfica.' }
+        ],
+        cta: 'Se cada peça da sua empresa sai de um jeito, está na hora de uma identidade visual de verdade.',
+        fine: 'A Noisy Design Studio cria identidade visual para empresas de todo o Brasil, com logo, paleta de cores, tipografia, grafismos, aplicações e manual da marca. O atendimento é remoto e o processo segue o Método Reverb.'
+      },
+      logo: {
+        label: 'CRIAÇÃO DE LOGO', crumb: 'CRIAÇÃO DE LOGO', url: '/criacao-de-logo',
+        seoTitle: 'Criação de Logo Profissional | Noisy Design Studio',
+        seoDesc: 'Criação de logo profissional a partir de estratégia: conceito, versões e arquivos para impressão e digital. Peça seu diagnóstico de marca.',
+        h1: 'Criação de logo profissional, desenhado a partir do que a sua marca precisa dizer.',
+        intro: 'Um bom logo não é só bonito: ele é lembrado, funciona em tamanho pequeno e conta algo sobre o negócio. Na Noisy, todo logo nasce de um conceito criado para a sua empresa, e nunca de um modelo pronto.',
+        whatTitle: 'O QUE FAZ UM BOM LOGO',
+        what: 'Um logo profissional é simples o bastante para ser reconhecido de longe, versátil para funcionar do ícone do aplicativo à fachada, e único para não ser confundido com o do concorrente. Por isso ele começa por perguntas sobre o negócio, e não pelo desenho.',
+        includes: ['Briefing e pesquisa sobre o seu negócio', 'Conceito e rascunhos', 'Logo principal, versão horizontal, símbolo e versão negativa', 'Tamanho mínimo e área de proteção', 'Arquivos em SVG, PNG e PDF para impressão'],
+        forWho: [
+          { t: 'Quem está abrindo um negócio', d: 'O logo é a primeira impressão da empresa, no cartão, no perfil e na fachada.' },
+          { t: 'Quem tem um logo feito às pressas', d: 'Aquele logo provisório que virou definitivo e já não representa a empresa.' },
+          { t: 'Quem quer um logo exclusivo', d: 'Criado do zero, sem modelo pronto e sem risco de parecer com o de outra marca.' }
+        ],
+        steps: STEPS, cases: [JOAO, AMB, NOVA],
+        faqs: [
+          { q: 'Qual a diferença entre um logo feito por IA e um feito por designer?', a: 'A IA gera opções rápidas a partir de padrões que já existem. Um designer cria a partir da estratégia do seu negócio, garante que o logo funcione em todos os tamanhos e entrega um desenho exclusivo, pensado para durar.' },
+          FAQ_CUSTO, FAQ_PRAZO, FAQ_DIAG,
+          { q: 'Posso registrar o logo no INPI?', a: 'O logo é criado do zero para a sua empresa. O registro é feito no INPI, e a Noisy pode orientar sobre o caminho.' },
+          { q: 'Só o logo resolve?', a: 'Para começar, um bom logo já faz diferença. Mas, se a marca vai aparecer em muitos lugares, vale incluir cores, tipografia e manual, que é o projeto de identidade visual.' }
+        ],
+        cta: 'Antes de desenhar o seu logo, a Noisy quer entender o seu negócio. Comece pelo diagnóstico.',
+        fine: 'A Noisy Design Studio faz criação de logo profissional para empresas, artistas, igrejas e marcas de todo o Brasil. Cada logo é exclusivo e entregue com versões, tamanho mínimo, área de proteção e arquivos para impressão e digital.'
+      },
+      rebranding: {
+        label: 'REBRANDING', crumb: 'REBRANDING', url: '/rebranding',
+        seoTitle: 'Rebranding de Marca | Noisy Design Studio',
+        seoDesc: 'Rebranding para marcas que cresceram e não se reconhecem mais na própria imagem: diagnóstico, novo posicionamento e nova identidade.',
+        h1: 'Rebranding para marcas que cresceram e não se reconhecem mais na própria imagem.',
+        intro: 'Um rebranding não começa do zero: ele começa pelo que a sua marca já construiu. A Noisy identifica o que tem valor e deve ficar, o que atrapalha e deve mudar, e desenha a nova fase sem perder quem já conhece você.',
+        whatTitle: 'O QUE É REBRANDING',
+        what: 'Rebranding é a renovação de uma marca que já existe. Pode ser uma atualização visual, um novo posicionamento ou os dois. No case da AmbGEO, por exemplo, a folha da marca anterior foi mantida e ganhou um sentido novo, ligado ao propósito de guiar os alunos.',
+        includes: ['Diagnóstico da marca atual: o que manter e o que mudar', 'Novo posicionamento e mensagem', 'Nova identidade verbal e visual', 'Plano de transição da marca antiga para a nova', 'Manual da marca atualizado'],
+        forWho: [
+          { t: 'Empresas que mudaram de público ou de serviço', d: 'A marca foi criada para um negócio que hoje é outro.' },
+          { t: 'Marcas que parecem amadoras', d: 'A empresa é séria e profissional, mas a imagem não transmite isso.' },
+          { t: 'Novas fases', d: 'Fusões, novas unidades ou uma mudança de rumo que pede uma marca à altura.' }
+        ],
+        steps: STEPS, cases: [AMB, CEAC, VER],
+        faqs: [
+          { q: 'Vou perder os clientes que já conhecem a minha marca?', a: 'Não, se o rebranding for bem feito. A Noisy mantém os elementos que já têm valor, como fez com a folha da AmbGEO, e planeja a transição para que os clientes reconheçam a evolução.' },
+          FAQ_CUSTO, FAQ_PRAZO, FAQ_DIAG,
+          { q: 'Preciso mudar o nome da empresa?', a: 'Na maioria dos casos, não. O diagnóstico mostra se o problema está no nome, no posicionamento ou só no visual.' },
+          { q: 'Como fica a transição?', a: 'O projeto inclui um plano de troca: o que muda primeiro, como comunicar a nova marca e quais materiais precisam ser refeitos.' }
+        ],
+        cta: 'Se a sua marca não acompanha mais a sua empresa, o diagnóstico mostra o que manter e o que mudar.',
+        fine: 'A Noisy Design Studio faz rebranding de marcas de todo o Brasil, com diagnóstico da marca atual, novo posicionamento, nova identidade visual e plano de transição. Atendimento remoto, com o Método Reverb.'
+      }
+    };
+    var order = ['branding', 'identidade', 'logo', 'rebranding'];
+    var on = 'min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: #ECEAE5; color: #111111; font-family: inherit; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer';
+    var off = 'min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #ECEAE5; font-family: inherit; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer';
+    return {
+      s: S[cur],
+      tabs: order.map(function (k) {
+        return { label: S[k].label, active: k === cur, style: k === cur ? on : off, pick: function () { self.setState({ cur: k }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

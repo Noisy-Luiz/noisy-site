@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Noisy Design Studio — home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* acessibilidade: foco visível e movimento reduzido */
+:focus-visible{outline:2px solid #ECEAE5;outline-offset:3px;box-shadow:0 0 0 5px #111111}
+a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.px{font-family:'Inter Tight',system-ui,sans-serif;font-weight:500;line-height:.92;letter-spacing:-0.045em}
+.ph{position:relative;background-color:#1C1B1A;background-image:radial-gradient(#3A3936 1px,transparent 1px);background-size:12px 12px;border-radius:8px;overflow:hidden}
+.ph p{position:absolute;left:16px;bottom:12px;margin:0;font-size:11px;color:#A29E96}
+.tag{padding:4px 10px;border-radius:999px;background:#E82600;color:#111111;font-size:11px;font-weight:500;letter-spacing:.02em}
+.card .ph{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph,.card:hover .cimg{transform:scale(1.015)}.cimg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .dots span{background:#E82600}
+.dots{display:inline-flex;gap:6px}.dots span{width:8px;height:8px;border-radius:50%;background:#ECEAE5;transition:background .3s}
+.card:hover .dots span:nth-child(2){transition-delay:.08s}.card:hover .dots span:nth-child(3){transition-delay:.16s}
+.carr{display:flex;gap:24px;perspective:1400px;padding:24px 0 8px}
+.carr>a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.carr>a:nth-child(1){transform:rotateY(20deg) translateZ(-50px)}
+.carr>a:nth-child(2){transform:rotateY(10deg) translateZ(-15px)}
+.carr>a:nth-child(3){transform:rotateY(0)}
+.carr>a:nth-child(4){transform:rotateY(-10deg) translateZ(-15px)}
+.carr>a:nth-child(5){transform:rotateY(-20deg) translateZ(-50px)}
+.carr>a:hover{transform:rotateY(0) translateZ(30px)}
+.marq{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq-in{display:flex;flex:none;gap:72px;padding-right:72px;animation:marq 32s linear infinite}
+@keyframes marq{to{transform:translateX(-100%)}}
+.logo-ph{flex:none;font-family:'Inter Tight',system-ui,sans-serif;font-weight:600;font-size:34px;letter-spacing:-0.03em;color:#111111;white-space:nowrap}
+.rowl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;padding:16px 0;border-top:1px solid #111111}
+.rowd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:24px;padding:16px 0;border-bottom:1px solid #34332F;font-size:15px;line-height:1.45}
+.pill{position:fixed;right:24px;bottom:24px;z-index:20;display:flex;align-items:center;gap:12px;padding:6px 8px 6px 6px;border-radius:12px;background:#111111;border:1px solid #34332F;color:#ECEAE5;font-size:12px;font-weight:500;letter-spacing:.04em;box-shadow:0 8px 32px rgba(0,0,0,.4);transition:background .3s}
+.pill:hover{background:#E82600;color:#111111}
+.big-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:88px;padding:0 16px 0 12px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.04em;transition:transform .3s}
+.big-btn:hover{transform:scale(1.01)}
+.float{position:absolute;top:120px;right:24px;z-index:5;width:220px;display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:10px;background:rgba(17,17,17,.9);border:1px solid #34332F;font-size:10px;letter-spacing:.04em;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@container (max-width:1000px){.carr{overflow-x:auto;scroll-snap-type:x mandatory}.carr>a{flex:0 0 70%;scroll-snap-align:start;transform:none !important}.float{display:none}.rowd{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.rowd>:first-child{display:none}}
+@container (max-width:640px){.wrap{padding:0 16px}.hx{font-size:96px !important}.hxs{font-size:64px !important}.rowl{grid-template-columns:minmax(0,1fr);gap:6px}.sobre-grid{grid-template-columns:minmax(0,1fr) !important}.sobre-grid>.side{display:none}.pill .pt{display:none}.carr>a{flex-basis:82%}.foot-grid{grid-template-columns:minmax(0,1fr) !important}main section{padding-top:48px !important;padding-bottom:64px !important}}
+@media (prefers-reduced-motion:reduce){.marq-in,.float{animation:none}.carr>a{transform:none !important}}
+
+/* filtro único das imagens de case: harmoniza cores; no hover mostra a cor original */
+img[src*="_blob/"]{filter:saturate(.92) contrast(1.04) brightness(.99) sepia(.03);transition:filter .5s ease}
+a:hover img[src*="_blob/"],img[src*="_blob/"]:hover{filter:none}
+
+
+/* cases com duas fotos */
+.duo{display:grid;grid-template-columns:var(--n, 0.45fr) 1fr;gap:16px}
+.duo.r{grid-template-columns:1fr var(--n, 0.45fr)}
+.duo>a{display:block;border-radius:8px;overflow:hidden}
+.duo>a.w{aspect-ratio:16/9}
+.duo img{display:block;width:100%;height:100%;object-fit:cover}
+@container (max-width: 640px){.duo,.duo.r{grid-template-columns:1fr}.duo>a.n{display:none}}
+
+/* outros trabalhos: livro 3D */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ow{position:relative;background:#5DB46B;color:#111111;padding:96px 0 72px;overflow:hidden}
+.ow-stage{position:relative;height:clamp(440px,46cqw,660px);display:flex;align-items:center;justify-content:center;perspective:2000px}
+.ow-w{position:absolute;top:50%;font-family:'Inter Tight',system-ui,sans-serif;font-weight:500;font-size:clamp(48px,7.5cqw,120px);line-height:1;letter-spacing:-0.02em;transform:translateY(-50%);white-space:nowrap;pointer-events:none;z-index:2}
+.ow-w.l{left:24px}.ow-w.r{right:24px}
+.book{position:relative;width:clamp(150px,19cqw,280px);aspect-ratio:4/5;transform-style:preserve-3d;transform:rotateX(6deg)}
+.pg{--a:calc(var(--i) * 11deg + 4deg);position:absolute;top:0;width:100%;height:100%;border-radius:3px;overflow:visible;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pg img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px;box-shadow:0 18px 40px rgba(17,17,17,.28);backface-visibility:hidden}
+.pg.l{right:50%;transform-origin:100% 50%;transform:rotateY(var(--a)) translateZ(calc(var(--i) * 2px))}
+.pg.r{left:50%;transform-origin:0% 50%;transform:rotateY(calc(var(--a) * -1)) translateZ(calc(var(--i) * 2px))}
+.pg .cap{position:absolute;left:0;bottom:-28px;font-size:12px;font-weight:500;letter-spacing:.04em;color:#111111;opacity:0;transition:opacity .3s;white-space:nowrap}
+.pg:hover .cap,.pg:focus-visible .cap{opacity:1}
+.pg.l:hover{transform:rotateY(calc(var(--a) - 8deg)) translateZ(60px)}
+.pg.r:hover{transform:rotateY(calc(var(--a) * -1 + 8deg)) translateZ(60px)}
+.ow-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:56px}
+@container (max-width: 760px){.ow-w{font-size:40px;top:auto;bottom:-8px;transform:none}.ow-stage{height:420px}.book{width:150px}}
+/* leitura v1: texto corrido em sans, etiquetas em mono */
+p:not([style*="letter-spacing"]):not(.lbl),li:not([style*="letter-spacing"]),[style*="line-height: 1.5"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3),[style*="line-height: 1.6"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3){font-family:'Inter Tight',system-ui,sans-serif;font-weight:400}
+p:not([style*="letter-spacing"])[style*="font-size: 13px"],p:not([style*="letter-spacing"])[style*="font-size: 14px"],span[style*="font-size: 14px; line-height"],span[style*="font-size: 15px; line-height"],p:not([style*="letter-spacing"])[style*="font-size: 15px"]{font-size:17px !important;line-height:1.55 !important}
+[style*="font-size: 10.5px"],[style*="font-size: 11px"]{font-size:12px !important}
+</style>
+</helmet>
+<div style="container-type: inline-size; position: relative; width: 100%; background-color: #111111; background-image: radial-gradient(#34332F 1px, transparent 1px); background-size: 16px 16px; color: #ECEAE5; font-family: 'IBM Plex Mono', ui-monospace, monospace">
+
+<dc-import name="Main" hint-size="100%,900px"></dc-import>
+
+<a class="float" href="CaseEvoFBE.dc.html" aria-label="Último case: EVO na Fitness Brasil, 2026">
+<div style="aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: #1D1F22"><img src="/_blob/7c39fae3857fff48b1c8e8f0d41b2e43" alt="Key visual do EVO na Fitness Brasil 2026: atleta correndo e o símbolo do EVO" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%"></div>
+<div style="display: flex; justify-content: space-between"><span>ÚLTIMO CASE · EVO · FITNESS BRASIL</span><span>[2026]</span></div>
+</a>
+
+<main>
+
+<!-- CASES · grafite -->
+<section id="cases" aria-labelledby="cases-t" style="padding: 72px 0 96px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px 24px">
+<h2 id="cases-t" class="px hx" style="margin: 0; font-size: 168px">Cases</h2>
+<span style="max-width: 320px; font-size: 12px; line-height: 1.5; letter-spacing: 0.04em; color: #A29E96">BRANDING E IDENTIDADE VISUAL PARA EMPRESAS DE TODO O BRASIL · 2021 – 2026</span>
+</div>
+
+<article class="card" style="display: flex; flex-direction: column; gap: 16px; padding-top: 16px; border-top: 1px solid #ECEAE5">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 13px; letter-spacing: 0.04em"><h3 style="margin: 0; font-size: 13px; font-weight: 500">COYOTE · PRODUÇÃO MUSICAL</h3><span>[2026]</span></div>
+<a href="CaseCoyote.dc.html" style="display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #5A2A14"><img class="cimg" src="/_blob/515d1afa21cc90fa803189ec027d0c9a" alt="Logo da Coyote em cartão azul-claro sobre textura de pelagem laranja" style="display: block; width: 100%; height: 100%; object-fit: cover"></a>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<p style="margin: 0; max-width: 560px; font-size: 14px; line-height: 1.5">Uma marca para quem produz fora da grade, onde o groove acontece.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">BRANDING</span><span class="tag">MÚSICA</span></div>
+</div>
+<a href="CaseCoyote.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid #34332F; font-size: 12px; font-weight: 500; letter-spacing: 0.04em"><span>LER CASE COMPLETO</span><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span></a>
+</article>
+
+<article class="card" style="display: flex; flex-direction: column; gap: 16px; padding-top: 16px; border-top: 1px solid #ECEAE5">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 13px; letter-spacing: 0.04em"><h3 style="margin: 0; font-size: 13px; font-weight: 500">POWER START ACADEMIA</h3><span>[2024]</span></div>
+<div class="duo" style="--n: 0.42fr"><a class="n" href="CasePowerStart.dc.html" tabindex="-1" aria-hidden="true" style="background: #1D1F22"><img class="cimg" src="/_blob/40019ca2c46153efa83506558304c627" alt="Post da Power Start: Supero!"></a><a class="w" href="CasePowerStart.dc.html" style="background: #1D1F22"><img class="cimg" src="/_blob/034f976d290b862d7c21deaa7ba5a720" alt="Atleta sobre o padrão de raios rosa e amarelo da Power Start" style="display: block; width: 100%; height: 100%; object-fit: cover"></a></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<p style="margin: 0; max-width: 560px; font-size: 14px; line-height: 1.5">Uma academia de bairro que passou a ser vista como rede só pela forma de se comunicar.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">BRANDING</span><span class="tag">ACADEMIA</span></div>
+</div>
+<a href="CasePowerStart.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid #34332F; font-size: 12px; font-weight: 500; letter-spacing: 0.04em"><span>LER CASE COMPLETO</span><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span></a>
+</article>
+
+<article class="card" style="display: flex; flex-direction: column; gap: 16px; padding-top: 16px; border-top: 1px solid #ECEAE5">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 13px; letter-spacing: 0.04em"><h3 style="margin: 0; font-size: 13px; font-weight: 500">AMBGEO</h3><span>[2024]</span></div>
+<a href="Case.dc.html" style="display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #122B40"><img class="cimg" src="/_blob/752bd5256ad938ead25c24c9a921d43a" alt="Placa redonda iluminada com o símbolo da AmbGEO" style="display: block; width: 100%; height: 100%; object-fit: cover"></a>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<p style="margin: 0; max-width: 560px; font-size: 14px; line-height: 1.5">Guiando alunos de geotecnologia com uma marca que vem dos mapas.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">BRANDING</span><span class="tag">EDUCAÇÃO</span></div>
+</div>
+<a href="Case.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid #34332F; font-size: 12px; font-weight: 500; letter-spacing: 0.04em"><span>LER CASE COMPLETO</span><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span></a>
+</article>
+
+<article class="card" style="display: flex; flex-direction: column; gap: 16px; padding-top: 16px; border-top: 1px solid #ECEAE5">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 13px; letter-spacing: 0.04em"><h3 style="margin: 0; font-size: 13px; font-weight: 500">VERTRI</h3><span>[2023]</span></div>
+<div class="duo r"><a class="w" href="CaseVertri.dc.html" style="background: #213ABD"><img class="cimg" src="/_blob/a0175761989191b7663ab7519e421e87" alt="Logo da Vertri gigante sobre o padrão de degraus azuis" style="display: block; width: 100%; height: 100%; object-fit: cover"></a><a class="n" href="CaseVertri.dc.html" tabindex="-1" aria-hidden="true" style="background: #213ABD"><img class="cimg" src="/_blob/5203df43497e89d42d7b3860f66c30f7" alt="Camiseta azul com o logo Vertri"></a></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<p style="margin: 0; max-width: 560px; font-size: 14px; line-height: 1.5">Criando a identidade visual de uma consultoria que leva empresas ao próximo nível.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">IDENTIDADE VISUAL</span><span class="tag">CONSULTORIA</span></div>
+</div>
+<a href="CaseVertri.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid #34332F; font-size: 12px; font-weight: 500; letter-spacing: 0.04em"><span>LER CASE COMPLETO</span><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span></a>
+</article>
+
+<article class="card" style="display: flex; flex-direction: column; gap: 16px; padding-top: 16px; border-top: 1px solid #ECEAE5">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 13px; letter-spacing: 0.04em"><h3 style="margin: 0; font-size: 13px; font-weight: 500">CEAC LOGÍSTICA</h3><span>[2023]</span></div>
+<div class="duo"><a class="n" href="CaseCeac.dc.html" tabindex="-1" aria-hidden="true" style="background: #001533"><img class="cimg" src="/_blob/66219d7db312ff96e32085585e9f69ff" alt="Camisa polo com o logo da CEAC"></a><a class="w" href="CaseCeac.dc.html" style="background: #001533"><img class="cimg" src="/_blob/983588b8590eeaa2a8779d7c9bc80133" alt="Cartões de visita da CEAC com o padrão de estradas em verde e amarelo" style="display: block; width: 100%; height: 100%; object-fit: cover"></a></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<p style="margin: 0; max-width: 560px; font-size: 14px; line-height: 1.5">Redesenhando uma marca de logística a partir de um símbolo cristão.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">REBRANDING</span><span class="tag">LOGÍSTICA</span></div>
+</div>
+<a href="CaseCeac.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid #34332F; font-size: 12px; font-weight: 500; letter-spacing: 0.04em"><span>LER CASE COMPLETO</span><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span></a>
+</article>
+
+</div>
+</section>
+
+<!-- OUTROS TRABALHOS · livro 3D -->
+<section id="outros" class="ow" aria-labelledby="ow-t">
+<h2 id="ow-t" class="sr">Outros trabalhos</h2>
+<div class="ow-stage">
+<span class="ow-w l" aria-hidden="true">Outros</span>
+<div class="book">
+<a class="pg l" style="--i: 0" href="CaseBiglou.dc.html"><img src="/_blob/ec9655ae2381277703d06c7c6fa1d76f" alt="Cartaz do show ao vivo Big Lou"><span class="cap">BIG LOU</span></a>
+<a class="pg l" style="--i: 1" href="CaseMatsuyama.dc.html"><img src="/_blob/e98be2bd61bdd4aadd377396e6ef75e5" alt="Músico com violão no alto do prédio contra uma lua enorme"><span class="cap">MATSUYAMA</span></a>
+<a class="pg l" style="--i: 2" href="CaseCodimuc.dc.html"><img src="/_blob/0a691962139786573ebd5be8de767d1c" alt="Violão sobre a porta em degradê entre COD e MUC"><span class="cap">CODIMUC</span></a>
+<a class="pg l" style="--i: 3" href="CaseAilton.dc.html"><img src="/_blob/454864ba2f7ee4fa4dc32f1933e7a6c7" alt="Capa do EP de Ailton Nova Face num caixote de discos de vinil"><span class="cap">AILTON NOVA FACE</span></a>
+<a class="pg l" style="--i: 4" href="CaseEvo.dc.html"><img src="/_blob/d39aa253acb2e8886ba0e0dd76a81c2c" alt="Peça do KV IHRSA 2022: atleta subindo na corda com a linha de DNA"><span class="cap">EVO · IHRSA</span></a>
+<a class="pg r" style="--i: 4" href="CaseCapital.dc.html"><img src="/_blob/cdfa4053cd338dcd99b4b9a516349c30" alt="Copo de café com a capitular M e o círculo azul da Capital Relacional"><span class="cap">CAPITAL RELACIONAL</span></a>
+<a class="pg r" style="--i: 3" href="CaseMichel.dc.html"><img src="/_blob/1c4c2a48273bdc336ee7257f282f4363" alt="A camisa vermelha do single Play na Santidade"><span class="cap">MICHEL SANTOS</span></a>
+<a class="pg r" style="--i: 2" href="CaseLunes.dc.html"><img src="/_blob/f4fbf6b95f7a8eefc1afff7940ee73b5" alt="NFT Cosmic Beginner da coleção Lunes"><span class="cap">LUNES</span></a>
+<a class="pg r" style="--i: 1" href="CaseBjazz.dc.html"><img src="/_blob/b556667543ad758386382fbc07f9386c" alt="Logo B Jazz sobre foto de músico em duotone roxo"><span class="cap">B JAZZ</span></a>
+<a class="pg r" style="--i: 0" href="CaseEros.dc.html"><img src="/_blob/6527e25c3826b2a1ebf7e86897aaf715" alt="Motorista no carro com o logo Eros Aromatizantes"><span class="cap">EROS</span></a>
+</div>
+<span class="ow-w r" aria-hidden="true">trabalhos</span>
+</div>
+<div class="wrap ow-foot">
+<p style="margin: 0; max-width: 420px; font-size: 17px; line-height: 1.5">Músicos, igrejas, startups e marcas de bairro. Cada um com o seu barulho.</p>
+<a href="Cases.dc.html" style="font-size: 13px; font-weight: 500; letter-spacing: 0.04em">[VER TODOS OS CASES] ↗</a>
+</div>
+</section>
+
+<!-- SOBRE · vermelho -->
+<section id="sobre" aria-labelledby="sobre-t" style="background: #E82600; color: #000000; padding: 72px 0 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+<h2 id="sobre-t" class="px hx" style="margin: 0; font-size: 168px; text-align: center">Sobre</h2>
+
+<div class="sobre-grid" style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr); gap: 24px; align-items: center">
+<p class="side" style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em">LUIZ</p>
+<div style="position: relative; aspect-ratio: 4 / 5; max-height: 720px; margin: 0 auto; width: 100%; max-width: 576px; border-radius: 8px; overflow: hidden; background-color: #C81F00; background-image: radial-gradient(rgba(17,17,17,.25) 1px, transparent 1px); background-size: 12px 12px" role="img" aria-label="Símbolo da Noisy Design Studio"><svg viewBox="0 0 73 44" aria-hidden="true" fill="currentColor" style="position: absolute; left: 50%; top: 50%; width: 42%; transform: translate(-50%,-50%); opacity: .9"><path fill-rule="evenodd" d="M39.05,2.15c9.71,0,17.79,1.86,23.35,5.39,5.5,3.48,8.28,8.34,8.28,14.44s-2.79,10.96-8.28,14.44c-5.57,3.52-13.64,5.39-23.35,5.39s-17.73-1.86-23.29-5.39c-5.49-3.48-8.28-8.34-8.28-14.44s2.78-10.96,8.28-14.44c5.56-3.52,13.61-5.39,23.29-5.39M39.05.12C18.84.12,5.46,8.04,5.46,21.98s13.38,21.85,33.59,21.85,33.66-7.91,33.66-21.85S59.33.12,39.05.12h0Z"/><path fill-rule="evenodd" d="M33.72,2.15c9.71,0,17.79,1.86,23.35,5.39,5.5,3.48,8.28,8.34,8.28,14.44s-2.79,10.96-8.28,14.44c-5.57,3.52-13.64,5.39-23.35,5.39s-17.73-1.86-23.29-5.39c-5.49-3.48-8.28-8.34-8.28-14.44s2.78-10.96,8.28-14.44c5.56-3.52,13.61-5.39,23.29-5.39M33.72.12C13.51.12.12,8.04.12,21.98s13.38,21.85,33.59,21.85,33.66-7.91,33.66-21.85S54,.12,33.72.12h0Z"/><path fill-rule="evenodd" d="M33.73,9.82c12.41,0,19.82,4.55,19.82,12.16s-7.41,12.16-19.82,12.16-19.78-4.55-19.78-12.16,7.39-12.16,19.78-12.16M33.73,7.79c-13.12,0-21.8,5.14-21.8,14.18s8.68,14.18,21.8,14.18,21.85-5.14,21.85-14.18-8.68-14.18-21.85-14.18h0Z"/><path fill-rule="evenodd" d="M33.74,17.49c1.88,0,8.01.32,8.01,4.49s-6.13,4.49-8.01,4.49-7.99-.32-7.99-4.49,6.11-4.49,7.99-4.49M33.74,15.46c-6.02,0-10.01,2.36-10.01,6.51s3.99,6.51,10.01,6.51,10.03-2.36,10.03-6.51-3.99-6.51-10.03-6.51h0Z"/></svg></div>
+<p class="side" style="margin: 0; text-align: right; font-size: 13px; font-weight: 500; letter-spacing: 0.04em">FEITOSA</p>
+</div>
+
+<div style="display: flex; flex-direction: column; max-width: 1100px; width: 100%; margin: 0 auto">
+<p style="margin: 0 0 40px; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 28px; line-height: 1.3; letter-spacing: -0.01em">Sou Luiz Feitosa, designer e fundador da Noisy. Todo projeto passa pelo Método Reverb, do diagnóstico ao manual da marca, para a empresa finalmente parecer, por fora, o que ela é por dentro.</p>
+<div class="rowl"><span style="font-size: 13px; font-weight: 500; letter-spacing: 0.04em">SERVIÇOS</span><span style="font-size: 15px; line-height: 1.6">Branding · Identidade visual · Criação de logo · Rebranding · Direção de arte · Design gráfico · Landing pages · Consultoria e mentoria</span></div>
+<div class="rowl"><span style="font-size: 13px; font-weight: 500; letter-spacing: 0.04em">MENÇÕES</span><span style="font-size: 15px; line-height: 1.6">EVO · IHRSA 2022, direção de arte · <a href="https://www.youtube.com/watch?v=b-nqdAGx6T8" style="text-decoration: underline">Podcast Reinah #11 ↗</a></span></div>
+<div class="rowl"><span style="font-size: 13px; font-weight: 500; letter-spacing: 0.04em">SEGMENTOS × 6</span><span style="font-size: 15px; line-height: 1.6">Igrejas e ministérios, artistas e música, consultorias e mentores, logística, academias e fitness, tecnologia e startups.</span></div>
+<div class="rowl" style="border-bottom: 1px solid #111111"><span style="font-size: 13px; font-weight: 500; letter-spacing: 0.04em">CLIENTES</span><span style="font-size: 15px; line-height: 1.6">EVO, Capital Relacional, Codimuc, Vertri, CEAC Logística, AmbGEO, Aerocaso e Instituto de Drenagem.</span></div>
+<a href="Fundador.dc.html" style="align-self: flex-start; margin-top: 24px; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-decoration: underline">CONHEÇA O LUIZ ↗</a>
+</div>
+</div>
+
+<div class="marq" aria-label="Marcas atendidas" style="margin-top: 72px; padding: 40px 0; border-top: 1px solid #111111">
+<div class="marq-in"><span class="logo-ph">VERTRI</span><span class="logo-ph">CEAC</span><span class="logo-ph">EVO</span><span class="logo-ph">AMBGEO</span><span class="logo-ph">CODIMUC</span><span class="logo-ph">AILTON NOVA FACE</span><span class="logo-ph">NETINHO CRUZ</span><span class="logo-ph">COYOTE</span><span class="logo-ph">B JAZZ</span><span class="logo-ph">POWER START</span><span class="logo-ph">EROS</span><span class="logo-ph">BIG LOU</span><span class="logo-ph">MICHEL SANTOS</span><span class="logo-ph">MATSUYAMA</span><span class="logo-ph">ALLGE</span><span class="logo-ph">PONTE</span><span class="logo-ph">LUNES</span><span class="logo-ph">JOÃO CRUZ</span><span class="logo-ph">CAPITAL RELACIONAL</span><span class="logo-ph">AEROCASO</span><span class="logo-ph">INSTITUTO DE DRENAGEM</span><span class="logo-ph" style="opacity: .5">[LOGO]</span></div>
+<div class="marq-in" aria-hidden="true"><span class="logo-ph">VERTRI</span><span class="logo-ph">CEAC</span><span class="logo-ph">EVO</span><span class="logo-ph">AMBGEO</span><span class="logo-ph">CODIMUC</span><span class="logo-ph">AILTON NOVA FACE</span><span class="logo-ph">NETINHO CRUZ</span><span class="logo-ph">COYOTE</span><span class="logo-ph">B JAZZ</span><span class="logo-ph">POWER START</span><span class="logo-ph">EROS</span><span class="logo-ph">BIG LOU</span><span class="logo-ph">MICHEL SANTOS</span><span class="logo-ph">MATSUYAMA</span><span class="logo-ph">ALLGE</span><span class="logo-ph">PONTE</span><span class="logo-ph">LUNES</span><span class="logo-ph">JOÃO CRUZ</span><span class="logo-ph">CAPITAL RELACIONAL</span><span class="logo-ph">AEROCASO</span><span class="logo-ph">INSTITUTO DE DRENAGEM</span><span class="logo-ph" style="opacity: .5">[LOGO]</span></div>
+</div>
+</section>
+
+<!-- MÉTODO · grafite -->
+<section id="metodo" aria-labelledby="metodo-t" style="padding: 72px 0 96px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px 24px">
+<h2 id="metodo-t" class="px hxs" style="margin: 0; font-size: 120px">Método<br>Reverb</h2>
+<span style="font-size: 12px; letter-spacing: 0.04em; color: #A29E96">UMA MARCA EM QUATRO TEMPOS · ± 8 SEMANAS</span>
+</div>
+<div>
+<div class="rowd" style="border-top: 1px solid #34332F"><span class="px" style="font-size: 56px; color: #E82600">1/4</span><span>Imersão</span><span>Entendemos o seu negócio e as particularidades do seu mercado.</span></div>
+<div class="rowd"><span class="px" style="font-size: 56px; color: #E82600">2/4</span><span>Estratégia</span><span>Estudamos o mercado, definimos o caminho da marca e aprovamos o moodboard.</span></div>
+<div class="rowd"><span class="px" style="font-size: 56px; color: #E82600">3/4</span><span>Verbal e visual</span><span>Tom de voz e narrativa; depois logo, cores, tipografia e elementos gráficos.</span></div>
+<div class="rowd"><span class="px" style="font-size: 56px; color: #E82600">4/4</span><span>Implementação</span><span>Aprovação e entrega do manual da marca, num link que vira o case do projeto.</span></div>
+</div>
+</div>
+</section>
+
+<!-- BLOG -->
+<section aria-labelledby="blog-t" style="border-top: 1px solid #34332F; padding: 72px 0 96px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px 24px">
+<h2 id="blog-t" class="px hxs" style="margin: 0; font-size: 96px">Blog</h2>
+<a href="Blog.dc.html" style="font-size: 12px; font-weight: 500; letter-spacing: 0.04em">[TODOS OS POSTS] ↗</a>
+</div>
+<div>
+<a href="Blog.dc.html#quanto-custa" class="rowd" style="border-top: 1px solid #34332F"><span style="color: #A29E96">GUIAS</span><span>Quanto custa uma identidade visual? O que define o preço</span><span style="text-align: right">LER ↗</span></a>
+<a href="Blog.dc.html#logo-identidade-branding" class="rowd"><span style="color: #A29E96">GUIAS</span><span>Logo, identidade visual e branding: qual a diferença</span><span style="text-align: right">LER ↗</span></a>
+<a href="Blog.dc.html#branding-logistica" class="rowd"><span style="color: #A29E96">BASTIDORES</span><span>Logística também é marca: o que aprendemos no rebranding da CEAC</span><span style="text-align: right">LER ↗</span></a>
+</div>
+</div>
+</section>
+
+</main>
+
+<dc-import name="Rodape" hint-size="100%,760px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

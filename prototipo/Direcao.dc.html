@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Noisy — direção visual</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* acessibilidade: foco visível e movimento reduzido */
+:focus-visible{outline:2px solid #ECEAE5;outline-offset:3px;box-shadow:0 0 0 5px #111111}
+a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+body{margin:0}
+a{color:#ECEAE5}a:hover{color:#F5492B}
+</style>
+</helmet>
+<div style="width: 1440px; height: 960px; box-sizing: border-box; padding: 56px 64px; display: flex; flex-direction: column; gap: 40px; background-color: #111111; background-image: radial-gradient(#34332F 1px, transparent 1px); background-size: 16px 16px; color: #ECEAE5; font-family: 'IBM Plex Mono', ui-monospace, monospace">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding-bottom: 24px; border-bottom: 1px solid #ECEAE5">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em">[DIREÇÃO VISUAL · ETAPA 2]</p>
+<h1 style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 64px; line-height: 0.95; letter-spacing: -0.025em">Cimática: o som que dá forma.</h1>
+</div>
+<p style="margin: 0; max-width: 420px; font-size: 13px; line-height: 1.5">O símbolo da Noisy já é feito de ondas concêntricas. A primeira dobra mostra essas ondas nascendo do barulho: areia que se organiza com a vibração até virar a marca.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; flex: 1 1 auto">
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em">[01] REFERÊNCIA PRINCIPAL</p>
+<h2 style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.02em">Alejandro Mejias</h2>
+<p style="margin: 0; font-size: 13px; line-height: 1.5">O que levamos para a Noisy:</p>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45">
+<li>Fundo grafite com grade de pontos, como papel milimetrado no escuro</li>
+<li>Rótulos curtos em fonte mono, maiúsculos e entre colchetes</li>
+<li>Uma pílula de cor no topo (lá, o fuso; aqui, BRASIL + hora)</li>
+<li>Um símbolo grande ocupando o centro da dobra</li>
+<li>Botão de contato em pílula clara, sempre à vista</li>
+<li>Cases em cartões largos, com tags de serviço</li>
+</ul>
+<p style="margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: #A29E96">As outras 7 referências entram nas páginas internas: cases, serviços e sobre.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em">[02] O EFEITO</p>
+<h2 style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.02em">Figuras de Chladni</h2>
+<p style="margin: 0; font-size: 13px; line-height: 1.5">Em 1787, Ernst Chladni espalhou areia sobre uma placa de metal e a fez vibrar com um arco de violino. A areia foge dos pontos que vibram e se acumula nas linhas que ficam paradas. Cada frequência desenha uma figura diferente, e quanto mais aguda, mais complexo o desenho.</p>
+<div style="padding: 16px; border: 1px solid #ECEAE5; border-radius: 8px; background: #1C1B1A; font-size: 13px; line-height: 1.6">
+<p style="margin: 0 0 6px; font-size: 11px; letter-spacing: 0.04em; color: #A29E96">A CONTA QUE O SITE USA</p>
+<p style="margin: 0">f(x,y) = cos(nπx)·cos(mπy) − cos(mπx)·cos(nπy)</p>
+<p style="margin: 6px 0 0; font-size: 12px; color: #A29E96">A areia pousa onde f = 0. Mudar n e m muda a figura.</p>
+</div>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45">
+<li>Ciclo: ruído → três frequências → o símbolo da Noisy em vermelho</li>
+<li>O cursor é uma vibração extra: espalha a areia por onde passa</li>
+<li>O botão [MUDAR A FREQUÊNCIA] pula para a próxima figura</li>
+<li>Do Ouro Labs vem a ideia de partículas que reagem à mão</li>
+<li>No celular, menos partículas; com animação reduzida no sistema, o símbolo aparece parado</li>
+</ul>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em">[03] CORES E FONTES</p>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #111111; border: 1px solid #ECEAE5"></div><p style="margin: 0; font-size: 11px; line-height: 1.35">Grafite · fundo<br>#111111</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #ECEAE5"></div><p style="margin: 0; font-size: 11px; line-height: 1.35">Areia · texto<br>#ECEAE5</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #E82600; color: #000000"></div><p style="margin: 0; font-size: 11px; line-height: 1.35">Vermelho Noisy<br>#E82600</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #A29E96"></div><p style="margin: 0; font-size: 11px; line-height: 1.35">Pedra · apoio<br>#A29E96</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; background: #34332F"></div><p style="margin: 0; font-size: 11px; line-height: 1.35">Ponto · grade<br>#34332F</p></div>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #A29E96">O vermelho aparece no símbolo formado, nas tags, na pílula e em uma seção inteira por página (grafite → vermelho → grafite). Texto pequeno nunca vai em vermelho sobre grafite.</p>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid #ECEAE5">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.04em; color: #A29E96">TÍTULOS GRANDES · GLOOCK (NO LUGAR DA ETNA) · TEXTOS · INTER TIGHT</p>
+<p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 40px; line-height: 1; letter-spacing: -0.025em">Marcas que fazem barulho.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid #ECEAE5">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.04em; color: #A29E96">RÓTULOS E TEXTO MIÚDO · IBM PLEX MONO 400/500</p>
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.02em">[BRANDING] [IDENTIDADE VISUAL] [MÉTODO REVERB]</p>
+<p style="margin: 0; font-size: 11px; line-height: 1.45; color: #A29E96">FICHA TÉCNICA · CLIENTE CEAC LOGÍSTICA · REBRANDING · SEGMENTO LOGÍSTICA</p>
+</div>
+</section>
+
+</div>
+
+<div style="display: flex; justify-content: space-between; gap: 40px; padding-top: 20px; border-top: 1px solid #ECEAE5; font-size: 12px; line-height: 1.5">
+<p style="margin: 0">PARA APROVAR: [1] o efeito e o ciclo · [2] o título principal · [3] cores e fontes</p>
+<p style="margin: 0; color: #A29E96">Próximo: home completa, com cases, serviços e o Método Reverb</p>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

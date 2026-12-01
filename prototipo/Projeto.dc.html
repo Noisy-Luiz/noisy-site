@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Noisy — área do projeto do cliente</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* acessibilidade: foco visível e movimento reduzido */
+:focus-visible{outline:2px solid #ECEAE5;outline-offset:3px;box-shadow:0 0 0 5px #111111}
+a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+body{margin:0}
+a{color:#ECEAE5;text-decoration:none}
+a:hover{color:#F5492B}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.card{border:1px solid #ECEAE5;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid #34332F}
+.btn-dark:hover{background:#E82600 !important;color:#000000 !important}
+.step{cursor:pointer;text-align:left;font-family:inherit}
+@container (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:640px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 16px}.row{grid-template-columns:minmax(0,1fr)}.big{font-size:36px !important}}
+</style>
+</helmet>
+<div style="container-type: inline-size; width: 100%; min-height: 100vh; background-color: #111111; background-image: radial-gradient(#34332F 1px, transparent 1px); background-size: 16px 16px; color: #ECEAE5; font-family: 'IBM Plex Mono', ui-monospace, monospace">
+
+<header style="border-bottom: 1px solid #ECEAE5">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; font-size: 12px; letter-spacing: 0.04em">
+<span>NOISY® · ÁREA DO PROJETO</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px; background: #E82600; color: #000000; font-size: 11px; font-weight: 500">LINK PRIVADO · SÓ PARA A AMBGEO</span>
+</div>
+</header>
+
+<main class="wrap" style="display: flex; flex-direction: column; gap: 32px; padding-top: 40px; padding-bottom: 72px">
+
+<section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em; color: #A29E96">[PROJETO] BRANDING · AMBGEO</p>
+<h1 class="big" style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 56px; line-height: 0.98; letter-spacing: -0.025em">Olá, [Nome]. Seu projeto está na etapa {{curN}}: {{curName}}.</h1>
+</div>
+<div style="width: 180px; height: 64px; border: 1px solid #ECEAE5; border-radius: 8px; overflow: hidden; background: #122B40"><img src="/_blob/48e7e9cdf679188a6c1c64d5f19483fc" alt="Logo AmbGEO" style="display: block; width: 100%; height: 100%; object-fit: contain"></div>
+</section>
+
+<section aria-labelledby="metodo-t" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; letter-spacing: 0.04em">
+<h2 id="metodo-t" style="margin: 0; font-size: 12px; font-weight: 500">MÉTODO REVERB · CERCA DE 8 SEMANAS</h2>
+<span style="color: #A29E96">INÍCIO [DATA] · ENTREGA PREVISTA [DATA]</span>
+</div>
+<div class="steps">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<button type="button" class="step" onClick="{{s.pick}}" aria-pressed="{{s.sel}}" style="{{s.style}}">
+<span style="font-size: 11px; letter-spacing: 0.04em">{{s.n}} · {{s.status}}</span>
+<span style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: -0.02em">{{s.name}}</span>
+</button>
+</sc-for>
+</div>
+<div class="card" style="background: #1C1B1A">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em; color: #A29E96">{{sel.n}} · {{sel.name}} · {{sel.status}}</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6">{{sel.what}}</p>
+<p style="margin: 0; font-size: 12px; line-height: 1.6; color: #A29E96">{{sel.out}}</p>
+</div>
+</section>
+
+<div class="cols">
+
+<div style="display: flex; flex-direction: column; gap: 24px">
+
+<section class="card" aria-labelledby="aprov-t">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: 0.04em">
+<h2 id="aprov-t" style="margin: 0; font-size: 12px; font-weight: 500">AGUARDANDO SUA APROVAÇÃO</h2>
+<span style="color: #F5492B">{{pendCount}}</span>
+</div>
+<sc-if value="{{hasPend}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px dashed #A29E96; border-radius: 8px">
+<p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 20px">Moodboard e conceito da marca</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #C8C5BE">O caminho visual que vai guiar logo, cores e tipografia. Veja com calma e aprove ou peça ajustes até [DATA].</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #ECEAE5; border-radius: 999px; font-size: 12px; font-weight: 500; letter-spacing: 0.04em">VER O MOODBOARD ↗</a>
+<button type="button" class="btn-dark" onClick="{{approve}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #ECEAE5; color: #111111; font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer">APROVAR</button>
+<button type="button" onClick="{{adjust}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #A29E96; border-radius: 999px; background: transparent; color: #ECEAE5; font-family: inherit; font-size: 12px; letter-spacing: 0.04em; cursor: pointer">PEDIR AJUSTES</button>
+</div>
+<sc-if value="{{askAdjust}}" hint-placeholder-val="{{false}}">
+<label for="ajuste" style="font-size: 12px; color: #A29E96">O que você gostaria de mudar?</label>
+<textarea id="ajuste" rows="3" style="padding: 12px; border: 1px solid #A29E96; border-radius: 8px; background: #111111; color: #ECEAE5; font-family: inherit; font-size: 13px"></textarea>
+<button type="button" class="btn-dark" onClick="{{sendAdjust}}" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #ECEAE5; color: #111111; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer">ENVIAR PARA A NOISY</button>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{feedback}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 14px 16px; border-radius: 8px; background: #E82600; color: #000000; font-size: 13px; font-weight: 500">{{feedbackText}}</p>
+</sc-if>
+</section>
+
+<section class="card" aria-labelledby="reun-t">
+<h2 id="reun-t" style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em">REUNIÕES</h2>
+<div class="row" style="border-top: 0; padding-top: 0"><span style="font-size: 12px; color: #F5492B">PRÓXIMA</span><span style="font-size: 14px">Apresentação da identidade visual · [DATA], [HORA] · Google Meet</span><a href="#" style="font-size: 12px; font-weight: 500">ENTRAR ↗</a></div>
+<div class="row"><span style="font-size: 12px; color: #A29E96">[DATA]</span><span style="font-size: 14px; line-height: 1.5">Estratégia · decidimos o arquétipo Sábio e a ideia "seremos seu guia".</span><a href="#" style="font-size: 12px">RESUMO ↗</a></div>
+<div class="row"><span style="font-size: 12px; color: #A29E96">[DATA]</span><span style="font-size: 14px; line-height: 1.5">Imersão · história da AmbGEO, alunos, concorrentes e o que não pode mudar.</span><a href="#" style="font-size: 12px">RESUMO ↗</a></div>
+<div class="row"><span style="font-size: 12px; color: #A29E96">[DATA]</span><span style="font-size: 14px; line-height: 1.5">Diagnóstico de marca · 30 minutos.</span><a href="#" style="font-size: 12px">RESUMO ↗</a></div>
+<p style="margin: 0; font-size: 11px; line-height: 1.55; color: #A29E96">Os resumos saem das transcrições das reuniões e ficam guardados na pasta do projeto.</p>
+</section>
+
+</div>
+
+<aside style="display: flex; flex-direction: column; gap: 24px">
+
+<section class="card" aria-labelledby="pag-t">
+<h2 id="pag-t" style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em">PAGAMENTO</h2>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px"><span>1ª parte · 50% no início</span><span style="color: #A29E96">PAGO</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid #34332F; font-size: 13px"><span>2ª parte · 50% na entrega</span><span style="color: #F5492B">NA ENTREGA</span></div>
+<p style="margin: 0; font-size: 11px; color: #A29E96">PIX OU CARTÃO</p>
+</section>
+
+<section class="card" aria-labelledby="arq-t">
+<h2 id="arq-t" style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em">ARQUIVOS DO PROJETO</h2>
+<a href="#" style="font-size: 13px">Proposta e contrato ↗</a>
+<a href="#" style="font-size: 13px">Moodboard ↗</a>
+<a href="#" style="font-size: 13px; color: #A29E96">Manual da marca · na entrega</a>
+<a href="#" style="font-size: 13px; color: #A29E96">Arquivos finais · na entrega</a>
+</section>
+
+<section class="card" aria-labelledby="fale-t" style="background: #1C1B1A">
+<h2 id="fale-t" style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em">FALE COM A NOISY</h2>
+<p style="margin: 0; font-size: 13px; line-height: 1.6">Dúvida sobre o projeto? Fale com o Luiz direto.</p>
+<a class="btn-dark" href="https://api.whatsapp.com/send?phone=5511961336700" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: #ECEAE5; color: #111111; font-size: 12px; font-weight: 500; letter-spacing: 0.04em"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #E82600"></span>WHATSAPP ↗</a>
+</section>
+
+</aside>
+</div>
+</main>
+
+<footer style="border-top: 1px solid #ECEAE5; padding: 16px 0">
+<div class="wrap" style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11px; letter-spacing: 0.04em; color: #A29E96">
+<span>NOISY 2026© · CNPJ 36.471.196/0001-40</span>
+<span>ESTA PÁGINA NÃO APARECE NO GOOGLE</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"etapa":{"editor":"enum","options":["1","2","3","4"],"default":"2"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this, st = this.state || {};
+    var cur = parseInt(this.props.etapa || '2', 10) - 1;
+    var D = [
+      { n: '1/4', name: 'Imersão', what: 'Entendemos o seu negócio, seus alunos e o seu mercado em reuniões gravadas.', out: 'Entrega: diagnóstico e briefing aprovado.' },
+      { n: '2/4', name: 'Estratégia', what: 'Definimos o caminho da marca: posicionamento, arquétipo, conceito e moodboard.', out: 'Entrega: plataforma de marca e moodboard para sua aprovação.' },
+      { n: '3/4', name: 'Verbal e visual', what: 'Criamos o tom de voz e a identidade: logo, cores, tipografia e elementos gráficos.', out: 'Entrega: apresentação da identidade para aprovação.' },
+      { n: '4/4', name: 'Implementação', what: 'Aplicamos a marca e montamos o manual completo, num link que vira o case do projeto.', out: 'Entrega: manual da marca e arquivos finais.' }
+    ];
+    var selI = st.sel === undefined ? cur : st.sel;
+    var status = function (k) { return k < cur ? 'CONCLUÍDA' : (k === cur ? 'EM ANDAMENTO' : 'A SEGUIR'); };
+    var base = 'display: flex; flex-direction: column; gap: 8px; min-height: 88px; padding: 14px 16px; border-radius: 8px; ';
+    var steps = D.map(function (d, k) {
+      var c = k < cur ? 'border: 1px solid #A29E96; background: transparent; color: #A29E96;' : (k === cur ? 'border: 1px solid #E82600; background: #E82600; color: #111111;' : 'border: 1px dashed #34332F; background: transparent; color: #ECEAE5;');
+      if (k === selI && k !== cur) c += ' outline: 2px solid #ECEAE5; outline-offset: 2px;';
+      return { n: d.n, name: d.name, status: status(k), sel: k === selI, style: base + c, pick: function () { self.setState({ sel: k }); } };
+    });
+    var s = D[selI];
+    var done = st.done;
+    return {
+      steps: steps,
+      sel: { n: s.n, name: s.name.toUpperCase(), status: status(selI), what: s.what, out: s.out },
+      curN: D[cur].n, curName: D[cur].name,
+      hasPend: !done,
+      pendCount: done ? '0 ITENS' : '1 ITEM',
+      askAdjust: !!st.ask && !done,
+      feedback: !!done,
+      feedbackText: done === 'ok' ? 'Aprovado. A Noisy foi avisada e segue para a próxima etapa.' : 'Pedido de ajuste enviado. A Noisy responde em até 1 dia útil.',
+      approve: function () { self.setState({ done: 'ok' }); },
+      adjust: function () { self.setState({ ask: true }); },
+      sendAdjust: function () { self.setState({ done: 'adj' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

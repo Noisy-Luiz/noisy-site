@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Noisy — páginas de segmento</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* acessibilidade: foco visível e movimento reduzido */
+:focus-visible{outline:2px solid #ECEAE5;outline-offset:3px;box-shadow:0 0 0 5px #111111}
+a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+body{margin:0}
+a{color:#ECEAE5;text-decoration:none}
+a:hover{color:#F5492B}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+.ph{position:relative;background-color:#1C1B1A;background-image:radial-gradient(#3A3936 1px,transparent 1px);background-size:12px 12px;border:1px solid #ECEAE5;border-radius:8px;overflow:hidden}
+.btn-dark:hover{background:#E82600 !important;color:#000000 !important}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+@container (max-width:1000px){.g3,.split{grid-template-columns:minmax(0,1fr);gap:16px}}
+@container (max-width:640px){.wrap{padding:0 16px}.big{font-size:40px !important}}
+
+/* filtro único das imagens de case: harmoniza cores; no hover mostra a cor original */
+img[src*="_blob/"]{filter:saturate(.92) contrast(1.04) brightness(.99) sepia(.03);transition:filter .5s ease}
+a:hover img[src*="_blob/"],img[src*="_blob/"]:hover{filter:none}
+
+/* leitura v1: texto corrido em sans, etiquetas em mono */
+p:not([style*="letter-spacing"]):not(.lbl),li:not([style*="letter-spacing"]),[style*="line-height: 1.5"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3),[style*="line-height: 1.6"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3){font-family:'Inter Tight',system-ui,sans-serif;font-weight:400}
+p:not([style*="letter-spacing"])[style*="font-size: 13px"],p:not([style*="letter-spacing"])[style*="font-size: 14px"],span[style*="font-size: 14px; line-height"],span[style*="font-size: 15px; line-height"],p:not([style*="letter-spacing"])[style*="font-size: 15px"]{font-size:17px !important;line-height:1.55 !important}
+[style*="font-size: 10.5px"],[style*="font-size: 11px"]{font-size:12px !important}
+</style>
+</helmet>
+<div style="container-type: inline-size; width: 100%; min-height: 100vh; background-color: #111111; background-image: radial-gradient(#34332F 1px, transparent 1px); background-size: 16px 16px; color: #ECEAE5; font-family: 'IBM Plex Mono', ui-monospace, monospace">
+
+<div style="position: sticky; top: 0; z-index: 5; border-bottom: 1px solid #ECEAE5; background: rgba(17,17,17,0.94)">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap">
+<span style="font-size: 11px; letter-spacing: 0.04em; color: #A29E96">[PÁGINAS DE SEGMENTO] VER:</span>
+<div role="group" aria-label="Segmento" style="display: flex; gap: 4px; padding: 4px; border: 1px solid #ECEAE5; border-radius: 24px; flex-wrap: wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.active}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="background: #ECEAE5; color: #111111">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; padding-bottom: 12px; font-size: 11px; line-height: 1.5; letter-spacing: 0.02em">
+<p style="margin: 0; color: #34332F">[COMO APARECE NO GOOGLE] noisystudio.com.br{{s.url}}</p>
+<p style="margin: 0; font-size: 14px">{{s.seoTitle}}</p>
+<p style="margin: 0; color: #34332F">{{s.seoDesc}}</p>
+</div>
+</div>
+
+<header style="border-bottom: 1px solid #ECEAE5">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap">
+<a href="Home.dc.html" style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.03em">Noisy®</a>
+<nav aria-label="Principal" style="display: flex; gap: 32px; font-size: 12px; letter-spacing: 0.04em; flex-wrap: wrap"><a href="Cases.dc.html">[CASES]</a><a href="Servicos.dc.html">SERVIÇOS</a><a href="Metodo.dc.html">MÉTODO</a><a href="Sobre.dc.html">SOBRE</a><a href="Blog.dc.html">BLOG</a></nav>
+</div>
+</header>
+
+<main>
+
+<section style="padding: 40px 0 56px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em"><a href="Segmentos.dc.html">SEGMENTOS</a> / {{s.crumb}}</p>
+<h1 class="big" style="margin: 0; max-width: 20ch; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 72px; line-height: 0.95; letter-spacing: -0.025em">{{s.h1}}</h1>
+<div class="split" style="padding-top: 16px; border-top: 1px solid #ECEAE5">
+<p style="margin: 0; font-size: 12px; line-height: 1.6; letter-spacing: 0.04em">[{{s.crumb}}]<br>[BRANDING · IDENTIDADE VISUAL]<br>[ATENDIMENTO EM TODO O BRASIL]</p>
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 720px">
+<p style="margin: 0; font-size: 16px; line-height: 1.6">{{s.intro}}</p>
+<a class="btn-dark" href="Diagnostico.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #ECEAE5; color: #111111; font-size: 13px; font-weight: 500; letter-spacing: 0.04em"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #E82600; color: #000000"></span>FAZER DIAGNÓSTICO DE MARCA ↗</a>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="g1" style="border-top: 1px solid #ECEAE5; padding: 48px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<h2 id="g1" style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em">[01] {{s.painTitle}}</h2>
+<div class="g3">
+<sc-for list="{{s.pains}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border: 1px solid #ECEAE5; border-radius: 8px; background: #1C1B1A">
+<p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em">{{p.t}}</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #A29E96">{{p.d}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="g2" style="border-top: 1px solid #ECEAE5; padding: 48px 0">
+<div class="wrap split">
+<h2 id="g2" style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em">[02] COMO A NOISY AJUDA</h2>
+<ul style="margin: 0; padding: 0; list-style: none; max-width: 720px">
+<sc-for list="{{s.helps}}" as="h" hint-placeholder-count="4">
+<li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #ECEAE5; font-size: 15px; line-height: 1.45"><span aria-hidden="true" style="color: #F5492B">●</span><span>{{h}}</span></li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="g3" style="border-top: 1px solid #ECEAE5; padding: 48px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<h2 id="g3" style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em">[03] CASES DE {{s.crumb}}</h2>
+<div class="g3">
+<sc-for list="{{s.cases}}" as="c" hint-placeholder-count="2">
+<a href="{{c.href}}" style="display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{c.img}}" hint-placeholder-val="{{false}}">
+<div style="aspect-ratio: 1 / 1; border: 1px solid #ECEAE5; border-radius: 8px; overflow: hidden; background: #122B40"><img src="{{c.img}}" alt="{{c.alt}}" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%"></div>
+</sc-if>
+<sc-if value="{{c.noImg}}" hint-placeholder-val="{{true}}">
+<div class="ph" style="aspect-ratio: 1 / 1"><p style="position: absolute; left: 12px; bottom: 10px; margin: 0; font-size: 11px; color: #A29E96">[1:1 · 2000 × 2000]</p></div>
+</sc-if>
+<span style="font-size: 12px; font-weight: 500; letter-spacing: 0.04em">{{c.name}}</span>
+<span style="font-size: 13px; line-height: 1.5">{{c.line}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="g4" style="border-top: 1px solid #ECEAE5; padding: 48px 0">
+<div class="wrap split">
+<h2 id="g4" style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em">[04] PERGUNTAS FREQUENTES</h2>
+<div style="max-width: 760px">
+<sc-for list="{{s.faqs}}" as="f" hint-placeholder-count="3">
+<details style="border-bottom: 1px solid #ECEAE5">
+<summary style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em"><span>{{f.q}}</span><span class="plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400">+</span></summary>
+<p style="margin: 0 0 18px; font-size: 14px; line-height: 1.65; color: #C8C5BE">{{f.a}}</p>
+</details>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="g5" style="border-top: 1px solid #ECEAE5; padding: 72px 0 96px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<h2 id="g5" class="big" style="margin: 0; max-width: 1100px; font-weight: 500; font-size: 30px; line-height: 1.25; text-transform: uppercase">{{s.cta}}</h2>
+<a class="btn-dark" href="Diagnostico.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #ECEAE5; color: #111111; font-size: 13px; font-weight: 500; letter-spacing: 0.04em"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #E82600; color: #000000"></span>FAZER DIAGNÓSTICO DE MARCA ↗</a>
+<p style="margin: 16px 0 0; max-width: 760px; font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: #A29E96">{{s.fine}}</p>
+</div>
+</section>
+
+</main>
+
+<dc-import name="Rodape" hint-size="100%,760px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var cur = st.cur || 'igrejas';
+    var AMB = { name: 'AMBGEO', line: 'Guiando alunos de geotecnologia com uma marca que vem dos mapas.', img: '/_blob/518ee7fbcd9482be1294c6a82b346013', noImg: false, alt: 'Símbolo da AmbGEO em placa redonda', href: 'Case.dc.html' };
+    var mk = function (n, l) { return { name: n, line: l, img: '', noImg: true, alt: '', href: '#' }; };
+    var VER = { name: 'VERTRI', line: 'Criando a identidade visual de uma consultoria que leva empresas ao próximo nível.', img: '/_blob/7581ee30b1796c32db1c1f39ab3b29ad', noImg: false, alt: 'Símbolo da Vertri: degraus azuis sobre fundo azul-marinho', href: 'CaseVertri.dc.html' };
+    var CEAC = { name: 'CEAC LOGÍSTICA', line: 'Redesenhando uma marca de logística a partir de um símbolo cristão.', img: '/_blob/363348c10d023ef0a03b148db7b6bfdc', noImg: false, alt: 'Logo da CEAC Logística sobre fundo azul-marinho', href: 'CaseCeac.dc.html' };
+    var NOVA = { name: 'AILTON NOVA FACE', line: 'Dando identidade ao EP que celebra 40 anos de missão.', img: '/_blob/a5c23ba0b8c006ebc8d814f69847e77a', noImg: false, alt: 'Toca-discos ilustrado da capa do EP 40 anos de missão', href: 'CaseAilton.dc.html' };
+    var COY = { name: 'COYOTE', line: 'Uma marca para quem produz fora da grade, onde o groove acontece.', img: '/_blob/4e69e8617a3b3bf5fd253cb1fa1363a5', noImg: false, alt: 'Logo Coyote produção musical com a raposa inteira sobre azul-claro', href: 'CaseCoyote.dc.html' };
+    var BJZ = { name: 'B JAZZ', line: 'Um B que vira piano, uma assinatura que vira swing e um trompete que fecha a frase.', img: '/_blob/9b546adf86cb090f6e27a0c8606de1fe', noImg: false, alt: 'Logo B Jazz em branco sobre roxo: B em forma de piano, assinatura Jazz e trompete', href: 'CaseBjazz.dc.html' };
+    var PWS = { name: 'POWER START', line: 'Uma academia de bairro que passou a ser vista como rede só pela forma de se comunicar.', img: '/_blob/fb830fde7aa73dbef47534143fe77b07', noImg: false, alt: 'Selo Power Start Academia sobre amarelo', href: 'CasePowerStart.dc.html' };
+    var COD = { name: 'CODIMUC', line: 'Cod e Muc: liderança e arte, unidas pela Igreja na mesma marca.', img: '/_blob/0d994c68e1b0d1d0ec02ec9b7fa88293', noImg: false, alt: 'Logo Codimuc sobre fachada de catedral em azul', href: 'CaseCodimuc.dc.html' };
+    var CAP = { name: 'CAPITAL RELACIONAL', line: 'Um 8 feito de duas pessoas que se cumprimentam: a marca de quem mede a qualidade das relações.', img: '/_blob/4701b5d9526a7e709b94cc7bfc2a2d21', noImg: false, alt: 'Logo Capital Relacional sobre azul-marinho', href: 'CaseCapital.dc.html' };
+    var ALG = { name: 'ALLGE', line: 'Juntos, no caminho até o seu Allge: a marca de um programa de liderança de quase um ano.', img: '/_blob/051d5761bb91d7eaa7aa0fa70d25f73e', noImg: false, alt: 'Logo Allge', href: 'CaseAllge.dc.html' };
+    var FBE = { name: 'EVO · FITNESS BRASIL', line: 'A vida é sobre evolução: do círculo humano à estrela da IA, a identidade do EVO na Fitness Brasil Expo.', img: '/_blob/4e413795e504cb5e80ea646522cf5960', noImg: false, alt: 'Copo roxo do EVO com a frase Sou resultado da evolução', href: 'CaseEvoFBE.dc.html' };
+    var LUN = { name: 'LUNES', line: 'Um airdrop de criptomoeda transformado em jogo de nave espacial, com NFTs e narrativa.', img: '/_blob/2a93fd1b9886a50cbe3eadad442d81fc', noImg: false, alt: 'Três NFTs da coleção Lunes com o astronauta', href: 'CaseLunes.dc.html' };
+    var EVO = { name: 'EVO · IHRSA 2022', line: 'Levando o maior software de gestão fitness do Brasil ao maior evento fitness da América Latina.', img: '/_blob/c962f9ba7f7c88ac471bff8b5b760321', noImg: false, alt: 'Camiseta com o padrão do key visual EVO IHRSA 2022', href: 'CaseEvo.dc.html' };
+    var LONGE = { q: 'Vocês atendem fora de São Paulo?', a: 'Sim. A Noisy atende todo o Brasil de forma remota: as reuniões são online e a aprovação acontece por um link.' };
+    var PRAZO = { q: 'Quanto tempo leva um projeto?', a: 'Em média, cerca de 8 semanas, do primeiro encontro à entrega do manual da marca.' };
+    var S = {
+      igrejas: {
+        label: 'IGREJAS', crumb: 'IGREJAS E MINISTÉRIOS', url: '/segmentos/igrejas-e-ministerios',
+        seoTitle: 'Identidade Visual para Igrejas e Ministérios | Noisy',
+        seoDesc: 'Branding e identidade visual para igrejas, ministérios e projetos cristãos: marcas que comunicam fé com profissionalismo. Atendimento em todo o Brasil.',
+        h1: 'Identidade visual para igrejas e ministérios que comunicam fé com excelência.',
+        intro: 'Uma igreja ou um ministério também é uma marca: tem uma mensagem, um público e precisa ser reconhecido. A Noisy cria identidades que traduzem a missão em imagem, com respeito ao que é sagrado e com a qualidade de uma grande marca.',
+        painTitle: 'DESAFIOS COMUNS',
+        pains: [
+          { t: 'Cada ministério com uma cara', d: 'Louvor, jovens, kids e eventos criam suas próprias artes, e a igreja perde a unidade visual.' },
+          { t: 'Símbolos difíceis de modernizar', d: 'Como atualizar a marca sem perder a tradição e os símbolos que a comunidade reconhece.' },
+          { t: 'Comunicação feita às pressas', d: 'Peças semanais criadas sem padrão, que não transmitem a seriedade do trabalho.' }
+        ],
+        helps: ['Identidade visual da igreja e das submarcas de cada ministério', 'Símbolo que traduz a missão, com significado explicado no manual', 'Padrão para posts, telões e materiais de culto', 'Identidade para eventos, conferências e lançamentos'],
+        cases: [COD, NOVA, CEAC],
+        faqs: [
+          { q: 'Vocês criam identidade para cada ministério da igreja?', a: 'Sim. A Noisy cria a marca principal e as submarcas dos ministérios no mesmo sistema, para que tudo pareça da mesma igreja.' },
+          { q: 'A marca pode ter símbolos cristãos?', a: 'Pode, e muitas vezes deve. No rebranding da CEAC Logística, por exemplo, um símbolo cristão virou o centro de uma marca empresarial.' },
+          PRAZO
+        ],
+        cta: 'Se a comunicação do seu ministério ainda não está à altura da missão, comece pelo diagnóstico.',
+        fine: 'A Noisy Design Studio cria identidade visual para igrejas, ministérios, conferências e projetos cristãos de todo o Brasil, incluindo marcas de ministérios, eventos e lançamentos musicais.'
+      },
+      artistas: {
+        label: 'ARTISTAS', crumb: 'ARTISTAS E MÚSICA', url: '/segmentos/artistas-e-musica',
+        seoTitle: 'Identidade Visual para Artistas e Álbuns | Noisy',
+        seoDesc: 'Identidade visual para artistas, cantores, EPs e álbuns: capa, tipografia e peças de lançamento com conceito. Atendimento em todo o Brasil.',
+        h1: 'Identidade visual para artistas, EPs e álbuns com conceito.',
+        intro: 'Um lançamento musical precisa de uma imagem à altura do som. A Noisy cria a identidade de artistas e de projetos, da capa às peças de divulgação, sempre em sintonia com a produção musical.',
+        painTitle: 'DESAFIOS COMUNS',
+        pains: [
+          { t: 'Capa sem conceito', d: 'Uma imagem bonita, mas que não conversa com a música nem com a história do artista.' },
+          { t: 'Lançamento sem unidade', d: 'Capa, posts, stories e materiais de show que parecem de projetos diferentes.' },
+          { t: 'Artista sem identidade própria', d: 'Cada lançamento muda de estilo e o público não reconhece a marca do artista.' }
+        ],
+        helps: ['Identidade visual do artista: logo, tipografia e paleta', 'Capa de single, EP e álbum com conceito', 'Kit de lançamento: posts, stories, banners e telões', 'Direção de arte alinhada à produção musical'],
+        cases: [COY, NOVA, BJZ],
+        faqs: [
+          { q: 'Vocês criam só a capa ou o lançamento completo?', a: 'Os dois. Dá para começar pela capa e expandir para o kit de lançamento com a mesma identidade.' },
+          { q: 'Como a identidade conversa com a música?', a: 'O projeto começa ouvindo a produção e entendendo a história do artista. No EP de Ailton Nova Face, que celebra 40 anos de missão, a identidade nasceu da história que o disco conta.' },
+          PRAZO
+        ],
+        cta: 'Se o seu próximo lançamento merece uma imagem à altura do som, vamos conversar.',
+        fine: 'A Noisy Design Studio cria identidade visual para artistas, cantores, bandas, EPs e álbuns em todo o Brasil, incluindo capas, kits de lançamento e direção de arte.'
+      },
+      consultorias: {
+        label: 'CONSULTORIAS', crumb: 'CONSULTORIAS E MENTORES', url: '/segmentos/consultorias-e-mentores',
+        seoTitle: 'Branding para Consultorias e Mentores | Noisy',
+        seoDesc: 'Branding e identidade visual para consultorias, mentores e especialistas que precisam transmitir autoridade. Atendimento em todo o Brasil.',
+        h1: 'Branding para consultorias e mentores que vendem confiança.',
+        intro: 'Quem vende conhecimento vende, antes de tudo, confiança. A marca de uma consultoria ou de um mentor precisa transmitir autoridade logo no primeiro contato, no LinkedIn, na proposta e na apresentação.',
+        painTitle: 'DESAFIOS COMUNS',
+        pains: [
+          { t: 'Autoridade que não aparece', d: 'O especialista é bom, mas a marca parece pequena perto do que ele entrega.' },
+          { t: 'Marca pessoal ou da empresa?', d: 'A dúvida entre crescer com o próprio nome ou com uma marca separada.' },
+          { t: 'Materiais que não vendem', d: 'Propostas e apresentações sem padrão, que não sustentam o preço cobrado.' }
+        ],
+        helps: ['Posicionamento e definição entre marca pessoal e marca da empresa', 'Identidade visual com tom de autoridade', 'Modelos de proposta, apresentação e LinkedIn', 'Manual da marca para a equipe e para parceiros'],
+        cases: [CAP, VER, ALG],
+        faqs: [
+          { q: 'Devo usar o meu nome ou criar uma marca?', a: 'Depende de onde você quer chegar. Se o negócio vai crescer além de você, uma marca própria ajuda. O diagnóstico de marca ajuda a decidir.' },
+          { q: 'Vocês fazem modelos de proposta e apresentação?', a: 'Sim. Eles fazem parte das aplicações da identidade e são os materiais que mais ajudam a vender.' },
+          LONGE
+        ],
+        cta: 'Se a sua marca ainda não transmite o tamanho do que você entrega, comece pelo diagnóstico.',
+        fine: 'A Noisy Design Studio faz branding e identidade visual para consultorias empresariais, mentores, especialistas e escolas, com atendimento remoto em todo o Brasil.'
+      },
+      logistica: {
+        label: 'LOGÍSTICA', crumb: 'LOGÍSTICA', url: '/segmentos/logistica',
+        seoTitle: 'Identidade Visual para Empresas de Logística | Noisy',
+        seoDesc: 'Branding e identidade visual para transportadoras e empresas de logística: marcas fortes na frota, no uniforme e na proposta. Atendimento em todo o Brasil.',
+        h1: 'Identidade visual para empresas de logística que querem ser lembradas na estrada.',
+        intro: 'Em logística, a marca roda o país: no caminhão, no uniforme, na nota fiscal e na proposta comercial. A Noisy cria identidades que funcionam em todos esses lugares e fazem a empresa parecer do tamanho que ela é.',
+        painTitle: 'DESAFIOS COMUNS',
+        pains: [
+          { t: 'Mercado em que todos parecem iguais', d: 'Azul, seta e caminhão: as marcas do setor se repetem e o cliente não diferencia.' },
+          { t: 'Frota com marca desatualizada', d: 'A empresa cresceu, mas os veículos ainda carregam uma marca antiga ou amadora.' },
+          { t: 'Proposta comercial sem força', d: 'Contratos grandes pedem uma apresentação à altura.' }
+        ],
+        helps: ['Diagnóstico da marca atual e do mercado', 'Identidade visual pensada para frota, uniforme e sinalização', 'Rebranding com plano de transição da frota', 'Modelos de proposta e apresentação comercial'],
+        cases: [CEAC],
+        faqs: [
+          { q: 'A identidade funciona em caminhões e uniformes?', a: 'Sim. A identidade é testada nas aplicações reais do setor, como frota, uniforme e sinalização, e o manual explica como aplicar.' },
+          { q: 'Como trocar a marca de uma frota inteira?', a: 'O rebranding inclui um plano de transição: o que muda primeiro e como comunicar a nova marca aos clientes.' },
+          PRAZO
+        ],
+        cta: 'Se a sua empresa cresceu e a marca ficou para trás na estrada, comece pelo diagnóstico.',
+        fine: 'A Noisy Design Studio faz branding, identidade visual e rebranding para transportadoras, operadores logísticos e empresas de logística de todo o Brasil.'
+      },
+      academias: {
+        label: 'ACADEMIAS', crumb: 'ACADEMIAS E FITNESS', url: '/segmentos/academias-e-fitness',
+        seoTitle: 'Branding para Academias e Marcas Fitness | Noisy',
+        seoDesc: 'Branding e identidade visual para academias, estúdios e marcas fitness: energia, consistência e presença em eventos. Atendimento em todo o Brasil.',
+        h1: 'Branding para academias e marcas fitness com energia de verdade.',
+        intro: 'No fitness, a marca vende uma transformação. Ela precisa aparecer com a mesma energia na fachada, no uniforme, no Instagram e nos eventos do setor. A Noisy já levou marca fitness ao maior evento do setor na América Latina.',
+        painTitle: 'DESAFIOS COMUNS',
+        pains: [
+          { t: 'Concorrência na mesma rua', d: 'Várias academias por bairro e pouca coisa que diferencia uma da outra.' },
+          { t: 'Marca que não acompanha o crescimento', d: 'Nova unidade, novo serviço, e a marca ainda é a da primeira sala.' },
+          { t: 'Presença fraca em eventos', d: 'Estandes e materiais que não mostram a força da marca.' }
+        ],
+        helps: ['Posicionamento e identidade visual da academia ou da marca', 'Aplicações em fachada, uniforme, app e redes sociais', 'Direção de arte para feiras e eventos do setor', 'Manual para padronizar todas as unidades'],
+        cases: [FBE, PWS, EVO],
+        faqs: [
+          { q: 'Vocês fazem material para feiras e eventos?', a: 'Sim. A Noisy fez a direção de arte da EVO na IHRSA 2022, o maior evento fitness da América Latina.' },
+          { q: 'A identidade serve para várias unidades?', a: 'Sim. O manual padroniza a marca em todas as unidades e facilita abrir novas.' },
+          LONGE
+        ],
+        cta: 'Se a sua academia merece uma marca com a mesma energia dos treinos, vamos conversar.',
+        fine: 'A Noisy Design Studio faz branding e identidade visual para academias, estúdios, boxes, softwares e marcas fitness em todo o Brasil, incluindo direção de arte para eventos.'
+      },
+      tecnologia: {
+        label: 'TECNOLOGIA', crumb: 'TECNOLOGIA E STARTUPS', url: '/segmentos/tecnologia-e-startups',
+        seoTitle: 'Branding para Startups e Empresas de Tecnologia | Noisy',
+        seoDesc: 'Branding e identidade visual para startups, SaaS, edtechs e empresas de tecnologia: clareza para explicar o produto e marca para crescer.',
+        h1: 'Branding para startups e empresas de tecnologia que precisam ser entendidas.',
+        intro: 'Tecnologia boa e difícil de explicar perde para tecnologia mediana bem comunicada. A Noisy cria marcas que deixam claro o que o produto faz e para quem, com uma identidade que funciona no site, no app e no pitch.',
+        painTitle: 'DESAFIOS COMUNS',
+        pains: [
+          { t: 'Produto difícil de explicar', d: 'O time entende, mas o cliente não sabe em 5 segundos o que a empresa faz.' },
+          { t: 'Marca feita para o MVP', d: 'A empresa ganhou tração e a marca ainda é a provisória do começo.' },
+          { t: 'Tudo parece igual', d: 'Gradiente roxo e ícone genérico: no setor, as marcas se confundem.' }
+        ],
+        helps: ['Posicionamento e mensagem que explicam o produto', 'Identidade visual para site, app e interface', 'Submarcas para produtos e frentes diferentes', 'Materiais de pitch e apresentação'],
+        cases: [AMB, LUN],
+        faqs: [
+          { q: 'Vocês atendem edtechs e escolas de tecnologia?', a: 'Sim. A AmbGEO, escola de geotecnologia, ganhou uma marca com submarcas para cursos, pós e serviços.' },
+          { q: 'A identidade funciona no app e no site?', a: 'Sim. A identidade é pensada para o digital desde o começo, com cores, tipografia e ícones que funcionam em tela.' },
+          PRAZO
+        ],
+        cta: 'Se o seu produto é melhor do que a sua marca consegue explicar, comece pelo diagnóstico.',
+        fine: 'A Noisy Design Studio faz branding e identidade visual para startups, empresas de tecnologia, SaaS e edtechs de todo o Brasil, com atendimento remoto.'
+      }
+    };
+    var order = ['igrejas', 'artistas', 'consultorias', 'logistica', 'academias', 'tecnologia'];
+    var on = 'min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: #ECEAE5; color: #111111; font-family: inherit; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer';
+    var off = 'min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #ECEAE5; font-family: inherit; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer';
+    return {
+      s: S[cur],
+      tabs: order.map(function (k) {
+        return { label: S[k].label, active: k === cur, style: k === cur ? on : off, pick: function () { self.setState({ cur: k }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

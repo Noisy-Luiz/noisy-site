@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ponte — case Noisy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:wght@400;500;600&amp;family=Lexend:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+/* acessibilidade: foco visível e movimento reduzido */
+:focus-visible{outline:2px solid #ECEAE5;outline-offset:3px;box-shadow:0 0 0 5px #111111}
+a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+body{margin:0}
+a{color:#ECEAE5;text-decoration:none}
+a:hover{color:#F5492B}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+.img{display:block;width:100%;height:100%;object-fit:cover}
+.frame{border-radius:8px;overflow:hidden;background:#1C1B1A}
+.btn-dark:hover{background:#E82600 !important;color:#000000 !important}
+@container (max-width:1000px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr);gap:16px}}
+@container (max-width:640px){[style*="font-size: 48px"],[style*="font-size: 44px"]{font-size:32px !important}.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 16px}.big{font-size:40px !important}}
+
+/* filtro único das imagens de case: harmoniza cores; no hover mostra a cor original */
+img[src*="_blob/"]{filter:saturate(.92) contrast(1.04) brightness(.99) sepia(.03);transition:filter .5s ease}
+a:hover img[src*="_blob/"],img[src*="_blob/"]:hover{filter:none}
+
+/* leitura v1: texto corrido em sans, etiquetas em mono */
+p:not([style*="letter-spacing"]):not(.lbl),li:not([style*="letter-spacing"]),[style*="line-height: 1.5"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3),[style*="line-height: 1.6"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3){font-family:'Inter Tight',system-ui,sans-serif;font-weight:400}
+p:not([style*="letter-spacing"])[style*="font-size: 13px"],p:not([style*="letter-spacing"])[style*="font-size: 14px"],span[style*="font-size: 14px; line-height"],span[style*="font-size: 15px; line-height"],p:not([style*="letter-spacing"])[style*="font-size: 15px"]{font-size:17px !important;line-height:1.55 !important}
+[style*="font-size: 10.5px"],[style*="font-size: 11px"]{font-size:12px !important}
+</style>
+</helmet>
+<div style="container-type: inline-size; width: 100%; min-height: 100vh; background-color: #111111; background-image: radial-gradient(#34332F 1px, transparent 1px); background-size: 16px 16px; color: #ECEAE5; font-family: 'IBM Plex Mono', ui-monospace, monospace">
+
+<header style="border-bottom: 1px solid #ECEAE5">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap">
+<a href="Home.dc.html" style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.03em">Noisy®</a>
+<nav aria-label="Principal" style="display: flex; gap: 32px; font-size: 12px; letter-spacing: 0.04em; flex-wrap: wrap"><a href="Cases.dc.html">[CASES]</a><a href="Servicos.dc.html">SERVIÇOS</a><a href="Metodo.dc.html">MÉTODO</a><a href="Sobre.dc.html">SOBRE</a><a href="Blog.dc.html">BLOG</a></nav>
+</div>
+</header>
+
+<main>
+<section style="padding: 40px 0 32px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em"><a href="Cases.dc.html">CASES</a> / PONTE</p>
+<h1 class="big" style="margin: 0; max-width: 22ch; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 72px; line-height: 0.95; letter-spacing: -0.025em">Ponte: a marca de quem liga a clínica certa ao paciente certo</h1>
+<div class="g4" style="padding-top: 16px; border-top: 1px solid #ECEAE5; font-size: 12px; line-height: 1.5">
+<div><p style="margin: 0; color: #A29E96">CLIENTE</p><p style="margin: 0">Ponte</p></div>
+<div><p style="margin: 0; color: #A29E96">SEGMENTO</p><p style="margin: 0">Consultoria de posicionamento</p></div>
+<div><p style="margin: 0; color: #A29E96">SERVIÇO</p><p style="margin: 0">Identidade visual · conteúdo</p></div>
+<div><p style="margin: 0; color: #A29E96">ANO</p><p style="margin: 0">2025</p></div>
+</div></div></section>
+
+<div class="wrap"><div class="frame" style="aspect-ratio: 16 / 10; background: #C9D6DE"><img class="img" src="/_blob/e1f7005d2aed02058e7d1f08b2d810ab" alt="Tower Bridge entre as sílabas Po e te: a ponte ocupa o lugar do n"></div></div>
+
+<section style="padding: 56px 0 0"><div class="wrap split"><h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #A29E96">[01] O PONTO DE PARTIDA</h2><div style="display: flex; flex-direction: column; gap: 20px; max-width: 760px"><p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.45">A Ponte é uma empresa especializada em posicionamento para clínicas de saúde e estética. Ela parte de uma constatação simples: num bairro com dezenas de clínicas, tráfego pago e posts no Instagram não resolvem a pergunta que importa. Por que o paciente escolhe a clínica Z e não a Y?</p><p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.45">A marca precisava transmitir método e clareza num mercado cheio de promessas de seguidores e de anúncios.</p></div></div></section>
+
+<section style="padding: 72px 0 0"><div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<div class="g2"><div class="frame" style="aspect-ratio: 1 / 1; background: #C9D6DE"><img class="img" src="/_blob/477355ccde51ec9bf212dec4d330b89e" alt="Logo Ponte em preto sobre degradê azul-claro"></div><div class="frame" style="aspect-ratio: 1 / 1; background: #C9D6DE"><img class="img" src="/_blob/c09d54fe84eef2f29e5d4d1ff4ac83d5" alt="Metodologia proprietária da Ponte: o que entregamos e o valor que a clínica recebe"></div></div>
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 10; background: #C9D6DE"><img class="img" src="/_blob/fe811bf1db871c33957873fa7985a02c" alt="Golden Gate entre as sílabas Po e te"></div></figure>
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 10; background: #C9D6DE"><img class="img" src="/_blob/b17738a48f7b8d1a3f2c2c0c29bc029e" alt="Harbour Bridge de Sydney entre as sílabas Po e te"></div></figure>
+</div></section>
+
+<section style="padding: 72px 0 0"><div class="wrap" style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #A29E96; margin-bottom: 16px">[02] POR QUE ESSAS ESCOLHAS?</h2>
+<div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">O NOME</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">Ponte é o que a empresa faz: conecta a clínica ao paciente que já está procurando por ela.</p></div><div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">O LOGO</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">No meio da palavra, o n vira uma ponte, um traço que liga um lado ao outro. O azul destaca essa ligação.</p></div><div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">O MÉTODO</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">O método da Ponte coloca o posicionamento na base: visão da empresa, metas e canais de aquisição vêm antes de WhatsApp, social media, sites e tráfego pago.</p></div><div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">O DIFERENCIAL</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">Tráfego pago, agências de marketing e social media cuidam dos canais. A Ponte trabalha o que vem antes deles: atrair quem paga mais, gerar lucro sem depender de promoção e se diferenciar da concorrência.</p></div><div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">AS PONTES</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">Pontes conhecidas no mundo inteiro, como a Tower Bridge, a Golden Gate e a Harbour Bridge, ocupam o lugar do n entre Po e te. A marca se explica sozinha: cada ponte liga dois lados, como a Ponte liga a clínica ao paciente.</p></div>
+</div></section>
+
+<section style="padding: 72px 0 0"><div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 10; background: #C9D6DE"><img class="img" src="/_blob/58fc2521bde624ed83d7fc0e9ce85c9a" alt="Por e te ligados por uma linha: o n esticado vira ponte"></div></figure>
+</div></section>
+
+<section style="padding: 56px 0 0"><div class="wrap split"><h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #A29E96">[03] O RESULTADO</h2><div style="display: flex; flex-direction: column; gap: 20px; max-width: 760px"><p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.45">Uma marca que explica o próprio serviço: método no lugar de promessa e posicionamento antes do anúncio. A Ponte chega às clínicas falando a língua de quem quer ser a escolha óbvia do paciente.</p><p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.45">Noisy. A gente nasceu pra fazer barulho.</p></div></div></section>
+
+<section style="padding: 72px 0 96px"><div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
+<p style="margin: 0; padding-top: 16px; border-top: 1px solid #ECEAE5; font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: #A29E96">FICHA TÉCNICA · CLIENTE PONTE · SEGMENTO CONSULTORIA DE POSICIONAMENTO · SERVIÇO IDENTIDADE VISUAL · CONTEÚDO · ANO 2025 · ESTÚDIO NOISY DESIGN STUDIO · DIREÇÃO LUIZ FEITOSA</p>
+<a href="CaseLunes.dc.html" style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 24px 0; border-top: 1px solid #ECEAE5; border-bottom: 1px solid #ECEAE5"><span style="font-size: 12px; letter-spacing: 0.04em; color: #A29E96">PRÓXIMO CASE</span><span style="font-family: 'Inter Tight', system-ui, sans-serif; font-size: 48px; letter-spacing: -0.025em; font-weight: 500">Lunes →</span></a>
+</div></section>
+</main>
+
+<dc-import name="Rodape" hint-size="100%,760px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

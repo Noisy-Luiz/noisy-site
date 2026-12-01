@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capital Relacional — case Noisy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:wght@400;500;600&amp;family=Lexend:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+/* acessibilidade: foco visível e movimento reduzido */
+:focus-visible{outline:2px solid #ECEAE5;outline-offset:3px;box-shadow:0 0 0 5px #111111}
+a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+body{margin:0}
+a{color:#ECEAE5;text-decoration:none}
+a:hover{color:#F5492B}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+.img{display:block;width:100%;height:100%;object-fit:cover}
+.frame{border-radius:8px;overflow:hidden;background:#1C1B1A}
+.btn-dark:hover{background:#E82600 !important;color:#000000 !important}
+@container (max-width:1000px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr);gap:16px}}
+@container (max-width:640px){[style*="font-size: 48px"],[style*="font-size: 44px"]{font-size:32px !important}.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 16px}.big{font-size:40px !important}}
+
+/* filtro único das imagens de case: harmoniza cores; no hover mostra a cor original */
+img[src*="_blob/"]{filter:saturate(.92) contrast(1.04) brightness(.99) sepia(.03);transition:filter .5s ease}
+a:hover img[src*="_blob/"],img[src*="_blob/"]:hover{filter:none}
+
+/* leitura v1: texto corrido em sans, etiquetas em mono */
+p:not([style*="letter-spacing"]):not(.lbl),li:not([style*="letter-spacing"]),[style*="line-height: 1.5"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3),[style*="line-height: 1.6"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3){font-family:'Inter Tight',system-ui,sans-serif;font-weight:400}
+p:not([style*="letter-spacing"])[style*="font-size: 13px"],p:not([style*="letter-spacing"])[style*="font-size: 14px"],span[style*="font-size: 14px; line-height"],span[style*="font-size: 15px; line-height"],p:not([style*="letter-spacing"])[style*="font-size: 15px"]{font-size:17px !important;line-height:1.55 !important}
+[style*="font-size: 10.5px"],[style*="font-size: 11px"]{font-size:12px !important}
+</style>
+</helmet>
+<div style="container-type: inline-size; width: 100%; min-height: 100vh; background-color: #111111; background-image: radial-gradient(#34332F 1px, transparent 1px); background-size: 16px 16px; color: #ECEAE5; font-family: 'IBM Plex Mono', ui-monospace, monospace">
+
+<header style="border-bottom: 1px solid #ECEAE5">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap">
+<a href="Home.dc.html" style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.03em">Noisy®</a>
+<nav aria-label="Principal" style="display: flex; gap: 32px; font-size: 12px; letter-spacing: 0.04em; flex-wrap: wrap"><a href="Cases.dc.html">[CASES]</a><a href="Servicos.dc.html">SERVIÇOS</a><a href="Metodo.dc.html">MÉTODO</a><a href="Sobre.dc.html">SOBRE</a><a href="Blog.dc.html">BLOG</a></nav>
+</div>
+</header>
+
+<main>
+<section style="padding: 40px 0 32px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em"><a href="Cases.dc.html">CASES</a> / CAPITAL RELACIONAL</p>
+<h1 class="big" style="margin: 0; max-width: 22ch; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 72px; line-height: 0.95; letter-spacing: -0.025em">Relações sustentam resultados. A marca precisava mostrar isso.</h1>
+<div class="g4" style="padding-top: 16px; border-top: 1px solid #ECEAE5; font-size: 12px; line-height: 1.5">
+<div><p style="margin: 0; color: #A29E96">CLIENTE</p><p style="margin: 0">Capital Relacional</p></div>
+<div><p style="margin: 0; color: #A29E96">SEGMENTO</p><p style="margin: 0">Consultorias</p></div>
+<div><p style="margin: 0; color: #A29E96">SERVIÇO</p><p style="margin: 0">Branding</p></div>
+<div><p style="margin: 0; color: #A29E96">ANO</p><p style="margin: 0">2026</p></div>
+</div></div></section>
+
+<div class="wrap"><div class="frame" style="aspect-ratio: 16 / 9; background: #1D1F22"><img class="img" src="/_blob/338bf4859c2a66dde0fd9b969028bf29" alt="Fachada de vidro com o logo Capital Relacional em letras prateadas"></div></div>
+
+<section style="padding: 56px 0 0"><div class="wrap split"><h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #A29E96">[01] O PONTO DE PARTIDA</h2><div style="display: flex; flex-direction: column; gap: 20px; max-width: 760px"><p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.45">A Capital Relacional não é só uma pesquisa, nem só uma consultoria. É um sistema de gestão e aprendizagem que mede a qualidade das relações dentro das empresas e transforma isso em informação para decidir: o ICR, as 8 súplicas e a metodologia dos 4 A’s.</p><p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.45">O desafio era dar forma a algo invisível. A marca tinha que ser científica o bastante para falar com a liderança e humana o bastante para lembrar que existem pessoas por trás de cada número. Não somos contra o lucro. Somos contra o lucro que adoece.</p></div></div></section>
+
+<section style="padding: 72px 0 0"><div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 9; background: #1D1F22"><img class="img" src="/_blob/8ca260fa8fdb1af62124db0085b7b78d" alt="Logo Capital Relacional em azul sobre fundo azul-marinho"></div></figure>
+<div class="g2"><div class="frame" style="aspect-ratio: 4 / 5; background: #1D1F22"><img class="img" src="/_blob/cdfa4053cd338dcd99b4b9a516349c30" alt="Copo de café com a capitular M e o círculo azul da marca"></div><div class="frame" style="aspect-ratio: 4 / 5; background: #1D1F22"><img class="img" src="/_blob/7f41de4095a29e78537c235f7173b0fd" alt="Ecobag com a ciranda de pessoas da Capital Relacional"></div></div>
+</div></section>
+
+<section style="padding: 72px 0 0"><div class="wrap" style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #A29E96; margin-bottom: 16px">[02] POR QUE ESSAS ESCOLHAS?</h2>
+<div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">O 8</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">As 8 súplicas são a base do que a empresa entrega. O 8 carrega continuidade, abundância e construção sólida, mas os círculos de um 8 comum são desiguais, uma relação desequilibrada. Redesenhamos o número com duas metades iguais.</p></div><div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">DUAS PESSOAS</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">Visto de cima, o 8 são duas pessoas se cumprimentando. Cada metade tem um círculo que é a cabeça: a presença humana dentro da relação. Retas trazem estabilidade e credibilidade; pontas arredondadas trazem leveza.</p></div><div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">O CÍRCULO</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">A cabeça vira módulo do sistema: forma cirandas de pessoas conectadas, entra como letra capitular, acompanha gráficos. Mesmo nos indicadores, ela lembra que há gente por trás dos dados.</p></div><div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">AZUL</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">O azul já é o território do segmento. A decisão não foi fugir dele, mas ocupá-lo com consistência: confiança, estabilidade e inteligência, com dois tons para separar os dois agentes da relação.</p></div><div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">TIPOGRAFIA</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">DM Sans para a clareza do dia a dia, Anton para os títulos com firmeza e Birthstone, manuscrita, para humanizar e assinar.</p></div><div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">PAPEL</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">A Capital usa muito material físico: post-its, gráficos impressos, folhas pautadas. Levamos esse recorte para o digital, deixando a comunicação didática e menos corporativa.</p></div>
+</div></section>
+
+<section style="padding: 72px 0 0"><div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 9; background: #1D1F22"><img class="img" src="/_blob/fe1b7b20c6d66327ce9a848f26df0e21" alt="Construção do símbolo Capital Relacional: duas pessoas formando um 8"></div></figure>
+<div class="g2"><div class="frame" style="aspect-ratio: 4 / 5; background: #1D1F22"><img class="img" src="/_blob/31f1cefec752466fe4bc1165c15bba2a" alt="Símbolo 8 com os dois círculos que representam as cabeças"></div><div class="frame" style="aspect-ratio: 4 / 5; background: #1D1F22"><img class="img" src="/_blob/2354704092e4e4710e53b86c55abb6db" alt="Ciranda de pessoas conectadas feita com o círculo da marca"></div></div>
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 9; background: #1D1F22"><img class="img" src="/_blob/c8777d0b4f9f896ea3eb9cb80990d6df" alt="Letras capitulares S, M e N com o círculo azul sobre cada uma"></div></figure>
+<div class="g2"><div class="frame" style="aspect-ratio: 4 / 5; background: #1D1F22"><img class="img" src="/_blob/a0ed4dc50cf372ecc7124e3abaa5ccad" alt="Gráfico de barras com o círculo representando pessoas"></div><div class="frame" style="aspect-ratio: 4 / 5; background: #1D1F22"><img class="img" src="/_blob/f2929e32a79406db6717129a0a33a40f" alt="Adesivo redondo com o símbolo e o nome Capital Relacional"></div></div>
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 9; background: #1D1F22"><img class="img" src="/_blob/8e9c2b95e36cc6c160ee15e4c5616a37" alt="Paleta principal da Capital Relacional em azuis e azul-marinho"></div></figure>
+<div class="g2"><div class="frame" style="aspect-ratio: 4 / 5; background: #1D1F22"><img class="img" src="/_blob/00b62cb0b1ddf10e4751f9ae981e18e4" alt="Montagem com folha pautada, recorte de foto e post-it azul escrito Capital Relacional"></div><div class="frame" style="aspect-ratio: 4 / 5; background: #1D1F22"><img class="img" src="/_blob/33fb8a4786b470c41e2b7cc31422457f" alt="Caderno com pattern, cartão de visita e papelaria da Capital Relacional"></div></div>
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 9; background: #1D1F22"><img class="img" src="/_blob/f6a21543f3b74471e8aae4b552ecacb2" alt="Notebook com adesivos da Capital Relacional"></div></figure>
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 9; background: #1D1F22"><img class="img" src="/_blob/6d8da30d3b37dd99d277b367de8b68d3" alt="Site da Capital Relacional em um notebook"></div></figure>
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 9; background: #1D1F22"><img class="img" src="/_blob/8a3de44bf899e5abe8fe93d16526fb11" alt="Banner da Capital Relacional em estúdio"></div></figure>
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 9; background: #1D1F22"><img class="img" src="/_blob/adcced8a0f9e8612824b94b01b94706e" alt="Pattern de símbolos 8 em tons de azul"></div></figure>
+</div></section>
+
+<section style="padding: 56px 0 0"><div class="wrap split"><h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #A29E96">[03] O RESULTADO</h2><div style="display: flex; flex-direction: column; gap: 20px; max-width: 760px"><p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.45">Uma marca que transforma relações em sistema visual: um símbolo que se lê como número e como encontro, um círculo que vira linguagem e uma paleta que ocupa o território do segmento com segurança.</p><p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.45">Do manual à fachada, a Capital Relacional passou a ter uma identidade à altura da sua tese: relações vêm antes dos resultados.</p><p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.45">Noisy. A gente nasceu pra fazer barulho.</p></div></div></section>
+
+<section style="padding: 72px 0 96px"><div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
+<p style="margin: 0; padding-top: 16px; border-top: 1px solid #ECEAE5; font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: #A29E96">FICHA TÉCNICA · CLIENTE CAPITAL RELACIONAL · SEGMENTO CONSULTORIAS · SERVIÇO BRANDING · ANO 2026 · ESTÚDIO NOISY DESIGN STUDIO · DIREÇÃO LUIZ FEITOSA</p>
+<a href="CaseAerocaso.dc.html" style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 24px 0; border-top: 1px solid #ECEAE5; border-bottom: 1px solid #ECEAE5"><span style="font-size: 12px; letter-spacing: 0.04em; color: #A29E96">PRÓXIMO CASE</span><span style="font-family: 'Inter Tight', system-ui, sans-serif; font-size: 48px; letter-spacing: -0.025em; font-weight: 500">Aerocaso →</span></a>
+</div></section>
+</main>
+
+<dc-import name="Rodape" hint-size="100%,760px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

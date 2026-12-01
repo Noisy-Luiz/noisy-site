@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Noisy — diagnóstico de marca</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* acessibilidade: foco visível e movimento reduzido */
+:focus-visible{outline:2px solid #ECEAE5;outline-offset:3px;box-shadow:0 0 0 5px #111111}
+a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+body{margin:0}
+a{color:#ECEAE5;text-decoration:none}
+a:hover{color:#F5492B}
+.btn-dark:hover{background:#E82600 !important;color:#000000 !important}
+.opt:hover{border-color:#E82600 !important}
+input:focus,textarea:focus{outline:2px solid #E82600;outline-offset:2px}
+@container (max-width:640px){.q{font-size:32px !important}.pad{padding:24px 16px !important}}
+
+/* leitura v1: texto corrido em sans, etiquetas em mono */
+p:not([style*="letter-spacing"]):not(.lbl),li:not([style*="letter-spacing"]),[style*="line-height: 1.5"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3),[style*="line-height: 1.6"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3){font-family:'Inter Tight',system-ui,sans-serif;font-weight:400}
+p:not([style*="letter-spacing"])[style*="font-size: 13px"],p:not([style*="letter-spacing"])[style*="font-size: 14px"],span[style*="font-size: 14px; line-height"],span[style*="font-size: 15px; line-height"],p:not([style*="letter-spacing"])[style*="font-size: 15px"]{font-size:17px !important;line-height:1.55 !important}
+[style*="font-size: 10.5px"],[style*="font-size: 11px"]{font-size:12px !important}
+</style>
+</helmet>
+<div style="container-type: inline-size; width: 100%; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background-color: #111111; background-image: radial-gradient(#34332F 1px, transparent 1px); background-size: 16px 16px; color: #ECEAE5; font-family: 'IBM Plex Mono', ui-monospace, monospace">
+
+<header style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 24px; border-bottom: 1px solid #ECEAE5">
+<a href="Home.dc.html" style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.03em">Noisy®</a>
+<span style="font-size: 11px; letter-spacing: 0.04em">[DIAGNÓSTICO DE MARCA · GRATUITO · 30 MIN]</span>
+</header>
+
+<div aria-hidden="true" style="height: 3px; background: #2B2A28"><div style="{{barStyle}}"></div></div>
+
+<main class="pad" style="flex: 1 1 auto; display: flex; justify-content: center; padding: 64px 24px">
+<div style="width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 32px">
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em">[01] ANTES DE COMEÇAR</p>
+<h1 class="q" style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 56px; line-height: 0.98; letter-spacing: -0.025em">Sua marca faz barulho ou só ruído?</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Responda 12 perguntas rápidas, em cerca de 3 minutos. No fim, você já escolhe o horário do diagnóstico de marca na agenda do Luiz: uma conversa online, gratuita, de 30 minutos, olhando para a sua marca com você.</p>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; font-size: 12px; letter-spacing: 0.04em; color: #A29E96"><span>[GRATUITO]</span><span>[30 MINUTOS]</span><span>[ONLINE]</span><span>[SEM COMPROMISSO]</span></div>
+<button type="button" class="btn-dark" onClick="{{next}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: #ECEAE5; color: #111111; font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #E82600; color: #000000"></span>COMEÇAR</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isQuestion}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em">{{counter}}</p>
+<h1 class="q" style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 48px; line-height: 1.02; letter-spacing: -0.025em">{{q.title}}</h1>
+<sc-if value="{{q.hasHelp}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 13px; line-height: 1.6; color: #A29E96">{{q.help}}</p></sc-if>
+
+<sc-for list="{{q.fields}}" as="f" hint-placeholder-count="1">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="{{f.id}}" style="font-size: 12px; letter-spacing: 0.04em">{{f.label}}</label>
+<sc-if value="{{f.isArea}}" hint-placeholder-val="{{false}}">
+<textarea id="{{f.id}}" rows="4" placeholder="{{f.ph}}" value="{{f.value}}" onChange="{{f.onInput}}" style="padding: 14px 16px; border: 1px solid #ECEAE5; border-radius: 8px; background: #1C1B1A; font-family: inherit; font-size: 15px; line-height: 1.5; color: #ECEAE5; resize: vertical"></textarea>
+</sc-if>
+<sc-if value="{{f.isLine}}" hint-placeholder-val="{{true}}">
+<input id="{{f.id}}" type="{{f.type}}" placeholder="{{f.ph}}" autocomplete="{{f.ac}}" value="{{f.value}}" onChange="{{f.onInput}}" style="min-height: 52px; padding: 0 16px; border: 1px solid #ECEAE5; border-radius: 8px; background: #1C1B1A; font-family: inherit; font-size: 15px; color: #ECEAE5">
+</sc-if>
+</div>
+</sc-for>
+
+<sc-if value="{{q.hasOptions}}" hint-placeholder-val="{{false}}">
+<div role="radiogroup" aria-label="{{q.title}}" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{q.options}}" as="o" hint-placeholder-count="4">
+<button type="button" class="opt" role="radio" aria-checked="{{o.selected}}" onClick="{{o.pick}}" style="{{o.style}}"><span style="{{o.dotStyle}}" aria-hidden="true"></span>{{o.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{q.isLast}}" hint-placeholder-val="{{false}}">
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.55; color: #C8C5BE">
+<input type="checkbox" checked="{{consent}}" onChange="{{toggleConsent}}" style="margin-top: 3px; width: 16px; height: 16px">
+<span>Concordo com a <a href="Legal.dc.html" style="text-decoration: underline">política de privacidade</a> e aceito ser contatado pela Noisy no WhatsApp e no e-mail sobre este diagnóstico.</span>
+</label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.55; color: #C8C5BE">
+<input type="checkbox" checked="{{news}}" onChange="{{toggleNews}}" style="margin-top: 3px; width: 16px; height: 16px">
+<span>Quero receber a newsletter do Luiz: uma carta por semana sobre marca e branding. Dá para sair com um clique. (Opcional)</span>
+</label>
+</sc-if>
+
+<p style="margin: 0; min-height: 18px; font-size: 12px; color: #FF5A40">{{error}}</p>
+
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 16px; border-top: 1px solid #ECEAE5">
+<button type="button" onClick="{{back}}" style="min-height: 48px; padding: 0 20px; border: 1px solid #ECEAE5; border-radius: 999px; background: transparent; color: #ECEAE5; font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer">← VOLTAR</button>
+<button type="button" class="btn-dark" onClick="{{next}}" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: #ECEAE5; color: #111111; font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer">{{nextLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 28px">
+
+<sc-if value="{{notBooked}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em">[RECEBIDO] · ÚLTIMO PASSO</p>
+<h1 class="q" style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 56px; line-height: 0.98; letter-spacing: -0.025em">{{doneTitle}}</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Escolha o melhor horário para o seu diagnóstico de marca: 30 minutos pelo Google Meet, com o Luiz. O convite chega no seu e-mail na hora.</p>
+
+<section aria-labelledby="ag-h" style="display: flex; flex-direction: column; gap: 20px; padding: 24px; border: 1px solid #ECEAE5; border-radius: 12px; background: #161514">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<h2 id="ag-h" style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 20px">Agenda do Luiz</h2>
+<span style="font-size: 12px; letter-spacing: 0.04em; color: #A29E96">HORÁRIO DE BRASÍLIA · 30 MIN · GOOGLE MEET</span>
+</div>
+<sc-if value="{{hasAgenda}}" hint-placeholder-val="{{true}}">
+<iframe src="{{agendaUrl}}" title="Agenda do Luiz: escolha um horário" loading="lazy" style="display: block; width: 100%; height: 680px; border: 0; border-radius: 8px; background: #FFFFFF"></iframe>
+<div style="display: flex; gap: 16px 24px; flex-wrap: wrap; align-items: center">
+<a href="{{agendaUrl}}" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 500; letter-spacing: 0.04em">ABRIR A AGENDA EM OUTRA ABA ↗</a>
+<a href="https://api.whatsapp.com/send?phone=5511961336700" style="font-size: 13px; font-weight: 500; letter-spacing: 0.04em">NENHUM HORÁRIO SERVE? COMBINE NO WHATSAPP ↗</a>
+</div>
+</sc-if>
+<sc-if value="{{noAgenda}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Suas respostas chegaram. O Luiz vai te chamar no WhatsApp para combinar o melhor horário.</p>
+<a href="https://api.whatsapp.com/send?phone=5511961336700" class="btn-dark" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #ECEAE5; color: #111111; font-size: 13px; font-weight: 500; letter-spacing: 0.04em">COMBINAR NO WHATSAPP ↗</a>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{booked}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em; color: #F5492B">[DIAGNÓSTICO MARCADO]</p>
+<h1 class="q" style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 56px; line-height: 0.98; letter-spacing: -0.025em">Até {{pickLabel}}.</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">O convite com o link do Google Meet foi para o seu e-mail. Um dia antes e uma hora antes, você recebe um lembrete.</p>
+<ol style="margin: 0; padding: 0; list-style: none">
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid #ECEAE5"><span style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 28px">1/2</span><span style="font-size: 14px; line-height: 1.55"><strong style="font-weight: 500">Diagnóstico de marca, 30 minutos.</strong> Se puder, deixe abertos o site, o Instagram e uma apresentação da empresa: a conversa rende mais.</span></li>
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid #ECEAE5; border-bottom: 1px solid #ECEAE5"><span style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 28px">2/2</span><span style="font-size: 14px; line-height: 1.55"><strong style="font-weight: 500">Proposta, se fizer sentido.</strong> Com escopo, prazo e investimento. Um projeto leva, em média, cerca de 8 semanas.</span></li>
+</ol>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center">
+<button type="button" onClick="{{rebook}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #ECEAE5; border-radius: 999px; background: transparent; color: #ECEAE5; font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer">TROCAR HORÁRIO</button>
+<a href="Cases.dc.html" style="font-size: 12px; font-weight: 500; letter-spacing: 0.04em">ENQUANTO ISSO, VEJA OS CASES ↗</a>
+</div>
+</sc-if>
+
+<button type="button" onClick="{{restart}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px dashed #A29E96; border-radius: 999px; background: transparent; color: #A29E96; font-family: inherit; font-size: 11px; letter-spacing: 0.04em; cursor: pointer">[RECOMEÇAR O TESTE]</button>
+</div>
+</sc-if>
+
+</div>
+</main>
+
+<footer style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 24px; border-top: 1px solid #ECEAE5; font-size: 11px; letter-spacing: 0.04em; color: #A29E96">
+<span>NOISY 2026© · CNPJ 36.471.196/0001-40</span>
+<span>SEUS DADOS SÓ SÃO USADOS PARA ESTE DIAGNÓSTICO · <a href="Legal.dc.html" style="color: #A29E96; text-decoration: underline">PRIVACIDADE</a></span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+// Para onde vão as respostas (cria o card no ClickUp) e a página de agendamento do Google Agenda.
+var ENDPOINT = '/api/diagnostico';
+var AGENDA_URL = '';
+class Component extends DCLogic {
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var step = st.step || 0;
+    var ans = st.ans || {};
+    var txt = st.txt || {};
+    var Q = [
+      { title: 'Como podemos te chamar?', fields: [{ key: 'nome', label: 'Seu nome', type: 'text', ph: 'Nome e sobrenome', ac: 'name' }] },
+      { title: 'Onde a gente fala com você?', help: 'O time da Noisy entra em contato pelo WhatsApp.', fields: [{ key: 'whats', label: 'WhatsApp com DDD', type: 'tel', ph: '(11) 90000-0000', ac: 'tel' }, { key: 'email', label: 'E-mail', type: 'email', ph: 'nome@empresa.com.br', ac: 'email' }] },
+      { title: 'Qual é a sua empresa, projeto ou ministério?', fields: [{ key: 'empresa', label: 'Nome', type: 'text', ph: 'Ex.: AmbGEO', ac: 'organization' }] },
+      { title: 'Em qual segmento ela está?', options: ['Igreja ou ministério', 'Artista ou música', 'Consultoria ou mentoria', 'Logística', 'Academia ou fitness', 'Tecnologia ou startup', 'Outro'] },
+      { title: 'Onde a sua marca aparece hoje?', help: 'Pode ser o site, o Instagram ou os dois. Se ainda não existe, escreva "ainda não tenho".', fields: [{ key: 'link', label: 'Site ou Instagram', type: 'text', ph: '@suaempresa ou www.suaempresa.com.br', ac: 'url' }] },
+      { title: 'Do que você precisa?', options: ['Branding completo', 'Identidade visual', 'Logo', 'Rebranding', 'Ainda não sei'] },
+      { title: 'Em que momento está o seu negócio?', options: ['Começando', 'Crescendo', 'Mudando de posicionamento'] },
+      { title: 'O que mais te incomoda na sua marca hoje?', help: 'Sem resposta certa. Escreva do seu jeito.', fields: [{ key: 'dor', label: 'Sua resposta', type: 'area', ph: 'Ex.: a marca parece amadora perto dos concorrentes' }] },
+      { title: 'Quem você quer atrair que hoje não chega até você?', fields: [{ key: 'publico', label: 'Sua resposta', type: 'area', ph: 'Ex.: empresas maiores, que pagam por qualidade' }] },
+      { title: 'Para quando você precisa?', options: ['Até 1 mês', 'De 1 a 3 meses', 'Sem pressa'] },
+      { title: 'O que você já tem de marca hoje?', options: ['Nada ainda', 'Só o logo', 'Logo e cores', 'Manual completo'] },
+      { title: 'Como você conheceu a Noisy?', options: ['Pesquisa no Google', 'Google Maps ou Perfil da Empresa', 'Anúncio no Instagram ou Facebook', 'Instagram', 'Indicação', 'IA (ChatGPT, Gemini, outras)', 'Outro'] }
+    ];
+    var total = Q.length;
+    var qi = step - 1;
+    var cur = Q[qi] || Q[0];
+    var isQ = step >= 1 && step <= total;
+    var setAns = function (i, v) { var a = Object.assign({}, ans); a[i] = v; self.setState({ ans: a, error: '' }); };
+    var setTxt = function (k, v) { var t = Object.assign({}, txt); t[k] = v; self.setState({ txt: t, error: '' }); };
+    var optOn = 'display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 0 18px; border: 2px solid #ECEAE5; border-radius: 8px; background: #ECEAE5; color: #111111; font-family: inherit; font-size: 15px; text-align: left; cursor: pointer';
+    var optOff = 'display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 0 18px; border: 1px solid #ECEAE5; border-radius: 8px; background: #1C1B1A; color: #ECEAE5; font-family: inherit; font-size: 15px; text-align: left; cursor: pointer';
+    var dotOn = 'flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; background: #E82600';
+    var dotOff = 'flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; border: 1px solid #ECEAE5';
+    var valid = function () {
+      if (!isQ) return '';
+      if (cur.options) return ans[qi] ? '' : 'Escolha uma opção para continuar.';
+      for (var i = 0; i < cur.fields.length; i++) {
+        var k = cur.fields[i].key;
+        if (!txt[k] || !String(txt[k]).trim()) return 'Preencha este campo para continuar.';
+        if (k === 'email' && String(txt[k]).indexOf('@') < 0) return 'Confira o e-mail.';
+      }
+      if (step === total && !st.consent) return 'Marque a caixa de consentimento para enviar.';
+      return '';
+    };
+    var q = {
+      title: cur.title,
+      help: cur.help || '',
+      hasHelp: !!cur.help,
+      isLast: step === total,
+      hasOptions: !!cur.options,
+      fields: (cur.fields || []).map(function (f) {
+        return { id: 'f-' + f.key, label: f.label, ph: f.ph, type: f.type === 'area' ? 'text' : f.type, ac: f.ac || 'off', isArea: f.type === 'area', isLine: f.type !== 'area', value: txt[f.key] || '', onInput: function (e) { setTxt(f.key, e.target.value); } };
+      }),
+      options: (cur.options || []).map(function (o) {
+        var on = ans[qi] === o;
+        return { label: o, selected: on, style: on ? optOn : optOff, dotStyle: on ? dotOn : dotOff, pick: function () { setAns(qi, o); } };
+      })
+    };
+    var pct = isQ ? Math.round((step - 1) / total * 100) : (step > total ? 100 : 0);
+    var nome = (txt.nome || '').split(' ')[0];
+    var wdN = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'], wdL = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+    var mN = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+    var dl = [], dt = new Date();
+    while (dl.length < 5) { dt = new Date(dt.getTime() + 864e5); var w = dt.getDay(); if (w > 0 && w < 6) dl.push({ w: w, d: dt.getDate(), m: dt.getMonth() }); }
+    var di = st.day === undefined ? null : st.day, si = st.slot === undefined ? null : st.slot;
+    var allSlots = ['9h', '10h30', '11h30', '14h', '15h30', '16h30', '17h30', '18h30'];
+    var busy = [[1, 5], [0, 3, 6], [2, 7], [4], [1, 2, 6]];
+    var selOn = 'border: 1px solid #ECEAE5; background: #ECEAE5; color: #111111';
+    var selOff = 'border: 1px solid #3A3936; background: transparent; color: #ECEAE5';
+    var selNo = 'border: 1px dashed #2E2D2B; background: transparent; color: #5C5A55; text-decoration: line-through; cursor: not-allowed';
+    var days = dl.map(function (x, i) { return { wd: wdN[x.w], n: String(x.d), on: i === di, style: i === di ? selOn : selOff, pick: function () { self.setState({ day: i, slot: undefined, bookErr: false }); } }; });
+    var slots = allSlots.map(function (t, i) { var off = di !== null && busy[di].indexOf(i) > -1; return { t: t, on: i === si, off: off, style: off ? selNo : (i === si ? selOn : selOff), pick: function () { if (off) return; self.setState({ slot: i, bookErr: false }); } }; });
+    var pickLabel = (di !== null && si !== null) ? wdL[dl[di].w] + ', ' + dl[di].d + ' de ' + mN[dl[di].m] + ', às ' + allSlots[si] : '';
+    return {
+      isIntro: step === 0,
+      isQuestion: isQ,
+      isDone: step > total,
+      q: q,
+      counter: (step < 10 ? '0' + step : step) + ' / ' + total,
+      nextLabel: step === total ? 'ENVIAR RESPOSTAS →' : 'CONTINUAR →',
+      error: st.error || '',
+      consent: !!st.consent,
+      news: !!st.news,
+      toggleNews: function () { self.setState({ news: !st.news }); },
+      toggleConsent: function () { self.setState({ consent: !st.consent, error: '' }); },
+      barStyle: 'height: 3px; width: ' + pct + '%; background: #E82600; transition: width 0.3s ease',
+      doneTitle: nome ? 'Obrigado, ' + nome + '. Sua marca está em boas mãos.' : 'Obrigado. Sua marca está em boas mãos.',
+      next: function () {
+        var e = valid(); if (e) { self.setState({ error: e }); return; }
+        if (step === total && !st.sent) {
+          var resp = Q.map(function (qq, i) { return { pergunta: qq.title, resposta: qq.options ? (ans[i] || '') : (qq.fields || []).map(function (f) { return txt[f.key] || ''; }).join(' · ') }; });
+          var payload = { quando: new Date().toISOString(), nome: txt.nome || '', whatsapp: txt.whats || '', email: txt.email || '', empresa: txt.empresa || '', link: txt.link || '', newsletter: !!st.news, consentimento: !!st.consent, respostas: resp, origem: (typeof location !== 'undefined' ? location.href : ''), referencia: (typeof document !== 'undefined' ? document.referrer : '') };
+          try { if (ENDPOINT && typeof fetch !== 'undefined') fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }); } catch (err) {}
+          try { if (typeof window !== 'undefined' && window.fbq) window.fbq('track', 'Lead'); } catch (err) {}
+          self.setState({ step: step + 1, error: '', sent: true }); return;
+        }
+        self.setState({ step: step + 1, error: '' });
+      },
+      back: function () { self.setState({ step: Math.max(0, step - 1), error: '' }); },
+      restart: function () { self.setState({ sent: false, step: 0, ans: {}, txt: {}, consent: false, news: false, error: '', day: undefined, slot: undefined, booked: false, bookErr: false }); },
+      days: days, slots: slots, hasPick: !!pickLabel, pickLabel: pickLabel, bookErr: !!st.bookErr,
+      booked: !!st.booked, notBooked: !st.booked,
+      hasAgenda: !!AGENDA_URL, noAgenda: !AGENDA_URL, agendaUrl: AGENDA_URL,
+      book: function () { if (!pickLabel) { self.setState({ bookErr: true }); return; } self.setState({ booked: true }); },
+      rebook: function () { self.setState({ booked: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

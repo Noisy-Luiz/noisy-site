@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lunes — case Noisy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:wght@400;500;600&amp;family=Lexend:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+/* acessibilidade: foco visível e movimento reduzido */
+:focus-visible{outline:2px solid #ECEAE5;outline-offset:3px;box-shadow:0 0 0 5px #111111}
+a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+body{margin:0}
+a{color:#ECEAE5;text-decoration:none}
+a:hover{color:#F5492B}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+.img{display:block;width:100%;height:100%;object-fit:cover}
+.frame{border-radius:8px;overflow:hidden;background:#1C1B1A}
+.btn-dark:hover{background:#E82600 !important;color:#000000 !important}
+@container (max-width:1000px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr);gap:16px}}
+@container (max-width:640px){[style*="font-size: 48px"],[style*="font-size: 44px"]{font-size:32px !important}.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 16px}.big{font-size:40px !important}}
+
+/* filtro único das imagens de case: harmoniza cores; no hover mostra a cor original */
+img[src*="_blob/"]{filter:saturate(.92) contrast(1.04) brightness(.99) sepia(.03);transition:filter .5s ease}
+a:hover img[src*="_blob/"],img[src*="_blob/"]:hover{filter:none}
+
+/* leitura v1: texto corrido em sans, etiquetas em mono */
+p:not([style*="letter-spacing"]):not(.lbl),li:not([style*="letter-spacing"]),[style*="line-height: 1.5"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3),[style*="line-height: 1.6"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3){font-family:'Inter Tight',system-ui,sans-serif;font-weight:400}
+p:not([style*="letter-spacing"])[style*="font-size: 13px"],p:not([style*="letter-spacing"])[style*="font-size: 14px"],span[style*="font-size: 14px; line-height"],span[style*="font-size: 15px; line-height"],p:not([style*="letter-spacing"])[style*="font-size: 15px"]{font-size:17px !important;line-height:1.55 !important}
+[style*="font-size: 10.5px"],[style*="font-size: 11px"]{font-size:12px !important}
+</style>
+</helmet>
+<div style="container-type: inline-size; width: 100%; min-height: 100vh; background-color: #111111; background-image: radial-gradient(#34332F 1px, transparent 1px); background-size: 16px 16px; color: #ECEAE5; font-family: 'IBM Plex Mono', ui-monospace, monospace">
+
+<header style="border-bottom: 1px solid #ECEAE5">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap">
+<a href="Home.dc.html" style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.03em">Noisy®</a>
+<nav aria-label="Principal" style="display: flex; gap: 32px; font-size: 12px; letter-spacing: 0.04em; flex-wrap: wrap"><a href="Cases.dc.html">[CASES]</a><a href="Servicos.dc.html">SERVIÇOS</a><a href="Metodo.dc.html">MÉTODO</a><a href="Sobre.dc.html">SOBRE</a><a href="Blog.dc.html">BLOG</a></nav>
+</div>
+</header>
+
+<main>
+<section style="padding: 40px 0 32px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.04em"><a href="Cases.dc.html">CASES</a> / LUNES</p>
+<h1 class="big" style="margin: 0; max-width: 22ch; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 72px; line-height: 0.95; letter-spacing: -0.025em">Lunes: transformando um airdrop num jogo de nave espacial</h1>
+<div class="g4" style="padding-top: 16px; border-top: 1px solid #ECEAE5; font-size: 12px; line-height: 1.5">
+<div><p style="margin: 0; color: #A29E96">CLIENTE</p><p style="margin: 0">Lunes</p></div>
+<div><p style="margin: 0; color: #A29E96">SEGMENTO</p><p style="margin: 0">Criptomoedas e Web3</p></div>
+<div><p style="margin: 0; color: #A29E96">SERVIÇO</p><p style="margin: 0">Direção de arte · NFTs · narrativa</p></div>
+<div><p style="margin: 0; color: #A29E96">ANO</p><p style="margin: 0">2024</p></div>
+</div></div></section>
+
+<div class="wrap"><div class="frame" style="aspect-ratio: 16 / 10; background: #000000"><img class="img" src="/_blob/7cf1086082e32e940abd93c07cfd3a09" alt="Símbolo da Lunes no centro de órbitas roxas"></div></div>
+
+<section style="padding: 56px 0 0"><div class="wrap split"><h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #A29E96">[01] O PONTO DE PARTIDA</h2><div style="display: flex; flex-direction: column; gap: 20px; max-width: 760px"><p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.45">A Lunes é uma criptomoeda que ia lançar uma campanha de airdrop: a distribuição de tokens para quem participa e cumpre missões.</p><p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.45">Todo airdrop, no fundo, é um minigame. Então, em vez de tratar a campanha como uma lista de tarefas, decidimos tratá-la como um jogo, com personagem, narrativa e níveis para conquistar.</p></div></div></section>
+
+<section style="padding: 72px 0 0"><div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<div class="g2"><div class="frame" style="aspect-ratio: 1 / 1; background: #000000"><img class="img" src="/_blob/cdf9232ec3380ea7bdead8e364e7b938" alt="Tela do jogo: a nave da Lunes entre estrelas, planetas e hexágonos"></div><div class="frame" style="aspect-ratio: 1 / 1; background: #000000"><img class="img" src="/_blob/f4b29491073072b20b4e6b19997c146b" alt="Moedas verdes da Lunes caindo em sequência"></div></div>
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 9; background: #1D1F22"><img class="img" src="/_blob/15237bf344c369bb3ee8741ea6fe9a3c" alt="Três NFTs da coleção Lunes com o astronauta em cenários espaciais"></div></figure>
+</div></section>
+
+<section style="padding: 72px 0 0"><div class="wrap" style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #A29E96; margin-bottom: 16px">[02] COMO O JOGO FOI CONSTRUÍDO</h2>
+<div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">A NARRATIVA</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">Pegamos o logo da Lunes e transformamos numa nave. A partir dela nasceu a história de um joguinho de nave espacial: o participante embarca, cumpre missões e avança pelo universo.</p></div><div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">O PERSONAGEM</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">Um astronauta com capacete roxo, simpático e fácil de reconhecer, que aparece em todas as peças e em todos os níveis do jogo.</p></div><div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">OS NFTS</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">Cada nível vira um NFT colecionável, do Cosmic Beginner ao Lunes Space Emperor, passando por Lunar Explorer, Galactic Captain, Nebula Conqueror e Guardian of the Universe. Subir de nível é ganhar uma nova carta.</p></div><div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">O VISUAL</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">Fundo preto, roxo da marca e detalhes em verde e laranja: um universo gráfico simples, que funciona como card de coleção, post e tela de jogo.</p></div><div class="split" style="padding: 20px 0; border-top: 1px solid #34332F"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #F5492B">O PROCESSO</p><p style="margin: 0; max-width: 760px; font-size: 16px; line-height: 1.65">Traço limpo e cores chapadas, pensados para que cada carta continue legível mesmo em tamanhos pequenos, como no perfil de uma carteira digital.</p></div>
+</div></section>
+
+<section style="padding: 72px 0 0"><div class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<div class="g2"><div class="frame" style="aspect-ratio: 4 / 5; background: #1D1F22"><img class="img" src="/_blob/f4fbf6b95f7a8eefc1afff7940ee73b5" alt="NFT Cosmic Beginner"></div><div class="frame" style="aspect-ratio: 4 / 5; background: #1D1F22"><img class="img" src="/_blob/c1594e3a99da576e7de9936d7d83398f" alt="NFT Intergalactic Pioneer"></div></div>
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 9; background: #1D1F22"><img class="img" src="/_blob/611c0b2ca048c914546c8cc874828ed9" alt="NFTs Cosmic Beginner, Celestial Master, Nebula Conqueror e Lord of Black Holes"></div></figure>
+<div class="g2"><div class="frame" style="aspect-ratio: 4 / 5; background: #1D1F22"><img class="img" src="/_blob/caeeffcd934c69c78efbaab856389399" alt="NFT Star Navigator"></div><div class="frame" style="aspect-ratio: 4 / 5; background: #1D1F22"><img class="img" src="/_blob/b669846741cf1961ec565af7d91a165b" alt="NFT Stellar Ambassador"></div></div>
+<figure style="margin: 0"><div class="frame" style="aspect-ratio: 16 / 10; background: #000000"><img class="img" src="/_blob/2fa4a08aba6aa4e2a103bc48edf2321e" alt="Paleta da Lunes: roxos, laranjas e verdes sobre preto"></div></figure>
+</div></section>
+
+<section style="padding: 56px 0 0"><div class="wrap split"><h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #A29E96">[03] O RESULTADO</h2><div style="display: flex; flex-direction: column; gap: 20px; max-width: 760px"><p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.45">Um airdrop que parece jogo. Em vez de uma lista de tarefas, a comunidade da Lunes ganhou uma história para viver, um personagem para acompanhar e uma coleção para completar.</p><p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.45">Noisy. A gente nasceu pra fazer barulho.</p></div></div></section>
+
+<section style="padding: 72px 0 96px"><div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
+<p style="margin: 0; padding-top: 16px; border-top: 1px solid #ECEAE5; font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: #A29E96">FICHA TÉCNICA · CLIENTE LUNES · SEGMENTO CRIPTOMOEDAS E WEB3 · SERVIÇO DIREÇÃO DE ARTE · NFTS · NARRATIVA · ANO 2024 · ESTÚDIO NOISY DESIGN STUDIO · DIREÇÃO LUIZ FEITOSA</p>
+<a href="CaseJoao.dc.html" style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 24px 0; border-top: 1px solid #ECEAE5; border-bottom: 1px solid #ECEAE5"><span style="font-size: 12px; letter-spacing: 0.04em; color: #A29E96">PRÓXIMO CASE</span><span style="font-family: 'Inter Tight', system-ui, sans-serif; font-size: 48px; letter-spacing: -0.025em; font-weight: 500">João Cruz →</span></a>
+</div></section>
+</main>
+
+<dc-import name="Rodape" hint-size="100%,760px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

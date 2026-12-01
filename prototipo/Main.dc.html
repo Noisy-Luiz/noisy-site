@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Noisy — primeira dobra</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* acessibilidade: foco visível e movimento reduzido */
+:focus-visible{outline:2px solid #ECEAE5;outline-offset:3px;box-shadow:0 0 0 5px #111111}
+a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+body{margin:0}
+a{color:#ECEAE5;text-decoration:none}
+a:hover{color:#F5492B}
+.nz-bottom{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr);align-items:end;gap:24px}
+.nz-cta:hover{background:#E82600;color:#111111}
+.nz-menu,.nz-mnav{display:none}
+@container (max-width:760px){
+.nz-nav{display:none !important}
+.nz-top{flex-direction:column}
+.nz-top-right{text-align:left}
+.nz-bottom{grid-template-columns:minmax(0,1fr)}
+.nz-cta{justify-self:start}
+.nz-menu{display:inline-flex;align-items:center}
+.nz-mnav{display:flex;flex-direction:column}
+.nz-head{gap:12px !important;padding:12px 16px !important}
+.nz-top,.nz-bottom{padding-left:16px !important;padding-right:16px !important}
+}
+
+/* leitura v1: texto corrido em sans, etiquetas em mono */
+p:not([style*="letter-spacing"]):not(.lbl),li:not([style*="letter-spacing"]),[style*="line-height: 1.5"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3),[style*="line-height: 1.6"]:not([style*="letter-spacing"]):not(h1):not(h2):not(h3){font-family:'Inter Tight',system-ui,sans-serif;font-weight:400}
+p:not([style*="letter-spacing"])[style*="font-size: 13px"],p:not([style*="letter-spacing"])[style*="font-size: 14px"],span[style*="font-size: 14px; line-height"],span[style*="font-size: 15px; line-height"],p:not([style*="letter-spacing"])[style*="font-size: 15px"]{font-size:17px !important;line-height:1.55 !important}
+[style*="font-size: 10.5px"],[style*="font-size: 11px"]{font-size:12px !important}
+</style>
+</helmet>
+<div style="container-type: inline-size; position: relative; width: 100%; height: 100vh; min-height: 640px; max-height: 960px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background-color: #111111; background-image: radial-gradient(#34332F 1px, transparent 1px); background-size: 16px 16px; color: #ECEAE5; font-family: 'IBM Plex Mono', ui-monospace, monospace">
+
+<canvas ref="{{setCanvas}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y"></canvas>
+
+<header class="nz-head" style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 24px; border-bottom: 1px solid #ECEAE5; background: rgba(17,17,17,0.86)">
+<a href="Home.dc.html" aria-label="Noisy Design Studio, início" style="display: flex; align-items: center; color: #ECEAE5">
+<svg viewBox="0 0 246.68 52.93" width="104" height="22" aria-hidden="true" fill="currentColor">
+<path fill-rule="evenodd" d="M39.05,2.15c9.71,0,17.79,1.86,23.35,5.39,5.5,3.48,8.280,8.34,8.280,14.44s-2.79,10.96-8.280,14.44c-5.57,3.52-13.64,5.39-23.35,5.39s-17.73-1.86-23.29-5.39c-5.49-3.48-8.280-8.34-8.280-14.44s2.78-10.96,8.280-14.44c5.56-3.52,13.61-5.39,23.29-5.39M39.05.12C18.84.12,5.46,8.04,5.46,21.98s13.38,21.85,33.59,21.85,33.66-7.91,33.66-21.85S59.33.12,39.05.12h0Z"/>
+<path fill-rule="evenodd" d="M39.07,9.82c12.41,0,19.82,4.55,19.82,12.16s-7.41,12.16-19.82,12.16-19.78-4.55-19.780-12.16,7.39-12.16,19.780-12.16M39.07,7.79c-13.12,0-21.8,5.14-21.8,14.18s8.68,14.18,21.8,14.18,21.85-5.14,21.85-14.18-8.68-14.18-21.85-14.18h0Z"/>
+<path fill-rule="evenodd" d="M39.08,17.49c1.88,0,8.01.32,8.01,4.49s-6.13,4.49-8.01,4.49-7.99-.32-7.99-4.49,6.11-4.49,7.99-4.49M39.08,15.46c-6.02,0-10.01,2.36-10.01,6.51s3.99,6.51,10.01,6.51,10.03-2.36,10.03-6.51-3.99-6.51-10.03-6.51h0Z"/>
+<path fill-rule="evenodd" d="M33.72,2.15c9.71,0,17.79,1.86,23.35,5.39,5.5,3.48,8.28,8.34,8.28,14.44s-2.79,10.96-8.28,14.44c-5.57,3.52-13.64,5.39-23.35,5.39s-17.73-1.86-23.29-5.39c-5.49-3.48-8.28-8.34-8.28-14.44s2.78-10.96,8.28-14.44c5.56-3.52,13.61-5.39,23.29-5.39M33.72.12C13.51.12.12,8.04.12,21.98s13.38,21.85,33.59,21.85,33.66-7.91,33.66-21.85S54,.12,33.72.12h0Z"/>
+<path fill-rule="evenodd" d="M33.73,9.82c12.41,0,19.82,4.55,19.82,12.16s-7.41,12.16-19.82,12.16-19.78-4.55-19.78-12.16,7.39-12.16,19.78-12.16M33.73,7.79c-13.12,0-21.8,5.14-21.8,14.18s8.68,14.18,21.8,14.18,21.85-5.140,21.85-14.18-8.68-14.18-21.85-14.18h0Z"/>
+<path fill-rule="evenodd" d="M33.74,17.49c1.88,0,8.01.32,8.01,4.49s-6.13,4.49-8.01,4.49-7.99-.32-7.99-4.49,6.11-4.49,7.99-4.49M33.74,15.46c-6.02,0-10.01,2.36-10.01,6.51s3.99,6.51,10.01,6.51,10.03-2.36,10.03-6.51-3.99-6.51-10.03-6.51h0Z"/>
+<path d="M92.43.05h9.16l9.04,15.51,8.98,15.45-.12-15.51-.06-15.45h7.01v41.92h-9.22l-9.04-15.39-8.92-15.33.12,15.33.06,15.39h-7.01V.05Z"/>
+<path d="M129.32,25.74c0-10.78,6.47-17.13,15.99-17.13s16.05,6.35,16.05,17.13-6.41,17.01-16.05,17.01-15.99-6.35-15.99-17.01ZM153.69,25.68c0-7.49-3.29-11.44-8.38-11.44s-8.32,3.95-8.32,11.44,3.29,11.44,8.32,11.44,8.38-3.89,8.38-11.44Z"/>
+<path d="M164.11,9.45h7.67v32.52h-7.67V9.45Z"/>
+<path d="M174.35,30.41h7.13c.84,4.67,3.71,7.01,8.08,7.01s6.41-1.68,6.41-4.01c0-2.93-3.41-4.010-7.49-4.97-6.11-1.5-13.65-2.87-13.65-10.12,0-5.51,4.91-9.64,13.05-9.64s13.95,4.25,15.15,11.56h-7.01c-1.02-4.31-3.83-6.23-8.08-6.23-3.77,0-5.81,1.62-5.81,3.59,0,2.93,3.83,3.83,8.26,4.91,5.99,1.44,12.93,3.05,12.93,10.12,0,5.69-5.15,10.12-13.59,10.12s-14.25-4.07-15.39-12.34Z"/>
+<path d="M206.57,47.18h4.25c2.22,0,3.41-.84,4.37-2.87l.36-1.02-13.29-33.83h8.2l8.86,23.29,8.32-23.29h7.79l-14.01,37.13c-1.8,4.43-4.79,6.35-9.22,6.35h-5.63v-5.75Z"/>
+<path d="M237.31,6.97c0-2.86,1.920-4.71,4.69-4.71s4.67,1.85,4.67,4.71-1.92,4.69-4.67,4.69-4.69-1.85-4.69-4.69ZM245.74,6.97c0-2.45-1.47-3.89-3.73-3.89s-3.75,1.45-3.75,3.89,1.49,3.88,3.75,3.88,3.73-1.45,3.73-3.88ZM239.92,4.34h2.7c1.05,0,1.68.54,1.68,1.43,0,.54-.27,1.01-.82,1.25.43.14.62.45.63.96.02.8.05,1.16.2,1.5h-1.16c-.13-.27-.16-.63-.18-1.45,0-.43-.18-.6-.58-.6h-1.34v2.05h-1.14v-5.14ZM241.06,5.21v1.38h1.36c.47,0,.74-.22.74-.69s-.27-.69-.74-.69h-1.36Z"/>
+</svg>
+</a>
+<nav class="nz-nav" aria-label="Principal" style="display: flex; gap: 40px; font-size: 12px; letter-spacing: 0.04em">
+<a href="Cases.dc.html">[CASES]</a>
+<a href="Servicos.dc.html">SERVIÇOS</a>
+<a href="Metodo.dc.html">MÉTODO</a>
+<a href="Sobre.dc.html">SOBRE</a>
+<a href="Blog.dc.html">BLOG</a>
+</nav>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px; background: #E82600; color: #000000; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; white-space: nowrap">BRASIL {{clock}}</span>
+<button type="button" class="nz-menu" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-controls="nz-mnav" style="min-height: 44px; padding: 0 14px; border: 1px solid #ECEAE5; border-radius: 999px; background: transparent; color: #ECEAE5; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.04em; cursor: pointer">{{menuLabel}}</button>
+</header>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<nav id="nz-mnav" class="nz-mnav" aria-label="Menu" style="position: relative; z-index: 3; border-bottom: 1px solid #ECEAE5; background: #111111; font-size: 13px; letter-spacing: 0.04em">
+<a href="Cases.dc.html" style="padding: 14px 16px; border-bottom: 1px solid #34332F">[CASES]</a>
+<a href="Servicos.dc.html" style="padding: 14px 16px; border-bottom: 1px solid #34332F">SERVIÇOS</a>
+<a href="Metodo.dc.html" style="padding: 14px 16px; border-bottom: 1px solid #34332F">MÉTODO</a>
+<a href="Sobre.dc.html" style="padding: 14px 16px; border-bottom: 1px solid #34332F">SOBRE</a>
+<a href="Blog.dc.html" style="padding: 14px 16px; border-bottom: 1px solid #34332F">BLOG</a>
+<a href="Diagnostico.dc.html" style="padding: 14px 16px; color: #F5492B">FAZER DIAGNÓSTICO ↗</a>
+</nav>
+</sc-if>
+
+
+
+<div class="nz-top" style="position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 24px; padding: 18px 24px 0; font-size: 12px; line-height: 1.35; letter-spacing: 0.02em; text-transform: uppercase; pointer-events: none">
+<p style="margin: 0; max-width: 360px">Estúdio de branding e identidade visual. Transformamos negócios em marcas com posicionamento, personalidade e valor percebido.</p>
+<p class="nz-top-right" style="margin: 0; text-align: right">[Branding]<br>[Identidade visual]<br>[Atendimento em todo o Brasil]</p>
+</div>
+
+<div style="flex: 1 1 auto"></div>
+
+<div class="nz-bottom" style="position: relative; z-index: 2; padding: 0 24px 24px; pointer-events: none">
+<h1 style="margin: 0; max-width: 13ch; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 600; font-size: clamp(36px, 5.4cqi, 84px); line-height: 0.95; letter-spacing: -0.035em">Branding e identidade visual para marcas que querem fazer barulho.</h1>
+<a class="nz-cta" href="Diagnostico.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #ECEAE5; color: #111111; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; white-space: nowrap; justify-self: center">
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #E82600; color: #000000"></span>
+FAZER DIAGNÓSTICO DE MARCA
+<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11L11 3M5 3h6v6"/></svg>
+</a>
+<div style="justify-self: end; max-width: 300px; font-size: 11px; line-height: 1.45; letter-spacing: 0.02em; text-transform: uppercase">
+<p style="margin: 0 0 6px; font-weight: 500">[{{mode}}]</p>
+<p style="margin: 0 0 10px">{{caption}}</p>
+<p style="margin: 0 0 10px; color: #A29E96">Mova o cursor sobre a areia para fazer barulho.</p>
+<button type="button" class="nz-freq" onClick="{{nextPhase}}" style="pointer-events: auto; min-height: 44px; padding: 0 16px; border: 1px solid #ECEAE5; border-radius: 999px; background: transparent; color: #ECEAE5; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.04em; cursor: pointer">[MUDAR A FREQUÊNCIA]</button>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {};
+    var self = this;
+    if (!this._setCanvas) {
+      this._setCanvas = function (el) { self.canvas = el; };
+      this._next = function () { self._skip = true; };
+      this._toggle = function () { self.setState({ menuOpen: !(self.state && self.state.menuOpen) }); };
+    }
+    return {
+      setCanvas: this._setCanvas,
+      nextPhase: this._next,
+      mode: s.mode || 'RUÍDO',
+      caption: s.caption || 'Toda marca começa como ruído.',
+      clock: s.clock || '',
+      menuOpen: !!s.menuOpen,
+      menuLabel: s.menuOpen ? '[FECHAR]' : '[MENU]',
+      toggleMenu: this._toggle
+    };
+  }
+
+  componentDidMount() {
+    var self = this;
+    this._tick();
+    this._clockTimer = setInterval(function () { self._tick(); }, 20000);
+    this._onResize = function () {
+      clearTimeout(self._rt);
+      self._rt = setTimeout(function () { self._init(); }, 200);
+    };
+    window.addEventListener('resize', this._onResize);
+    setTimeout(function () { self._init(); self._loop(); }, 30);
+  }
+
+  componentWillUnmount() {
+    cancelAnimationFrame(this._raf);
+    clearInterval(this._clockTimer);
+    window.removeEventListener('resize', this._onResize);
+    if (this._onMove) {
+      document.removeEventListener('pointermove', this._onMove);
+      document.removeEventListener('mousemove', this._onMove);
+      document.removeEventListener('mouseout', this._onOut);
+    }
+  }
+
+  _tick() {
+    var t = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+    this.setState({ clock: t });
+  }
+
+  _init() {
+    var c = this.canvas;
+    if (!c) return;
+    var self = this;
+    var rect = c.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var W = Math.round(rect.width * dpr), H = Math.round(rect.height * dpr);
+    c.width = W; c.height = H;
+    this.dpr = dpr; this.W = W; this.H = H;
+    this.ctx = c.getContext('2d');
+    var mobile = rect.width < 760;
+    var N = mobile ? 3600 : 8000;
+
+    // Logo symbol (two sets of three concentric rings), sampled into target points
+    var SYM = [
+      'M39.05,2.15c9.71,0,17.79,1.86,23.35,5.39,5.5,3.48,8.28,8.34,8.28,14.44s-2.79,10.96-8.28,14.44c-5.57,3.52-13.64,5.39-23.35,5.39s-17.73-1.86-23.29-5.39c-5.49-3.48-8.28-8.34-8.28-14.44s2.78-10.96,8.28-14.44c5.56-3.52,13.61-5.39,23.29-5.39M39.05.12C18.84.12,5.46,8.04,5.46,21.98s13.38,21.85,33.59,21.85,33.66-7.91,33.66-21.85S59.33.12,39.05.12h0Z',
+      'M39.07,9.82c12.41,0,19.82,4.55,19.82,12.16s-7.41,12.16-19.82,12.16-19.78-4.55-19.78-12.16,7.39-12.16,19.78-12.16M39.07,7.79c-13.12,0-21.8,5.14-21.8,14.18s8.68,14.18,21.8,14.18,21.85-5.14,21.85-14.18-8.68-14.18-21.85-14.18h0Z',
+      'M39.08,17.49c1.88,0,8.01.32,8.01,4.49s-6.13,4.49-8.01,4.49-7.99-.32-7.99-4.49,6.11-4.49,7.99-4.49M39.08,15.46c-6.02,0-10.01,2.36-10.01,6.51s3.99,6.51,10.01,6.51,10.03-2.36,10.03-6.51-3.99-6.51-10.03-6.51h0Z',
+      'M33.72,2.15c9.71,0,17.79,1.86,23.35,5.39,5.5,3.48,8.28,8.34,8.28,14.44s-2.79,10.96-8.28,14.44c-5.57,3.52-13.64,5.39-23.35,5.39s-17.73-1.86-23.29-5.39c-5.49-3.48-8.28-8.34-8.28-14.44s2.78-10.96,8.28-14.44c5.56-3.52,13.61-5.39,23.29-5.39M33.72.12C13.51.12.12,8.04.12,21.98s13.38,21.85,33.59,21.85,33.66-7.91,33.66-21.85S54,.12,33.72.12h0Z',
+      'M33.73,9.82c12.41,0,19.82,4.55,19.82,12.16s-7.41,12.16-19.82,12.16-19.78-4.55-19.78-12.16,7.39-12.16,19.78-12.16M33.73,7.79c-13.12,0-21.8,5.14-21.8,14.18s8.68,14.18,21.8,14.18,21.85-5.14,21.85-14.18-8.68-14.18-21.85-14.18h0Z',
+      'M33.74,17.49c1.88,0,8.01.32,8.01,4.49s-6.13,4.49-8.01,4.49-7.99-.32-7.99-4.49,6.11-4.49,7.99-4.49M33.74,15.46c-6.02,0-10.01,2.36-10.01,6.51s3.99,6.51,10.01,6.51,10.03-2.36,10.03-6.51-3.99-6.51-10.03-6.51h0Z'
+    ];
+    var SW = 72.83, SH = 43.95;
+    var s = Math.min(W * (mobile ? 0.86 : 0.5) / SW, H * 0.46 / SH);
+    var ox = (W - SW * s) / 2, oy = (H - SH * s) / 2 - H * 0.02;
+    var off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    var octx = off.getContext('2d');
+    octx.setTransform(s, 0, 0, s, ox, oy);
+    for (var k = 0; k < SYM.length; k++) octx.fill(new Path2D(SYM[k]), 'evenodd');
+    var img = octx.getImageData(0, 0, W, H).data;
+    var tx = new Float32Array(N), ty = new Float32Array(N);
+    var x0 = Math.floor(ox), y0 = Math.floor(oy), bw = Math.ceil(SW * s), bh = Math.ceil(SH * s);
+    var found = 0, guard = 0;
+    while (found < N && guard < N * 400) {
+      guard++;
+      var px = x0 + Math.floor(Math.random() * bw), py = y0 + Math.floor(Math.random() * bh);
+      if (px < 0 || py < 0 || px >= W || py >= H) continue;
+      if (img[(py * W + px) * 4 + 3] > 128) { tx[found] = px; ty[found] = py; found++; }
+    }
+    for (; found < N; found++) { tx[found] = W / 2; ty[found] = H / 2; }
+
+    var keep = this.px && this.px.length === N;
+    if (!keep) {
+      this.px = new Float32Array(N); this.py = new Float32Array(N);
+      for (var i = 0; i < N; i++) { this.px[i] = Math.random() * W; this.py[i] = Math.random() * H; }
+    }
+    this.tx = tx; this.ty = ty; this.N = N;
+
+    if (!this._pointerBound) {
+      this._pointerBound = true;
+      this.mx = -1e9; this.my = -1e9;
+      // Listen on the whole document so text and buttons layered over the canvas never block the effect
+      this._onMove = function (e) {
+        var cv = self.canvas; if (!cv) return;
+        var r = cv.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        if (x < 0 || y < 0 || x > r.width || y > r.height) { self.mx = -1e9; self.my = -1e9; return; }
+        self.mx = x * self.dpr; self.my = y * self.dpr;
+      };
+      this._onOut = function (e) { if (!e.relatedTarget) { self.mx = -1e9; self.my = -1e9; } };
+      document.addEventListener('pointermove', this._onMove, { passive: true });
+      document.addEventListener('mousemove', this._onMove, { passive: true });
+      document.addEventListener('mouseout', this._onOut);
+    }
+
+    this.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this.reduced) {
+      for (var j = 0; j < N; j++) { this.px[j] = tx[j]; this.py[j] = ty[j]; }
+      this._setPhase({ type: 'logo' });
+      this.logoMix = 1;
+      this._draw();
+    }
+  }
+
+  _phases() {
+    var MODES = [[1, 2], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [1, 6], [4, 5], [2, 7], [3, 7]];
+    if (this._mi === undefined) this._mi = 0;
+    var list = [{ type: 'noise', d: 1.6 }];
+    for (var k = 0; k < 3; k++) {
+      var nm = MODES[this._mi % MODES.length]; this._mi++;
+      list.push({ type: 'mode', n: nm[0], m: nm[1], d: 2.8 });
+    }
+    list.push({ type: 'logo', d: 6 });
+    return list;
+  }
+
+  _setPhase(p) {
+    this.phase = p;
+    this.phaseT = 0;
+    if (p.type === 'noise') this.setState({ mode: 'RUÍDO', caption: 'Toda marca começa como ruído.' });
+    else if (p.type === 'mode') this.setState({ mode: 'CIMÁTICA · MODO ' + p.n + ':' + p.m, caption: 'Como areia sobre uma placa que vibra: ela foge de onde há vibração e pousa onde há silêncio.' });
+    else this.setState({ mode: 'NOISY', caption: 'Estratégia é dar forma ao barulho.' });
+  }
+
+  _loop() {
+    var self = this;
+    if (this.reduced) return;
+    if (!this.ctx) {
+      this._retry = (this._retry || 0) + 1;
+      if (this._retry < 40) setTimeout(function () { self._init(); self._loop(); }, 150);
+      return;
+    }
+    this.queue = this._phases();
+    this.qi = 0;
+    this._setPhase(this.queue[0]);
+    this.logoMix = 0;
+    var last = performance.now();
+    var step = function (now) {
+      self._raf = requestAnimationFrame(step);
+      var dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (document.hidden) return;
+      self.phaseT += dt;
+      if (self._skip || self.phaseT > self.phase.d) {
+        self._skip = false;
+        self.qi++;
+        if (self.qi >= self.queue.length) { self.queue = self._phases(); self.qi = 0; }
+        self._setPhase(self.queue[self.qi]);
+      }
+      self._update(dt);
+      self._draw();
+    };
+    this._raf = requestAnimationFrame(step);
+  }
+
+  _update(dt) {
+    var N = this.N, X = this.px, Y = this.py, W = this.W, H = this.H, d = this.dpr;
+    var p = this.phase, PI = Math.PI;
+    var cx = W / 2, cy = H / 2, R = Math.max(W, H) / 2;
+    var mx = this.mx, my = this.my, rad = 110 * d, rad2 = rad * rad;
+    var target = p.type === 'logo' ? 1 : 0;
+    this.logoMix += (target - this.logoMix) * Math.min(1, dt * 2.2);
+    var rnd = Math.random;
+    if (p.type === 'mode') {
+      var n = p.n, m = p.m, J = 6 * d, G = 0.00005;
+      var npi = n * PI, mpi = m * PI;
+      for (var i = 0; i < N; i++) {
+        var u = (X[i] - cx) / R, v = (Y[i] - cy) / R;
+        var cnu = Math.cos(npi * u), cmv = Math.cos(mpi * v), cmu = Math.cos(mpi * u), cnv = Math.cos(npi * v);
+        var f = cnu * cmv - cmu * cnv;
+        var fu = -npi * Math.sin(npi * u) * cmv + mpi * Math.sin(mpi * u) * cnv;
+        var fv = -mpi * cnu * Math.sin(mpi * v) + npi * cmu * Math.sin(npi * v);
+        var a = Math.abs(f);
+        X[i] += (rnd() - 0.5) * a * J - f * fu * G * R;
+        Y[i] += (rnd() - 0.5) * a * J - f * fv * G * R;
+      }
+    } else if (p.type === 'noise') {
+      for (var i2 = 0; i2 < N; i2++) {
+        X[i2] += (rnd() - 0.5) * 5 * d;
+        Y[i2] += (rnd() - 0.5) * 5 * d;
+      }
+    } else {
+      var TX = this.tx, TY = this.ty, ease = Math.min(1, 0.045 + this.phaseT * 0.03);
+      for (var i3 = 0; i3 < N; i3++) {
+        X[i3] += (TX[i3] - X[i3]) * ease + (rnd() - 0.5) * 0.7 * d;
+        Y[i3] += (TY[i3] - Y[i3]) * ease + (rnd() - 0.5) * 0.7 * d;
+      }
+    }
+    if (mx > -1e8) {
+      for (var j = 0; j < N; j++) {
+        var dx = X[j] - mx, dy = Y[j] - my, dd = dx * dx + dy * dy;
+        if (dd < rad2 && dd > 0.01) {
+          var dist = Math.sqrt(dd), k = (1 - dist / rad) * 14 * d;
+          X[j] += dx / dist * k + (rnd() - 0.5) * k;
+          Y[j] += dy / dist * k + (rnd() - 0.5) * k;
+        }
+      }
+    }
+    for (var q = 0; q < N; q++) {
+      if (X[q] < 0 || X[q] > W || Y[q] < 0 || Y[q] > H) { X[q] = rnd() * W; Y[q] = rnd() * H; }
+    }
+  }
+
+  _draw() {
+    var ctx = this.ctx, N = this.N, X = this.px, Y = this.py, d = this.dpr;
+    ctx.clearRect(0, 0, this.W, this.H);
+    var t = this.logoMix;
+    var c0 = [236, 234, 229];
+    var r = Math.round(c0[0] + (232 - c0[0]) * t), g = Math.round(c0[1] + (38 - c0[1]) * t), b = Math.round(c0[2] * (1 - t));
+    ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+    var sz = 1.35 * d;
+    for (var i = 0; i < N; i++) ctx.fillRect(X[i], Y[i], sz, sz);
+  }
+}
+</script>
+</body>
+</html>
