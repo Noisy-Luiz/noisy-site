@@ -85,14 +85,14 @@ export function startMotion() {
     ow.addEventListener('mouseenter', () => { hover = true; });
     ow.addEventListener('mouseleave', () => { hover = false; mx = 0; });
     ow.addEventListener('mousemove', (e) => { const r = ow.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; });
-    setInterval(() => { if (!hover && !document.hidden) target -= 45; }, 2600);
     const tick = (now) => {
       const dt = Math.min(64, now - last); last = now;
       const r = ow.getBoundingClientRect();
       const p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
       tx += (mx - tx) * 0.06;
-      cur += (target - cur) * (1 - Math.pow(0.0025, dt / 1000));
-      const scrollTurn = (p - 0.5) * 90;
+      if (!hover) target -= dt * 0.012; // giro contínuo, devagar
+      cur += (target - cur) * (1 - Math.pow(0.02, dt / 1000));
+      const scrollTurn = (p - 0.5) * 270; // a rolagem gira o conjunto
       spin.style.transform = `rotateX(${10 - tx * 4}deg) rotateY(${cur + scrollTurn + tx * 40}deg)`;
       const spread = 1 - smooth(0.12, 0.5, p);
       const off = spread * innerWidth * 0.3;
