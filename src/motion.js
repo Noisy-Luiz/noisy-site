@@ -116,6 +116,13 @@ export function startMotion() {
       const pill = () => { const a = orig.querySelectorAll('span'), b = fx.querySelectorAll('span'); a.forEach((x, i) => { if (b[i] && b[i].textContent !== x.textContent) b[i].textContent = x.textContent; }); };
       setInterval(pill, 5000);
     }
+    // a primeira dobra some quando a lista de cases já cobriu a tela, para não reaparecer no fim
+    const heroEl = home.querySelector('[data-dc="Main"] > div:first-child');
+    const mainEl = home.querySelector('main');
+    if (heroEl && mainEl) {
+      const hide = () => { heroEl.style.visibility = mainEl.getBoundingClientRect().top < -40 ? 'hidden' : ''; };
+      addEventListener('scroll', hide, { passive: true }); hide();
+    }
     css(`[data-dc="Home"] [data-dc="Main"] > div:first-child{position:sticky !important;top:0}
     [data-dc="Home"] main{position:relative;z-index:1;background-color:#111111;background-image:radial-gradient(#34332F 1px,transparent 1px);background-size:16px 16px;box-shadow:0 -24px 60px rgba(0,0,0,.45)}`);
   }
