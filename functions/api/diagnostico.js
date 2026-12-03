@@ -1,6 +1,7 @@
 // Recebe o diagnóstico do site e cria um card no ClickUp (CRM › Funil Comercial › Jornada do cliente).
 // Precisa da variável de ambiente CLICKUP_TOKEN no Cloudflare Pages (Settings › Variables and Secrets).
 const LIST_ID = '1400470000006484';
+const RESPONSAVEL = 118148773; // Caio Vinícius: todo lead novo cai atribuído a ele
 const F = {
   empresa: 'eb402aa6-1a9e-4557-ba72-7c9874bc841f',
   email: 'b755ed4c-0c28-4272-a042-d26d6ed05cbb',
@@ -53,11 +54,15 @@ export async function onRequestPost({ request, env }) {
   const md = ['**Diagnóstico de marca enviado pelo site**', '', ...resp.map((r) => `**${cut(r.pergunta, 200)}**  \n${cut(r.resposta, 2000) || '—'}`),
     '', `Página: ${cut(d.origem, 500)}`, `Veio de: ${cut(d.referencia, 500) || '—'}`, `Consentimento LGPD: sim · Newsletter: ${d.newsletter ? 'sim' : 'não'}`].join('\n');
 
-  const r = await fetch(`https://api.clickup.com/api/v2/list/${LIST_ID}/task`, {
+  const task = { name: `${cut(d.nome, 80)}${d.empresa ? ' · ' + cut(d.empresa, 80) : ''}`, markdown_description: md, status: 'novo lead', tags: ['diagnóstico', 'site'], custom_fields: cf, assignees: [RESPONSAVEL] };
+  const send = (t) => fetch(`https://api.clickup.com/api/v2/list/${LIST_ID}/task`, {
     method: 'POST',
     headers: { Authorization: env.CLICKUP_TOKEN, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name: `${cut(d.nome, 80)}${d.empresa ? ' · ' + cut(d.empresa, 80) : ''}`, markdown_description: md, status: 'novo lead', tags: ['diagnóstico', 'site'], custom_fields: cf })
+    body: JSON.stringify(t)
   });
+  let r = await send(task);
+  // se o responsável não puder ser atribuído, o lead entra mesmo assim, sem responsável
+  if (!r.ok) { delete task.assignees; r = await send(task); }
   if (!r.ok) return new Response('erro no clickup: ' + r.status, { status: 502 });
   return new Response('ok');
 }
