@@ -18,6 +18,7 @@ function textOf(n) {
   return (n.children || []).map(textOf).join('');
 }
 
+const lastSeo = [];
 function toTree(node, parentName) {
   if (node.type === 'text') {
     const t = node.data;
@@ -30,6 +31,7 @@ function toTree(node, parentName) {
   if (node.type === 'comment' || node.type === 'directive') return null;
   if (node.type === 'tag' || node.type === 'script' || node.type === 'style') {
     if (isReviewBar(node)) return null;
+    if (node.name === 'div' && /^\s*\[COMO APARECE NO GOOGLE\]/.test(textOf(node)) && textOf(node).length < 700) { lastSeo.push(node); return null; }
     const kids = [];
     for (const c of node.children || []) {
       const k = toTree(c, node.name);
@@ -67,5 +69,13 @@ export function parseDC(src) {
   while (body.length && body[0] === ' ') body.shift();
   while (body.length && body[body.length - 1] === ' ') body.pop();
   const script = scriptEl ? textOf(scriptEl) : 'class Component extends DCLogic { renderVals() { return {}; } }';
-  return { helmet, tree: body, script, title: title ? textOf(title) : '' };
+  // prévia do Google (só para revisão no canvas): sai da página e vira o title/description reais
+  let seo = null;
+  const box = lastSeo.splice(0).pop();
+  if (box) {
+    const ps = [];
+    (function walk(n) { if (n.name === 'p') ps.push(textOf(n).trim()); (n.children || []).forEach(walk); })(box);
+    if (ps.length >= 3 && !/\{\{/.test(ps[1] + ps[2])) seo = { title: ps[1], desc: ps[2] };
+  }
+  return { helmet, tree: body, script, title: title ? textOf(title) : '', seo };
 }

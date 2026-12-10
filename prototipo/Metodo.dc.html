@@ -165,7 +165,7 @@ class Component extends DCLogic {
     ];
     var red = '#E82600', ink = '#111111', light = '#ECEAE5', dim = '#A29E96';
     var on = 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid #E82600; border-radius: 999px; background: #E82600; color: #111111; font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-align: left; cursor: pointer';
-    var off = 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid #A29E96; border-radius: 999px; background: transparent; color: #ECEAE5; font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-align: left; cursor: pointer';
+    var off = 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid #A29E96; border-radius: 999px; background: transparent; color: #111111; font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-align: left; cursor: pointer';
     var fill = function (k) { return k === i ? red : ink; };
     var hov = function (k) { return function () { if ((self.state || {}).i !== k || !(self.state || {}).hover) self.setState({ i: k, hover: true }); }; };
     var txt = function (k) { return k === i ? ink : red; };
