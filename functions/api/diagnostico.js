@@ -1,3 +1,4 @@
+import { addToBrevo } from './newsletter.js';
 // Recebe o diagnóstico do site e cria um card no ClickUp (CRM › Funil Comercial › Jornada do cliente).
 // Precisa da variável de ambiente CLICKUP_TOKEN no Cloudflare Pages (Settings › Variables and Secrets).
 const LIST_ID = '1400470000006484';
@@ -63,6 +64,9 @@ export async function onRequestPost({ request, env }) {
   let r = await send(task);
   // se o responsável não puder ser atribuído, o lead entra mesmo assim, sem responsável
   if (!r.ok) { delete task.assignees; r = await send(task); }
+  if (d.newsletter && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '')) {
+    try { await addToBrevo(env, String(d.email).trim().toLowerCase(), 'diagnostico'); } catch (e) { /* não trava o lead */ }
+  }
   if (!r.ok) return new Response('erro no clickup: ' + r.status, { status: 502 });
   return new Response('ok');
 }
