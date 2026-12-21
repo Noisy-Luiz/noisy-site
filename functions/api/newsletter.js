@@ -1,3 +1,4 @@
+import { sendMetaEvent } from './_meta.js';
 // Inscrição na newsletter: guarda o e-mail na lista da Brevo.
 // Variáveis no Cloudflare Pages (Settings › Variables and Secrets):
 //   BREVO_API_KEY (secret), BREVO_LIST_ID (número da lista "Newsletter").
@@ -26,5 +27,6 @@ export async function onRequestPost({ request, env }) {
   let origem = '';
   try { origem = new URL(d.origem || '').pathname; } catch (e) { /* sem origem */ }
   const r = await addToBrevo(env, email, origem);
+  if (r.ok) { try { await sendMetaEvent(env, request, { name: 'Subscribe', eventId: String(d.eventId || '').slice(0, 64), url: d.origem, email }); } catch (e) { /* não trava */ } }
   return r.ok ? new Response('ok') : new Response(r.msg, { status: r.status });
 }

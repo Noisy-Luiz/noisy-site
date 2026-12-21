@@ -138,7 +138,7 @@ for (const n in parsed) comps[n] = (await import(path.join(GEN, 'c', n + '.js'))
 const rt = createRuntime({ components: comps, mapHref: site.mapHref, mapStr: site.mapStr, routes: site.routes });
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const pixel = PIXEL_ID ? `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL_ID}');fbq('track','PageView');</script>` : '';
+const pixel = PIXEL_ID ? `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');try{if(localStorage.getItem('nz_consent')!=='granted')fbq('consent','revoke')}catch(e){fbq('consent','revoke')}fbq('init','${PIXEL_ID}');fbq('track','PageView');</script>` : '';
 
 // título e descrição escritos para o Google no protótipo têm prioridade
 for (const pg of pages) { const sp = parsed[pg.name] && parsed[pg.name].seo; if (sp && !pg.article && pg.name !== 'Legal') { pg.title = sp.title; pg.desc = sp.desc; } }

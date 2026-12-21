@@ -17,14 +17,15 @@ export function startNewsletter() {
       const email = input.value.trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { say('Confere o e-mail, parece que falta alguma coisa.', true); input.focus(); return; }
       if (check && !check.checked) { say('Marque a caixa de consentimento para assinar.', true); check.focus(); return; }
+      const evId = 'sub-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
       const label = btn.textContent; btn.disabled = true; btn.textContent = 'ENVIANDO…'; say('');
       try {
-        const r = await fetch('/api/newsletter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, origem: location.href }) });
+        const r = await fetch('/api/newsletter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, origem: location.href, eventId: evId }) });
         if (!r.ok) throw new Error(r.status);
         input.value = ''; if (check) check.checked = false;
         btn.textContent = 'ASSINADO ✓';
         say('Pronto. A próxima carta chega no seu e-mail.');
-        if (window.fbq) window.fbq('track', 'Subscribe');
+        if (window.fbq) window.fbq('track', 'Subscribe', {}, { eventID: evId });
       } catch (err) {
         btn.disabled = false; btn.textContent = label;
         say('Não deu certo agora. Tenta de novo em instantes.', true);
