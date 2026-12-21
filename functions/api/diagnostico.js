@@ -69,7 +69,7 @@ export async function onRequestPost({ request, env }) {
     try { await addToBrevo(env, String(d.email).trim().toLowerCase(), 'diagnostico'); } catch (e) { /* não trava o lead */ }
   }
   try {
-    await sendMetaEvent(env, request, { name: 'Lead', eventId: cut(d.eventId, 64), url: d.origem, email: d.email, phone: d.whatsapp, firstName: d.nome });
+    if (d.mkt) await sendMetaEvent(env, request, { name: 'Lead', eventId: cut(d.eventId, 64), url: d.origem, email: d.email, phone: d.whatsapp, firstName: d.nome });
   } catch (e) { /* a Meta fora do ar não trava o lead */ }
   if (!r.ok) return new Response('erro no clickup: ' + r.status, { status: 502 });
   return new Response('ok');

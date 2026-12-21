@@ -27,6 +27,6 @@ export async function onRequestPost({ request, env }) {
   let origem = '';
   try { origem = new URL(d.origem || '').pathname; } catch (e) { /* sem origem */ }
   const r = await addToBrevo(env, email, origem);
-  if (r.ok) { try { await sendMetaEvent(env, request, { name: 'Subscribe', eventId: String(d.eventId || '').slice(0, 64), url: d.origem, email }); } catch (e) { /* não trava */ } }
+  if (r.ok) { try { if (d.mkt) await sendMetaEvent(env, request, { name: 'Subscribe', eventId: String(d.eventId || '').slice(0, 64), url: d.origem, email }); } catch (e) { /* não trava */ } }
   return r.ok ? new Response('ok') : new Response(r.msg, { status: r.status });
 }

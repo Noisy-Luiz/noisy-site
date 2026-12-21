@@ -20,7 +20,7 @@ export function startNewsletter() {
       const evId = 'sub-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
       const label = btn.textContent; btn.disabled = true; btn.textContent = 'ENVIANDO…'; say('');
       try {
-        const r = await fetch('/api/newsletter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, origem: location.href, eventId: evId }) });
+        const r = await fetch('/api/newsletter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, origem: location.href, eventId: evId, mkt: (() => { try { return localStorage.getItem('nz_consent') === 'granted'; } catch (e) { return false; } })() }) });
         if (!r.ok) throw new Error(r.status);
         input.value = ''; if (check) check.checked = false;
         btn.textContent = 'ASSINADO ✓';
