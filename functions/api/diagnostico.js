@@ -2,7 +2,7 @@ import { addToBrevo } from './newsletter.js';
 // Recebe o diagnóstico do site e cria um card no ClickUp (CRM › Funil Comercial › Jornada do cliente).
 // Precisa da variável de ambiente CLICKUP_TOKEN no Cloudflare Pages (Settings › Variables and Secrets).
 const LIST_ID = '1400470000006484';
-const RESPONSAVEL = 118148773; // Caio Vinícius: todo lead novo cai atribuído a ele
+const RESPONSAVEL = 90800828; // Noisy Studio (noisystudioo@gmail.com): todo lead novo cai atribuído a esta conta
 const F = {
   empresa: 'eb402aa6-1a9e-4557-ba72-7c9874bc841f',
   email: 'b755ed4c-0c28-4272-a042-d26d6ed05cbb',
