@@ -202,7 +202,7 @@ ${ld}${pixel}
 
 // ---------- extras ----------
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.noindex).map((p) => `<url><loc>${SITE}${p.url}</loc><lastmod>2026-12-01</lastmod></url>`).join('\n')}\n</urlset>\n`);
-for (const f of fs.readdirSync('public')) fs.copyFileSync(path.join('public', f), path.join(OUT, f));
+fs.cpSync('public', OUT, { recursive: true });
 // Cloudflare Pages: cabeçalhos e redirecionamentos
 fs.writeFileSync(path.join(OUT, '_headers'), `/img/*\n  Cache-Control: public, max-age=31536000, immutable\n/js/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
 const reds = JSON.parse(fs.existsSync('redirects.json') ? fs.readFileSync('redirects.json', 'utf8') : '[]');
